@@ -12,6 +12,7 @@
 !*.png
 !*.tex
 !*.bbl
+!*.bib
 !*.md
 !*.Rmd
 !*.rmd
