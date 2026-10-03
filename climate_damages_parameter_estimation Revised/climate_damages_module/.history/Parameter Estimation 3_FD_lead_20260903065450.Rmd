@@ -1,0 +1,629 @@
+---
+output:
+  latex_document: default
+  # pdf_document: default
+---
+
+```{r Library Install, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+# install.packages('waterfalls')
+# install.packages('ggalluvial')
+# install.packages('stargazer')
+# install.packages('ggplot2')
+# install.packages('readxl')
+# install.packages('dplyr')
+# install.packages('tidyr')
+# install.packages('tidyverse')
+# install.packages('RColorBrewer')
+# install.packages('reshape2')
+# install.packages("rmarkdown")
+# install.packages("tseries")
+```
+
+```{r Library Load, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+library(rmarkdown)
+library(ggplot2)
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+library(RColorBrewer)
+library(reshape2)
+library(waterfalls)
+library(ggalluvial)
+library(stargazer)
+library(tseries)
+```
+
+```{r Data Load, include=FALSE}
+rm(list = ls())
+getwd()
+setwd("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation")
+
+Data <- read_excel("Master_climmod.xlsx", 
+                      sheet = "Master_trunc")
+Data[["Country"]] <- gsub(" ","",Data[["Country"]])
+
+Data <- na.omit(Data[,-12])
+Countries <- unique(Data[["Country"]])
+Years <- unique(Data[["Year"]])
+h <- 2
+print(Countries)
+```
+
+```{r Capital Stock (Logged), include=FALSE}
+
+# ------------------------------------------------------------
+# Model specifications
+# ------------------------------------------------------------
+
+ModelSpecs <- list(
+
+  Structures = list(
+    dependent = "capitalstockstruct",
+    controls = character(0)
+  ),
+
+  Machinery = list(
+    dependent = "capitalstockmach",
+    controls = character(0)
+  ),
+
+  Transportation = list(
+    dependent = "capitalstocktrans",
+    controls = character(0)
+  ),
+
+  Other = list(
+    dependent = "capitalstockother",
+    controls = character(0)
+  ),
+
+  LabourProductivity = list(
+    dependent = "LabourProductivity",
+    controls = c(
+      "hhconspricedif",
+      "humancapitalindexdif",
+      "laboursharedif"
+    )
+  )
+)
+
+
+# ------------------------------------------------------------
+# Store results
+# ------------------------------------------------------------
+
+Results <- list()
+
+
+# ------------------------------------------------------------
+# Loop over model types
+# ------------------------------------------------------------
+
+for (modeltype in names(ModelSpecs)) {
+
+  spec <- ModelSpecs[[modeltype]]
+  depvar <- spec$dependent
+  controls <- spec$controls
+
+  # Results for this model
+  LR_linear <- setNames(numeric(length(Countries)), Countries)
+  LR_quadratic <- setNames(numeric(length(Countries)), Countries)
+
+  LR_linear_se <- setNames(numeric(length(Countries)), Countries)
+  LR_quadratic_se <- setNames(numeric(length(Countries)), Countries)
+
+  LR_linear_p <- setNames(numeric(length(Countries)), Countries)
+  LR_quadratic_p <- setNames(numeric(length(Countries)), Countries)
+
+  modelNamesdif <- setNames(
+    vector("list", length(Countries)),
+    Countries
+  )
+
+
+  # ----------------------------------------------------------
+  # Loop over countries
+  # ----------------------------------------------------------
+
+  for (i in Countries) {
+
+    TempData <- subset(Data, Country == i) %>%
+      arrange(Year)
+
+    TempYears <- unique(TempData[["Year"]])
+
+
+    # --------------------------------------------------------
+    # Construct variables
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      mutate(
+        ATminT0 = averagetemp - averagetemp[1],
+        ATminT02 = ATminT0^2,
+
+        # Dynamically select dependent variable
+        ldependent = log(.data[[depvar]])
+      ) %>%
+      filter(if_all(everything(), ~ !is.infinite(.x)))
+
+
+    # --------------------------------------------------------
+    # First differences
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      mutate(
+        ATminT0dif = ATminT0 - lag(ATminT0),
+        ATminT02dif = ATminT02 - lag(ATminT02),
+
+        ldependentdif = lead(ldependent, h) - lag(ldependent),
+
+        # First-difference labour productivity controls
+        hhconspricedif = hhconsprice - lag(hhconsprice),
+        humancapitalindexdif = humancapitalindex - lag(humancapitalindex),
+        laboursharedif = labourshare - lag(labourshare),
+
+        # Lagged first difference of dependent variable
+        ldependentdif_lag1 = lag(ldependentdif, 1),
+        ldependentdif_lag2 = lag(ldependentdif, 2)
+      )
+
+
+    # --------------------------------------------------------
+    # Construct regression formula
+    # --------------------------------------------------------
+
+    rhs <- c(
+      "ATminT0dif",
+      "ATminT02dif"
+    )
+
+    # Add controls
+    if (length(controls) > 0) {
+      rhs <- c(rhs, controls)
+    }
+
+    # Add lagged dependent variable terms
+    rhs <- c(
+      rhs,
+      "ldependentdif_lag1",
+      "ldependentdif_lag2"
+    )
+
+    formula_dif <- as.formula(
+      paste(
+        "ldependentdif ~",
+        paste(rhs, collapse = " + ")
+      )
+    )
+
+
+    # --------------------------------------------------------
+    # Estimate model
+    # --------------------------------------------------------
+
+    lmodeldif <- lm(
+      formula_dif,
+      data = TempData
+    )
+
+    # --------------------------------------------------------
+    # Long-run temperature coefficients
+    # --------------------------------------------------------
+
+    b <- coef(lmodeldif)
+
+    beta1 <- b["ATminT0dif"]
+    beta2 <- b["ATminT02dif"]
+
+    rho1 <- b["ldependentdif_lag1"]
+    rho2 <- b["ldependentdif_lag2"]
+
+    denominator <- 1 - rho1 - rho2
+
+    beta1_LR <- beta1 / denominator
+    beta2_LR <- beta2 / denominator
+
+
+    # --------------------------------------------------------
+    # Delta-method standard errors
+    # --------------------------------------------------------
+
+    coef_names <- c(
+      "ATminT0dif",
+      "ATminT02dif",
+      "ldependentdif_lag1",
+      "ldependentdif_lag2"
+    )
+
+    V <- vcov(lmodeldif)[coef_names, coef_names, drop = FALSE]
+
+    g1 <- c(
+      1 / denominator,
+      0,
+      beta1 / denominator^2,
+      beta1 / denominator^2
+    )
+
+    g2 <- c(
+      0,
+      1 / denominator,
+      beta2 / denominator^2,
+      beta2 / denominator^2
+    )
+
+    # --------------------------------------------------------
+    # Debug information
+    # --------------------------------------------------------
+
+    debug_file <- "debug_output.txt"
+
+    cat(
+      "\n\n==============================\n",
+      "Model: ", modeltype, "\n",
+      "Country: ", i, "\n",
+      "nrow(TempData): ", nrow(TempData), "\n",
+      "nobs(lmodeldif): ", nobs(lmodeldif), "\n",
+      "==============================\n",
+      "Coefficient names:\n",
+      paste(names(coef(lmodeldif)), collapse = ", "), "\n",
+      "V dimensions: ",
+      paste(dim(vcov(lmodeldif)), collapse = " x "), "\n",
+      "g1 length: ", length(g1), "\n",
+      "g2 length: ", length(g2), "\n",
+      "g1 names:\n",
+      paste(names(g1), collapse = ", "), "\n",
+      "V column names:\n",
+      paste(colnames(vcov(lmodeldif)), collapse = ", "), "\n",
+      file = debug_file,
+      append = TRUE
+    )
+
+    se_beta1_LR <- sqrt(
+      t(g1) %*% V %*% g1
+    )
+
+    se_beta2_LR <- sqrt(
+      t(g2) %*% V %*% g2
+    )
+
+
+    # --------------------------------------------------------
+    # Store results
+    # --------------------------------------------------------
+
+    LR_linear[i] <- beta1_LR
+    LR_quadratic[i] <- beta2_LR
+
+    LR_linear_se[i] <- se_beta1_LR
+    LR_quadratic_se[i] <- se_beta2_LR
+
+    t_beta1_LR <- beta1_LR / se_beta1_LR
+    t_beta2_LR <- beta2_LR / se_beta2_LR
+
+    p_beta1_LR <- 2 * pt(abs(t_beta1_LR), df = df.residual(lmodeldif), lower.tail = FALSE)
+    p_beta2_LR <- 2 * pt(abs(t_beta2_LR), df = df.residual(lmodeldif), lower.tail = FALSE)
+
+    LR_linear_p[i] <- p_beta1_LR
+    LR_quadratic_p[i] <- p_beta2_LR
+
+    modelNamesdif[[i]] <- lmodeldif
+  }
+
+
+  # ----------------------------------------------------------
+  # Store model results
+  # ----------------------------------------------------------
+
+  Results[[modeltype]] <- list(
+
+    models = modelNamesdif,
+
+    LR_linear = LR_linear,
+
+    LR_quadratic = LR_quadratic,
+
+    LR_linear_se = LR_linear_se,
+
+    LR_quadratic_se = LR_quadratic_se,
+    
+    LR_linear_p = LR_linear_p,
+    
+    LR_quadratic_p = LR_quadratic_p
+
+  )
+}
+
+```
+
+```{r CSTablesOther1, results='asis', echo=FALSE}
+
+# ------------------------------------------------------------
+# Generate long-run coefficient tables
+# ------------------------------------------------------------
+
+for (modeltype in names(Results)) {
+
+  R <- Results[[modeltype]]
+
+  # ----------------------------------------------------------
+  # Helper function for significance stars
+  # ----------------------------------------------------------
+
+  stars <- function(p) {
+    ifelse(
+      is.na(p),
+      "",
+      ifelse(p < 0.01, "***",
+             ifelse(p < 0.05, "**",
+                    ifelse(p < 0.10, "*", "")))
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Helper function for formatting coefficients
+  # ----------------------------------------------------------
+
+  fmt_coef <- function(x, p) {
+    ifelse(
+      is.na(x),
+      "",
+      paste0(
+        sprintf("%.4f", x),
+        stars(p)
+      )
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Format standard errors
+  # ----------------------------------------------------------
+
+  fmt_se <- function(x) {
+    ifelse(
+      is.na(x),
+      "",
+      paste0("(", sprintf("%.4f", x), ")")
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Begin LaTeX table
+  # ----------------------------------------------------------
+
+  cat("\\begin{table}[!htbp] \\centering\n")
+
+  cat(
+    paste0(
+      "\\caption{Long-Run ",
+      modeltype,
+      " Response to Temperature}\n"
+    )
+  )
+
+  cat(
+    paste0(
+      "\\begin{tabular}{l",
+      paste(rep("c", length(Countries)), collapse = ""),
+      "}\n"
+    )
+  )
+
+  cat("\\hline\n")
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Country names
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(Countries, collapse = " & "),
+      " \\\\\n"
+    )
+  )
+
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Linear coefficient
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "Temperature anomaly & ",
+      paste(
+        fmt_coef(
+          R$LR_linear,
+          R$LR_linear_p
+        ),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Linear standard errors
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(
+        fmt_se(R$LR_linear_se),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Quadratic coefficient
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "Temperature anomaly squared & ",
+      paste(
+        fmt_coef(
+          R$LR_quadratic,
+          R$LR_quadratic_p
+        ),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Quadratic standard errors
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(
+        fmt_se(R$LR_quadratic_se),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Observations
+  # ----------------------------------------------------------
+
+  cat("\\hline\n")
+
+  cat(
+    paste0(
+      "Observations & ",
+      paste(
+        sapply(R$models, nobs),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+  cat("\\hline\n")
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Table note
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "\\multicolumn{",
+      length(Countries) + 1,
+      "}{l}{\\textit{Note:} Standard errors in parentheses. ",
+      "$^{*}$p$<$0.1; ",
+      "$^{**}$p$<$0.05; ",
+      "$^{***}$p$<$0.01.} \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Close table
+  # ----------------------------------------------------------
+
+  cat("\\end{tabular}\n")
+  cat("\\end{table}\n\n")
+}
+```
+
+```{r Exporting to csv, results='asis', echo=FALSE}
+
+# ============================================================
+# Export LONG-RUN temperature coefficients
+#
+# The coefficients stored in:
+#
+#   R$LR_linear
+#   R$LR_quadratic
+#
+# are already the long-run coefficients:
+#
+#   B1 = beta1 / (1 - rho1 - rho2)
+#   B2 = beta2 / (1 - rho1 - rho2)
+#
+# Therefore, rho1 and rho2 do NOT need to be included
+# in the final CSV.
+# ============================================================
+
+long_run_table <- bind_rows(
+  
+  lapply(names(Results), function(type) {
+    
+    R <- Results[[type]]
+    
+    data.frame(
+      
+      # ------------------------------------------------------
+      # Identification
+      # ------------------------------------------------------
+      Specification = type,
+      Country = Countries,
+      
+      # ------------------------------------------------------
+      # Long-run temperature coefficients
+      # ------------------------------------------------------
+      Temperature_Linear =
+        R$LR_linear,
+      
+      Temperature_Quadratic =
+        R$LR_quadratic,
+      
+      # ------------------------------------------------------
+      # Standard errors
+      # ------------------------------------------------------
+      Temperature_Linear_SE =
+        R$LR_linear_se,
+      
+      Temperature_Quadratic_SE =
+        R$LR_quadratic_se,
+      
+      # ------------------------------------------------------
+      # P-values
+      # ------------------------------------------------------
+      Temperature_Linear_p =
+        R$LR_linear_p,
+      
+      Temperature_Quadratic_p =
+        R$LR_quadratic_p,
+      
+      stringsAsFactors = FALSE
+    )
+  })
+)
+
+
+# ============================================================
+# Write CSV
+# ============================================================
+
+write.csv(
+  long_run_table,
+  "temperature_response_long_run_lead.csv",
+  row.names = FALSE
+)
+```

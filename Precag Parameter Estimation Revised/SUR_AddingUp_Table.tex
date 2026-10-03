@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Adding-Up-Constrained Restricted OLS Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients SUR}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & 0.025** & -0.003 & -0.315*** & 0.122 & 0.151 & 0.064 & 0.024 & 0.152*** & 0.163** \\
+Fuel & -0.145*** & 0.080 & -0.180 & -0.252 & -0.105 & 0.010 & 0.115 & -0.082 & 0.001 \\
+Chemical & 0.032* & 0.023 & -0.268** & 0.025 & -0.005 & -0.221** & -0.251*** & 0.117** & -0.045 \\
+Seed & -0.007 & -0.057 & 0.619*** & -0.043 & -0.112 & 0.052 & -0.037 & -0.166*** & -0.021 \\
+Fertiliser & 0.046*** & -0.004 & 0.034 & 0.019 & 0.116 & -0.001 & 0.152** & -0.030 & -0.028 \\
+Capital & -0.002 & -0.001 & 0.016** & -0.002 & -0.015* & 0.003 & -0.005 & -0.006 & -0.011* \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

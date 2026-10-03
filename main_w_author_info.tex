@@ -1,0 +1,162 @@
+%% 
+%% Copyright 2019-2024 Elsevier Ltd
+%% 
+%% Version 2.4
+%% 
+%% This file is part of the 'CAS Bundle'.
+%% --------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'CAS Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for cas-sc documentclass for 
+%% single column output.
+
+%\documentclass[a4paper,fleqn,longmktitle]{cas-sc}
+\documentclass[a4paper]{cas-dc}
+
+%\usepackage[authoryear,longnamesfirst]{natbib}
+%\usepackage[authoryear]{natbib}
+\usepackage[all]{nowidow}
+\usepackage{blindtext}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{pdflscape}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{bigdelim}
+\usepackage{bigstrut}
+\usepackage{booktabs}
+\usepackage{siunitx}
+% \usepackage{bm}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\setcounter{secnumdepth}{4}
+\usepackage{microtype}
+\usepackage{dsfont}
+\usepackage[printonlyused,withpage]{acronym}
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+% \usepackage{lmodern}
+% \usepackage[natbibapa]{apacite}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\cfoot{Page \thepage\ of \ref{LastPage}}
+\usepackage{bookmark}
+\usepackage{placeins}
+\usepackage{threeparttable}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\sisetup{
+  detect-all,
+  input-signs = + -,
+  table-number-alignment = center,
+  tight-spacing = true
+}
+
+%%%Author definitions
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+\tsc{EP}
+\tsc{PMS}
+\tsc{BEC}
+\tsc{DE}
+%%%
+
+\begin{document}
+\let\WriteBookmarks\relax
+% \def\floatpagepagefraction{1}
+% \def\textpagefraction{.001}
+\shorttitle{Precision agriculture incentives and biofuel pass-through: how food and fuel can feed a Canadian net-zero world}
+% \shortauthors{Swanson, C. et~al. (2026)}
+
+\title [mode = title]{Precision agriculture incentives and biofuel pass-through: how food and fuel can feed a Canadian net-zero world}                      
+\tnotemark[1]
+
+\tnotetext[1]{This research contains the views of the authors' alone and not the views of
+Environment and Climate Change Canada.}
+
+% \author[1]{Carl Swanson}
+% \fnmark[1]
+% \ead{carl.swanson@ec.gc.ca}
+
+% %\address[1]{, Street 129, 1043 NX Amsterdam, The Netherlands}
+% \affiliation[1]{organization={Environment and Climate Change Canada}}
+
+% \author[2]{Kakali Mukhopadhyay}
+% \fnmark[2]
+% \ead{kakali.mukhopadhyay@mcgill.ca}
+
+% \affiliation[2]{organization={McGill University}}
+
+% \author[1]{Eric Stewart}
+% \fnmark[1]
+% \ead{eric.stewart@ec.gc.ca}
+
+\begin{abstract}
+The ``Food versus Fuel" debate antagonises biofuel production claiming that it raises food prices. 
+However, biofuels accounted for 11.4 $MtCO_2$ avoided emissions in the Canadian transportation sector in 2023 alone. 
+Transportation and agriculture contributed to 45\% of Canadian GHG emissions in 2021, indicating the need to abate 
+emissions in both sectors in light of Canada's net-zero pledge by 2050. Precision-agriculture (PA) increases efficiency 
+of agricultural production, reducing fuel and fertiliser inputs, despite prohibitive fixed costs. 
+As a result, PA incentives could increase biofuel demand, lower food prices, and reduce agricultural 
+and transportation non-$CO_2$ and $CO_2$ emissions. We quantify the role that Canadian PA adoption plays 
+in achieving net-zero by 2050 using Environment Canada’s Multi-Sector, Multi-Region (EC-MSMR) recursive-dynamic 
+Computable General Equilibrium (CGE) model. We are the first to test PA's role in achieving net-zero targets, 
+to estimate the relative cost of PA technologies by input by crop, and account for temperature-related economic 
+damages to factor inputs in the CGE framework. We find that when Canada achieves net-zero with PA, consumption 
+increases by up to 1.34\%-2.44\%, crop production increases by up to 32\%-40.3\%, and food prices would reduce by
+up to 1.63\%-6.82\% relative to net-zero without PA. Road transportation biofuel use increases by up to 14.75\%, 
+road transportation $CO_2$ emissions fall by up to 16.85\% by 2050, and agricultural N2O emissions intensity 
+decreases by up to 5.23\%-14.41\%. Our study responds to SDG 7, 11, and 13 showing that PA incentives unlock 
+emissions-abatement by increasing Canadian biofuel affordability while reducing food prices.
+\end{abstract}
+
+\begin{keywords}
+Computable General Equilibrium 
+\sep Renewable Fuel Policy 
+\sep Agricultural Efficiency \& Abatement Technologies 
+\sep Net-Zero by 2050
+\end{keywords}
+
+
+\maketitle
+\input{Introduction}
+\input{Literature_Review}
+\input{Methodology}
+\input{Data_Preparation_and_Sources}
+\input{Scenarios}
+\input{Results_and_Discussion}
+\input{Conclusion}
+% Add bibliography
+\bibliographystyle{cas-model2-names}
+\bibliography{bibliography}
+% \input{Chapters/References}
+\input{Appendix_A}
+\input{Appendix_B}
+\input{Appendix_C}
+\input{Appendix_D}
+\clearpage
+\label{LastPage}
+\end{document}
+

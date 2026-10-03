@@ -1,0 +1,198 @@
+% !TeX root = ../main_article_sample.tex
+\section{Data Preparation and Sources for the EC-MSMR Model}
+The current structure of \ac{EC-MSMR} could limit internal and external validity of its inferences. 
+This section addresses the methodology used to account for climate damages, ameliorate \ac{LBD} algorithms, 
+and estimate and implement \ac{PA} input cost parameters and stochastic agricultural \ac{TFP} processes. 
+\subsection{Disaggregating Agriculture}
+Several authors show that the benefits of \ac{PA} technologies depend on the crop \cite{koch_economic_2004,balafoutis_precision_2017,cilento_2022}. 
+This has primarily motivated crop agriculture disaggregation into eight \ac{GTAP} sectors (\autoref{tab:GTAP_crop_sectors}) using \ac{GTAP} v.11 to share out StatsCan's 2017 \ac{SUT} and \ac{E2020} energy and emissions data. 
+Additionally, regional comparative advantages in agricultural products are ignored if agriculture is aggregated \citep{armington_theory_1969}. 
+For example, Brazil and the USA have a comparative advantage in producing first-generation ethanol feedstocks \citep{azhaganathan_critical_2022}. 
+\begin{table}[!htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+         Sector & Description \\
+         \hline\hline
+         pdr & Paddy Rice \\
+         gro & Cereals and Grains (excl. wheat) \\
+         wht & Wheat \\
+         c\_b & Sugar crops (Sugar beets and Sugar cane) \\
+         v\_f & Vegetables and Fruits (incl. nuts) \\
+         osd & Oilseeds \\
+         pfb & Plant-based Fibres (cotton) \\
+         ocr & Other Crops \\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{Disaggregated EC-MSMR Agricultural Sectors}
+    \label{tab:GTAP_crop_sectors}
+\end{table}
+\subsection{Accounting for Climate Damages}
+\ac{EC-MSMR} does not currently account for climate damages to the capital and labour stocks due to rising temperatures. 
+The myopic \ac{RA}s in \ac{EC-MSMR}'s recursive-dynamic formulation do not optimise the net present value 
+of all future climate damages. Instead, we employ the \ac{FAIR} climate model \cite{Millar_et_al_2017,vandermensbrugghe_2024} to forecast temperatures and econometrically 
+estimate damage coefficients, exogenous of optimisation, to form a damage function on factor inputs \citep{vandermensbrugghe_2024}.
+We use regional average surface temperature data from Berkeley Earth \citep{berkeley_2024} and 
+factor input valuation data from Penn-World Tables Database \citep{feenstra_2015} as in \citet{bilal_kanzig_2024} to 
+estimate $\beta_{1,r}$ and $\beta_{1,r,k}$ in \autoref{eq:L_clim_dam} and \autoref{eq:K_clim_dam}.
+We force $\beta_0 = 0$ to assume no damage when the temperature anomaly is zero.
+\begin{align}
+    LP_{r,t} & = \beta_{0,r} + \psi_{r}t + \beta_{1,r}(T_{r,t} - T_{r,1954})\nonumber\\ 
+    & + \beta_{2,r}(T_{r,t} - T_{r,1954})^2 + \mathbf{X}^{LP}_{r,t}\omega^{LP}_r + u^{LP}_{r,t}\label{eq:L_clim_dam}\\
+    K_{r,t,k} & = \beta_{0,r,k} + \psi_{r,k} t + \beta_{1,r,k}(T_{r,t} - T_{r,1954})\nonumber\\ 
+    & + \beta_{2,r,k}(T_{r,t} - T_{r,1954})^2 + \mathbf{X}^{K}_{r,t,k}\omega^{K}_{r,k} + u^{K}_{r,t}\label{eq:K_clim_dam}
+\end{align}
+Where $LP_{r,t}$ is logged labour productivity, 
+$K_{r,t,k}$ is the capital stock of capital type $k$ in region $r$ at time 
+$t$, $T_{r,t}$ is temperature, and $\mathbf{X}^{LP}_{r,t}$ is a row vector of 
+exogenous covariates for labour productivity in region $r$ at time $t$ which 
+includes household consumption price, a human capital index, and the labour 
+share of income $\mathbf{X}^{K}_{r,t,k}$ is a matrix row vector of exogenous covariates for capital stock 
+including the rate of return on capital, depreciation, the exchange rate, price of 
+capital formation, price of capital servicing, and the price of the capital stock 
+at time $t$ where $\omega^{K}_{r,k}$ is their associated column vector of coefficients. 
+Finally, both models control for exogenous stationarity using time trend $t$.
+
+The region-specific temperature growth coefficients $\hat{\beta_{1,r}}$ and $\hat{\beta_{2,r}}$ 
+are used with estimated temperature growth from \ac{FAIR} in the climate damage functions 
+(\autoref{eq:damage_function_1}), which are multiplied by the equilibrium capital of capital type 
+$k$ ($XKS_{t,k,r}$) and labour ($EVOM_{lab,t,r}$) stocks as in (\autoref{eq:clim_dam_applications1} 
+and \autoref{eq:clim_dam_applications2}).
+\begin{align}
+    & XKS_{t,k,r} = I_{t,r,k,cap}XKS_{t,k,r}\label{eq:clim_dam_applications1} \\
+    & EVOM_{lab,t,r} = I_{t,r,lab}EVOM_{lab,t,r}\label{eq:clim_dam_applications2}
+\end{align}
+\subsection{PA Input Cost Parameters}
+\subsubsection{Estimation}
+Zero economic profit necessitates that the value-added and cost of input $i$ to produce $g$ are equal. 
+Therefore, marginal cost coefficients estimated using a Cobb-Douglas production function
+would also equal the marginal change in the value-added 
+of each input given the presence of \ac{PA}. We regress logged agricultural production $Y_{c,i}$ of 
+crop $c$ in county $i$ on logged \ac{PA} adoption ($PA_i$) in county $i$ and logged production costs 
+of capital, labour, seeds, chemicals (excl. fertilisers), fertilisers, and fuel (petroleum) in county 
+$i$ ($\mathbf{VAFM}_{i}$) (\autoref{eq:PA_input_cost_reg}). Capital costs include machinery, depreciation, 
+and interest. Labour costs include casual and seasonal hired labour wages. $\mathbf{X}_{c,i}$ 
+controls for covariates including average operator age and experience \citep{castle_factors_2016}, 
+planted acreage \cite{batte_economics_2006,bora_energy_2012}, ethnicity and sex of 
+farm operators \cite{bora_energy_2012,schimmelpfennig_2016}, and average farm income 
+\citep{castle_factors_2016}.
+\begin{align}\label{eq:PA_input_cost_reg}
+    Y_{c,i} &= \alpha_c + \mathbf{X}_{c,i}\mu_c + \delta_c PA_{i} \nonumber\\ 
+    &+ \mathbf{VAFM}_{i} \gamma_c  + PA_{i} \mathbf{VAFM}_{i} \rho_c + u_{c,i}
+\end{align}
+$\rho^c$ is the column vector of coefficients characterising the percent increase in value added of each input 
+($\mathbf{VAFM}_{i}$) in production of $Y^c_{i}$ given a 1\% increase in \ac{PA} adoption. 
+Standard errors are clustered at the state-level to estimate asymptotic t-statistics. 
+A bootstrap test is then conducted to relax parametric assumptions on the t-statistics for each 
+$\hat{\rho^c}$ using the \ac{HCCME} no.3 in \citet{davidson_textiteconometric_2021} to control for heteroskedasticity in bootstrap samples.
+\subsubsection{Implementation}
+The regional crop agriculture \ac{IO} submatrices ($VAFM_{ik,agr,r}$) representing the input ($ik$ where $ik \in \{cap,lab,oil,agr,crp\}$) structure of each of \ac{EC-MSMR}'s crop ($agr$) production functions
+are scaled elementwise by the vector of relative input coefficients ($\hat{\rho}_{ik,agr}$) estimated in \autoref{eq:PA_input_cost_reg} and applied in \autoref{eq:GAMS_coef_implementation1}. $VAFM\_t_{ik,agr,r}$ is the 
+resulting advanced \ac{IO} submatrix in each region representing the value-added of inputs into \ac{PA} crop ($agr$) production.
+To scale the chemical input into agricultural production, a weighted average is taken following the \ac{BEA} 2017 \ac{SUT}s of fertiliser and 
+chemical inputs into each agricultural sector \citep{bea_2017}.
+\ac{$N_2O$} process emissions are scaled by the same coefficient as the chemical input to 
+proxy the reduced \ac{$N_2O$} emissions associated with lower fertiliser application \autoref{eq:GAMS_coef_implementation2}.
+$refnco2\_t_{n2o,agr,r}$ is the reference value of \ac{$N_2O$} emissions ($refnco2_{n2o,agr,r}$)
+emitted from producing agricultural product $agr$ using \ac{PA}.
+\begin{align}
+    & VAFM\_t_{ik,agr,r}  = (\mathbf{I}+\hat{\rho}_{ik,agr}) VAFM_{ik,agr,r}\label{eq:GAMS_coef_implementation1}\\
+    & refnco2\_t_{n2o,agr,r} = (1+\hat{\rho}_{crp,r})refnco2_{n2o,agr,r}\label{eq:GAMS_coef_implementation2}
+\end{align}
+\subsection{Learning by Doing}
+\ac{PA} input costs are decayed using a \ac{LBD} rate similar to the industrial electrification technologies in \citet{ghosh_2022}. 
+Once \ac{PA} becomes cost-effective through emissions pricing, the \ac{LBD} algorithm (\autoref{eq:LR1}) then scales input costs 
+as a function of \ac{PA} experience to mimic efficiency improvements from learning. The signmoid function (\autoref{eq:LR3}) acts as deployment limit on 
+\ac{PA} to ensure that the adoption growth path remains realistic, mimicking the stages of technology adoption \citep{oyetunde-usman_heterogenous_2022}, \citep{Lafond_2026}, \citep{doyne_2024}, and \citep{young_cost_2023}. 
+Our work builds upon \citet{ghosh_2022}'s linear deployment constraints. (\autoref{eq:LR1}) also scales capital and labour costs of \ac{DAC} 
+and \autoref{eq:LR2} limits biofuel blends in passenger and freight transportation.
+\begin{align}
+    & LBD_{agr, r} = \lambda_{PA}^{\ln{exp_{PA,agr,t-1}}}\label{eq:LR1}\\
+    & LBD\_bf_{trans,r} = 1-\lambda_{BF}^{\ln{exp_{BF,trans,t-1}}}\label{eq:LR2}\\
+    & LBD\_ub_{agr,r} = 1.5*\biggl(\frac{1}{1+\exp(-0.5*exp_{PA,agr,t-1})}\biggr)\label{eq:LR3}
+\end{align}
+Where $exp_{PA,agr,t}$ and $exp_{BF,trans,t}$ is the number of years the technology ($PA$ or $BF$) has 
+been deployed in sector $agr$ or $trans$, $\lambda_{PA}$ = $\lambda_{DAC}$ = 0.95 
+\citep{ghosh_2022}, and $\lambda_{BF} = 0.3$ to ensure that 
+the regional biofuel capacity constraints asymptotically 
+converge to their maxima by the end of the horizon (\autoref{fig:LR_bf}).
+The upper bounds on biofuel use are defined differently for 
+Brazil versus other regions as the maximum ethanol mix in 
+conventional gasoline in Brazil is 27\%. \autoref{eq:LR3} then grows the upper bound to 100\% 
+to mimic forecasted \ac{E100} uptake \cite{machado_flex-fuel_2021,azhaganathan_critical_2022}. 
+All other regions are subject to an initial maximum blend of 15\% grown using (\autoref{eq:LR3}) to 85\% 
+to pertain to current biofuel policies in Canada and the USA \cite{eia_2024,eccc_2020}. 
+The upper bound constraints on \ac{PA} adoption are differentiated by region based on 
+estimated current \ac{PA} adoption rates \autoref{tab:Market Share}. 
+Additionally, the height of the sigmoid function (\autoref{eq:LR3}) 
+is purposefully over-estimated in the latter half of the horizon to allow an 
+endogenous equilibrium adoption by 2050 (\autoref{fig:LR_PA}).
+\subsection{Advanced Abatement Technology Cost Assumptions}
+The input cost structure of \ac{DAC} and \ac{CCS} are features to which 
+scenario results can be sensitive. \ac{CCS} input cost information is
+listed in \autoref{tab:ccs}. The total cost of \ac{DAC} is constant at a total 
+160 $\frac{\$}{t}$ consisting of capital, labour, natural gas, and electricity
+inputs. This input structure is the same as applied in \citep{eccc_2024_LTS}.
+\subsection{Stochastic Agricultural TFP}
+\citet{tanaka_optimality_2022} attempt to make agricultural total factor productivity stochastic in a multi-region, 
+multi-sector \ac{CGE} model assuming a normally distributed \ac{IID} process (\autoref{eq:Tanaka_stoch}). 
+As crop yields may be autocorrelated and residuals may be serially correlated since it may take yields 
+several years to recover from drought, pests, or other exogenous events, regional and crop-specific 
+\ac{AR(p)} processes are estimated using \citet{fao_2024_RL} and \citet{fao_2024_QCL}. \autoref{eq:AR} 
+characterises the \ac{AR(p)} model used to estimate coefficients and covariance matrices.
+\begin{align}\label{eq:AR}
+    y_{t,r,c} - y_{t-1,r,c} = \sum^P_{p=1}\rho_{p,r,c} (y_{t-p,r,c} - y_{t-p-1,r,c}) + u_{t,r,c}
+\end{align}
+Where $y_{t,r,c}$ is the logged yield of crop $c$ in region $r$ at time $t$. $u_{t,r,c}$ is an exogenous 
+\ac{IID} innovation. Yields are first differenced and logged to control for stationarity and heavy skewness. 
+The optimal number of lags was based on the significance of 
+the asymptotic t-test of the $p^{th}$ parameter estimate.
+Each optimal model was jointly tested using an asymptotic Wald test of $p$ restrictions and parametric assumptions 
+on the test statistic were relaxed using Wild Boostrapping \citep{davidson_textiteconometric_2021}.
+
+The recursive forecasting procedure (\autoref{eq:recursion AR}) used the parameter 
+estimates $\hat{\rho}_{p,r,c}$ to calculate stochastic \ac{TFP} growth  (\autoref{eq:TFP}) 
+for state $sw$. A Monte Carlo simulation resampled the innovations ($\hat{u}_{t,sw,r,c}$) 
+to create five realisations ($sw$) of $TFP_{t,r,sw,c}$. Where $\hat{u}_{t,sw,r,c} \sim 
+\mathcal{N}(0,\hat{\sigma}^2)$ and $\hat{\sigma}^2$ is the estimated sample variance of 
+the innovations in \autoref{eq:AR} in \autoref{eq:recursion AR}.
+\begin{align}
+    & y_{t,r,sw,c} = y_{t-1,r,c} + \sum^P_{p=1}\hat{\rho}_{p,r,c} (y_{t-p,r,c} - y_{t-p-1,r,c}) + \hat{u}_{t,sw,r,c}\label{eq:recursion AR}\\
+    & TFP_{t,r,sw,c} = 1+(y_{t,r,sw,c}- y_{t-1,r,c})\label{eq:TFP}
+\end{align}
+A Markov chain is used to transition from a given state $sw$ to a new state 
+$sow$ with probability $\pi_{agr,sow,r}$ where $\{sw,sow\} \in S$ and $S$ 
+is the set of all five states. $\pi_{agr,sow,r}$ is sampled from a normal 
+distribution with variance $\hat{\sigma}^2$ truncated at the first and last 
+state in $S$ to avoid extrapolation. \autoref{fig:Markov} demonstrates the 
+stochastic structure of this Markov chain for the five states of agricultural 
+\ac{TFP} starting from the initial state ($s_1$).
+
+The stochastic \ac{TFP} parameter is multiplied by 
+the output value of commodity $agr$ at time $t$ in region $r$. 
+The realisations of the output value for each transition 
+node are averaged using the transition probability weights 
+which are then used as the baseline output of $agr$ for each $sw$. 
+Five simulations are chosen to minimise computational and time 
+expense.
+\subsection{Data Sources}
+\subsubsection{EC-MSMR Calibration}
+\begin{enumerate}
+    \item \textbf{\ac{IEO}} \citep{eia_2021} for energy demand and supply in regions outside of Canada and the USA.
+    \item \textbf{\ac{AEO}} \citep{eia_2023} for energy demand and supply in the USA.
+    \item ECCC's \textbf{\ac{E2020}} model forecasts for Canadian energy demand and supply as well as Canadian emissions.
+    \item \textbf{\ac{EPA}} \citep{epa_2024} for American emissions data.
+    \item \textbf{StatsCan} 2017 Supply Use Tables \citep{statscan_2023} for Canadian macro and microeconomic data such as domestic and imported value added of intermediate inputs.
+    \item \textbf{\ac{GTAP} v.11} \citep{aguiar_2023} projections for emissions, macroeconomic, microeconomic, emissions, and energy supply and use data for countries other than Canada.
+    \begin{itemize}
+        \item \ac{GTAP} v.9 includes $1^{st}$ generation grain (corn and wheat) ethanol, sorghum ethanol, sugarcane ethanol, soy biodiesel, palm biodiesel, and rapeseed biodiesel, and $2^{nd}$ into corn-stover, miscanthus, and switchgrass biogasoline \citep{taheripour_2017}. This is carried into \ac{GTAP} v.11.
+    \end{itemize}
+\end{enumerate}
+\subsubsection{Data Preparation for EC-MSMR}
+\begin{enumerate}
+\setlength{\itemsep}{7mm}
+    \item To estimate \ac{PA} input cost parameters we use the \textbf{2022 USDA Census of Agriculture} \citep{usda_nass_2023}.
+    \item To estimate stochastic processes for agricultural yields, we use \textbf{FAOSTAT's \ac{CLP} Database} \cite{fao_2024_QCL,fao_2024_RL}.
+    \item To estimate climate damages, \textbf{Berkeley Earth} \citep{berkeley_2024} country-specific temperature data and the \textbf{\ac{PWT}} database \citep{feenstra_2015} for total factor productivity, labour productivity, and capital stock is used.
+\end{enumerate}

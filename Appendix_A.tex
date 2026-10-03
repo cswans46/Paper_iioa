@@ -1,0 +1,85 @@
+% !TeX root = ../main_article_sample.tex
+
+\section{Appendix}
+\label{sec:Appendix A}
+\subsection{Zero-Profit Conditions}
+The zero-profit condition for the production of good $Y_{gr}$ such that $\{Y_{gr}: g\notin RES\}$ is characterised by \autoref{eq:ZP1}. Note that all $p$ variables denote prices and are complementarity varaibles in optimisation to ensure that the zero profit conditions and market balance conditions hold.
+{\small
+\begin{align}\label{eq:ZP1}
+    \mathbf{\Pi^Y_{gr}} &= p_{gr}^Y \nonumber\\
+    &+ \sum_{nco2}\sum_{nco2src}\sum_{val} mur_{nco2,nco2src,val,g,r}\beta_{nco2,nco2src,val,g,r}a^{PNCO2}_{nco2,nco2src,g,r}\nonumber\\ - & \Biggl[\sum_{nco2}\sum_{nco2src} pz_{nco2,nco2rc,g,r}a^{PNCO2}_{nco2,nco2src,g,r} + \biggl[\theta^{M}_{gr}p_{gr}^{M(1-\sigma_{gr}^{KLEM})}\nonumber\\ + & (1-\theta_{gr}^M)\Bigl[\theta_{gr}^E p_{gr}^{E(1-\sigma^{KLE}_{gr})} + (1-\theta^E_{gr})\bigl[\theta_{gr}^K p_{gr}^{K(1-\sigma^{KL}_{gr})}\nonumber\\ + & (1-\theta^K_{gr})p_{r}^{L(1-\sigma_{gr}^{KL})}\bigr]^{\frac{(1-\sigma_{gr}^{KLE})}{(1-\sigma_{gr}^{KL})}}\Bigr]^{\frac{(1-\sigma_{gr}^{KLEM})}{(1-\sigma_{gr}^{KLE})})}\biggr]^{\frac{1}{(1-\sigma_{gr}^{KLEM})}}\Biggr] \leq 0
+\end{align}
+}
+The zero-profit condition for the production of good $Y_{gr}$ such that $\{Y_{gr}: g\in RES\}$ is characterised by \autoref{eq:ZP2}.
+{\small
+    \begin{align}\label{eq:ZP2}
+    \mathbf{\Pi^Y_{gr}} &= p_{gr}^Y \nonumber\\ 
+    &+ \sum_{nco2}\sum_{nco2src}\sum_{val} mur_{nco2,nco2src,val,g,r}\beta_{nco2,nco2src,val,g,r}a^{PNCO2}_{nco2,nco2src,g,r}\nonumber\\ - & \Biggl[\theta_{gr}^Q q_{gr}^{(1-\sigma_{gr}^Q)} + (1-\theta^Q_{gr})\biggl[\theta^{L}_{gr}p_r^L + \theta^{K}_{gr}p_{g,r}^K + \sum_{i\notin FE} \theta^{RES}_{igr}p^A_{ir} \nonumber\\ + & \sum_{j\in FE} \theta^{RES}_{igr} \Bigl[p^A_{ir} + p^{CO_2}_{r}a_{igr}^{CO_2} + p_r^{NCO_2}a_{igr}^{FNCO2}\Bigr]^{(1-\sigma_{gr}^Q)}\biggr]^{\frac{1}{(1-\sigma_{gr}^Q)}}\Biggr] \leq 0
+\end{align}}
+The zero-profit condition for the production of the materials aggregate $M_{gr}$ is characterised by \autoref{eq:ZP3}.
+\begin{align}\label{eq:ZP3}
+    \Pi^M_{gr} = p^{M}_{gr} - \biggl[\sum_s\theta^{M}_{igr}p_{ir}^{(1-\sigma^{M}_{gr})}\biggr]^{\frac{1}{(1-\sigma^{M}_{gr})}}\leq 0
+\end{align}
+The zero-profit condition for the production of \citet{armington_theory_1969} energy aggregate $AE_{gr}$ is characterised by \autoref{eq:ZP4}.
+{\small
+\begin{align}\label{eq:ZP4}
+    &\Pi^E_{gr} = p_{gr}^E - \biggl[\sum_{i\in e} \theta_{igr}^{ELE}p^{A(1-\theta_{gr}^{ELE})}_{ir} \nonumber\\ +& \sum_{fe} \theta_{igr}^{fe}\bigl[p_{ir}^A + p_r^{CO_2}a_{igr}^{CO_2} + p_r^{NCO_2}a^{FNCO_2}_{igr}\bigr]^{(1-\sigma^{ELE}_{igr})}\biggr]^{\frac{1}{(1-\sigma^{ELE}_{igr})}}\leq 0
+\end{align}}
+The zero-profit condition for the production of \citet{armington_theory_1969} aggregate supply $A_{ir}$ is characterised by \autoref{eq:ZP5}.
+\begin{align}\label{eq:ZP5}
+    \Pi^A_{ir} = p^A_{ir} - \biggl[\theta^A_{ir}p^A_{ir} + (1-\theta^{IM}_{ir}p^{IM(1-\theta^A_{ir})}_{ir})\biggr]^{\frac{1}{(1-\sigma^A_{ir})}}\leq 0
+\end{align}
+The zero-profit condition for the production of imports $IM_{ir}$ is characterised by \autoref{eq:ZP6}.
+\begin{align}\label{eq:ZP6}
+    \Pi^{IM}_{ir} = p^{IM}_{ir} - \biggl[\sum_s\theta^{IM}_{isr}p_{is}^{(1-\sigma^{IM}_{ir})}\biggr]^{\frac{1}{(1-\sigma^{IM}_{ir})}}\leq 0
+\end{align}
+Process-related, non-CO2 abatement activity $Z_{nco2,n co2src,g,r}$ is characterised by equations \autoref{eq:ZP7}-\autoref{eq:ZP8}. \autoref{eq:ZP7} assumes $val=0$ and \autoref{eq:ZP8} assumes $val\neq 0$
+\begin{align}
+    \Pi^{PNCO_2}_{nco2,n co2src,g,r} &= pz_{ncoo2,n co2src,g,r} - p_r^{NCO_2} \leq 0 \label{eq:ZP7}\\
+    \Pi^{PNCO_2}_{nco2,n co2src,val,g,r} &= pz_{nco2,n co2src,val,g,r} \nonumber \\
+    &- \bigl[p^K_{r}val + mur_{nco2,n co2src,val,g,r}\bigr] \leq 0\label{eq:ZP8}
+\end{align}
+\subsection{Market Clearance Conditions}
+The market clearance condition for labour to produce g in r is characterised by equation \autoref{eq:ZP9}.
+\begin{align}\label{eq:ZP9}
+    \bar{L}_r \geq \sum_{g} Y^{KL}_{gr} \frac{d\Pi_{gr}^{KL}}{d p^L_r}
+\end{align}
+The market clearance condition for capital to produce g in r is characterised by \autoref{eq:ZP10}.
+{\small
+\begin{align}\label{eq:ZP10}
+    \bar{K}_r &\geq \sum_g Y_{gr}^{KL}\frac{d\Pi_{gr}^{KL}}{d p^K_r} \nonumber \\
+    &- \sum_{nco2}\sum_{nco2src}\sum_{val}\sum_{g} Z_{nco2,nco2src,val,g,r}\frac{d\Pi_{nco2,nco2src,val,g,r}^{PNCO2}}{d p^K_r}
+\end{align}}
+The market clearance condition for fossil fuel resources, materials, energy, the value-added composite ($KL_{gr}$), imports, the \citet{armington_theory_1969} composite, commodities, the investment good, and government spending are characterised by (\autoref{eq:ZP11}-\autoref{eq:ZP19}). Note that \autoref{eq:ZP11} demonstrates the exhaustibility of each fossil fuel resource given that $\bar{Q}_{i,r}$ is a fixed endowed quantity.
+\begin{align}
+    \bar{Q}_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^Q}\label{eq:ZP11}\\
+    M_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^M}\label{eq:ZP12}\\
+    AE_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^E}\label{eq:ZP13}\\
+    KL_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^KL}\label{eq:ZP14}\\
+    IM_{ir} \geq & -A_{ir}\frac{d \Pi_{ir}^A}{d p_{ir}^IM}\label{eq:ZP15}\\
+    A_{ir} \geq & -Y_{ir}\frac{d \Pi_{ir}^Y}{d p_{ir}^IM}\label{eq:ZP16}\\
+    Y_{ir} \geq & -A_{ir}\frac{d \Pi_{ir}^A}{d p_{ir}^A} - \sum_{s\neq r} IM_{is}\frac{d \Pi_{is}^{IM}}{d p_{ir}}\label{eq:ZP17}\\
+    Y_{i,r} \geq & \bar{I}_r\label{eq:ZP18}\\
+    Y_{g,r} \geq & \bar{G}_r\label{eq:ZP19}
+\end{align}
+Emissions rights market clearance is ensured by equations (\autoref{eq:ZP20}-\autoref{eq:ZP21}).
+{\small
+\begin{align}
+    & CO_2  \geq -\sum_{g}\sum_{i\in fe} E_{gr} \frac{d \Pi_{gr}^E}{d (p_{ir}^A + p_r^{CO2}a^{CO2}_{igr}+p_r^{NCO2} a_{igr}^{FNCO2})}a_{igr}^{CO2}\label{eq:ZP20}\\
+    & NCO2_r \geq  -\sum_{g} Y_{gr} \frac{\Pi_{gr}^Y}{d pz_r} \nonumber \\
+    &- \sum_{g}\sum_{i\in fe} E_{gr}\frac{d \Pi_{gr}^E}{d (p_{ir}^A + p_r^{CO2}a^{CO2}_{igr}+p_r^{NCO2} a_{igr}^{FNCO2})}a_{igr}^{FNCO2}\label{eq:ZP21}
+\end{align}}
+Emissions rights market clearance requires emissions balance (\autoref{eq:ZP22}-\autoref{eq:ZP23}).
+\begin{align}
+    p_r^{CO2} - p_r^{GHG} \leq & 0\label{eq:ZP22}\\
+    p_r^{NCO2} - p_r^{GHG} \leq & 0\label{eq:ZP23}
+\end{align}
+\begin{align}\label{eq:ZP24}
+    GHG_r - CO2_r - \sum_{nco2}NCO2_r \geq 0
+\end{align}
+\subsection{Income Balance}
+Income balance ensures that all agents expend all of their income (including purchasing the investment good) by the end of each period. This is characterised by \autoref{eq:IB1}.
+\begin{align}\label{eq:IB1}
+    Y_{c,r}p_{c,r} &= p_{r}^L \bar{L}_r + p_r^K \bar{K}_{r} + \sum_{i\in RES} p_{ir}^Q \bar{Q}_{ir} \nonumber \\
+    &+ T_r + \bar{B}_r - p_{i,r} \bar{I}_r - p_{g,r}\bar{G}_r + p_r^{GHG} GHG_r
+\end{align}

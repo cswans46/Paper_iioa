@@ -1,0 +1,83 @@
+---
+title: "Precag Parameter Estimation - Bagged (Case) Bootstrap"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+`bootstrapping.Rmd` already wild-bootstraps the **p-values** of each $\hat\rho_{k,c}$ under
+HCCME no.3, but the **point estimate** used downstream (`(1+\hat\rho)` in
+`eq:GAMS_coef_implementation1`) is still the single-sample OLS value, which is exactly the
+value that is unstable under the collinearity discussed above. This file instead
+case-resamples counties with replacement, refits the original per-crop OLS specification on
+each resample, and reports the bootstrap **median** coefficient (bagging) as the point
+estimate together with an empirical two-sided p-value, giving a point estimate that is
+itself less sensitive to the leverage of a small number of counties.
+
+```{r Bagged bootstrap per crop, include=FALSE}
+set.seed(123)
+B <- 999
+
+rho_ols <- matrix(NA, nrow = 6, ncol = length(msmragsectors)) # original single-sample OLS, for comparison
+rho_bagged <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+p_bagged <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+  form <- crop_formula(crop)
+
+  fit <- lm(form, data = precag)
+  rho_ols[, j] <- coef(fit)[vafm_pa_vars]
+
+  n <- nrow(model.frame(form, data = precag, na.action = na.exclude))
+  boot_rho <- matrix(NA, nrow = B, ncol = 6)
+  for (b in seq_len(B)) {
+    idx <- sample.int(nrow(precag), nrow(precag), replace = TRUE)
+    boot_fit <- tryCatch(lm(form, data = precag[idx, ]), error = function(e) NULL)
+    if (is.null(boot_fit)) next
+    boot_rho[b, ] <- coef(boot_fit)[vafm_pa_vars]
+  }
+
+  rho_bagged[, j] <- apply(boot_rho, 2, median, na.rm = TRUE)
+  p_bagged[, j] <- apply(boot_rho, 2, function(x) boot_p_value(x[!is.na(x)]))
+}
+```
+
+```{r Save bagged outputs, include=FALSE}
+write_precag_csvs(rho_bagged, "bagged")
+write.csv(`colnames<-`(`rownames<-`(p_bagged, input_labels), msmragsectors_display), "bagged_p_values.csv")
+write.csv(`rownames<-`(`colnames<-`(rho_ols, msmragsectors_display), input_labels), "bagged_ols_comparison.csv")
+
+write_precag_tex_table(
+  rho_bagged, p_bagged,
+  caption = "Bagged Case-Bootstrap Precision Agriculture Parameter Estimation",
+  label = "tab:Precag Coefficients Bagged",
+  filename = "Bagged_Bootstrap_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+rho_display <- rho_bagged
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_bagged
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+
+cat("Single-sample OLS estimates, for comparison against the bagged estimates above:\n")
+ols_display <- rho_ols
+rownames(ols_display) <- input_labels
+colnames(ols_display) <- msmragsectors_display
+stargazer(ols_display, summary = FALSE)
+```

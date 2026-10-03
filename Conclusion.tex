@@ -1,0 +1,67 @@
+% !TeX root = ../main_article_sample.tex
+\section{Conclusion}
+This study has addressed the \ac{FvF} debate, testing the impact and robustness of increased yields on first-generation biofuel 
+use in gasoline and diesel and their impact on food prices in Canada. We have integrated \ac{PA} input cost coefficients, 
+eight disaggregated agricultural sectors, climate damage accounting, and stochastic agricultural \ac{TFP} into \ac{EC-MSMR}, 
+a multi-region, multi-sector \ac{CGE} model to simulate Canada's Paris agreement commitment by 2050. 
+To test robustness, we have run tests with other advanced abatement technologies like 
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} and stochastic agricultural \ac{TFP}. 
+
+Biofuel usage in transportation fuels is a crucial contributor to reach net-zero by 2050 which is in line with 
+\citet{mukhopadhyay_2017}. \ac{PA} helps achieve this goal robustly to stochastic and alternative technology sensitivities.
+The Canadian energy and industrial sectors are detrimented in cases when other advanced abatement technologies such as \ac{DAC}, \ac{CCS}, and \ac{ADVT} 
+do not activate, this is largely reversed when these technologies are permitted to abate as they help boost demand for natural gas and lower emissions for sectors to abate. 
+Additionally, the transportation sector remains strong with and without \ac{DAC}, \ac{CCS}, and \ac{ADVT}.
+While \ac{PA} drives increased competitiveness in biofuel feedstock production in Canada which increases exports to regions and 
+makes biofuels cost-effective in other regions such as Japan and China, carbon leakage still occurs
+through Canada importing inputs that are produced emissions intensively in regions with no emissions price.
+
+Under a net-zero by 2050 regime, the shadow price reaches 230.91-724.44$\frac{2017 USD}{t}$ when \ac{PA} is applied.
+Incentivising \ac{PA} could result in increased consumption by 1.34\%-2.44\%, increased agricultural production by 32\%-40.3\% by 2050, 
+and lower food prices by 1.63\%-6.82\% by 2050, respectively. Most importantly, the biofuel blend in road 
+transportation increases by up to 14.75\% while biofuel use in road transportation increases between 21.1\%-29.48\%.
+Additionally, the 2050 deterministic 
+equilibrium could understate the potential of \ac{PA} to increase biofuel use in road transportation by 4.76\%-8.07\% in the presence 
+of uncertain agricultural \ac{TFP}. We find that \ac{PA} plays a crucial role in hitting net-zero by 2050 by abating $CO_2$ emissions in  
+air, passenger, and freight transportation that reaches 16.85\% without \ac{ADVT} by 2050. With \ac{ADVT}, transportation emissions increase
+due to abatement from \ac{DAC} and \ac{CCS}. Additionally, agricultural $N_2O$ emissions intensity 
+reduces as a result of \ac{PA} by 5.23\%-14.41\% by 2050.
+
+Supplementary policies and outcomes should also be considered to control for the actions of other regions and climate damages.
+\ac{BTA}s or a \ac{CBAM} would improve the competitiveness of Canadian producers relative to emissions intensive production imported from regions
+where emissions are not priced. Medium term price support
+is advised to incentivise earlier action. Finally, 
+policy makers should consider the impacts of future climate damages which could
+negatively impact Canadian consumption by up to 10.15\% by 2050. While mitigation strategies may not change the temperature anomaly drastically
+by 2050, considerable positive impacts on temperature growth and economic damages could be realised by 2100.
+
+The results of this study are duly applicable 
+in the global north, as \ac{PA} incentives increase the efficiency of land in agricultural production which could solve 
+difficulties in the propagation of biofuel deployment in road and rail transportation in Europe. Finally, we provide a future 
+direction for biofuel development beyond 2030 which is lacking in European policy \citep{eca_2023}. This study responds to SDG 7, 11, and 13, as we provide robust evidence that \ac{PA} incentive policies achieve significant 
+emission reductions, elicit clean energy affordability for producers and consumers, and permit a sustainable future for Canadian 
+and global agriculture and transportation sectors. Chiefly, we hope that future macroeconomic studies on climate mitigation consider 
+agricultural innovations as necessary considerations to achieve Canadian and global sustainability by 2050 under the negative influence of climate change.
+\subsection{Caveats}
+On top of conventional \ac{CGE} assumptions, \ac{EC-MSMR} assumes that land is aggregated into capital and is mobile across all sectors. Secondly,
+our calibrated \ac{SUT} is symmetric assuming away \ac{PA}-induced product differentiation. Thirdly, the \ac{PA} input coefficients 
+are estimated on US data but applied to all regions. Fourthly, the \ac{LBD} and sigmoid functions 
+are imposed and parametric assumptions are across sectors. However, this is founded in the literature (Rogers, E., 1983, as cited in 
+\cite{oyetunde-usman_heterogenous_2022,wright_1936,ghosh_2022}). Fifthly, \ac{EC-MSMR} does not represent individual
+biofuels such as ethanol and biodiesel explicitly and we do not model supply or bilateral trade of ethanol or biodiesel. Due to computational limits, the number 
+of states of the world in the stochastic output distribution had to be truncated to five so that the sampling distribution did not converge to the normal 
+under the \ac{CLT}. Finally, we did not accounted for extensive \ac{EV} adoption which would cause competition 
+between conventionally fuelled and \ac{FFV} vehicles.
+\subsection{Future Research Opportunities}
+Future directions for this research include estimating an adaptation cost parameter to include in the climate damage function as in 
+\citet{vandermensbrugghe_2024}. Second, elasticities to align to current agricultural production decisions, particularly with regards to capital intensity 
+\citep{weersink_growing_2018} should be re-estimated. Third, learning parameters could be estimated using neural networks or random 
+forests as suggested in \citet{doyne_2024} or at least based on empirical 
+parameter estimates such as those in \citet{Farmer_2016} and \citet{Lafond_2026}. Fourth, 
+disaggregating labour in \ac{EC-MSMR} would isolate the impact of \ac{PA} on agricultural versus service technician wages.
+Fifth, biofuels in \ac{EC-MSMR} should be disaggregated to represent ethanol, biodiesel, and second and third generation biofuels explicitly. 
+Sixth, testing \ac{PA} adoption in all regions while achieving global net-zero and determining whether a first-mover advantage across regions exists 
+to adopt \ac{PA} would further refine an optimal policy recommendation by adding a temporal and regional dimension. Finally,
+the \ac{SEEA} \citep{un_2022} accounts negative impacts of flows of pollutants and emissions on factor inputs in the \ac{SUT} \cite{un_2025_sus_well_being,un_2025_nat_accounts_sus_well}. 
+In future works, this would erase the need for a climate damage function in the base year. However, incremental damage function estimation would still
+be required for projection.

@@ -1,0 +1,243 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run Total Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & 0.1292 & (0.1909) & -0.0744 & (0.1151) & 65 \\
+Canada & -0.0104 & (0.0435) & 0.0102 & (0.0155) & 65 \\
+NewZealand & -0.0343 & (0.0386) & 0.0117 & (0.0369) & 65 \\
+UnitedStates & -0.1020 & (0.0737) & 0.0771 & (0.0562) & 62 \\
+ChinaandHongKong & -0.8026 & (0.4905) & 0.3282 & (0.2392) & 63 \\
+Japan & 0.2218 & (0.2099) & -0.1478 & (0.2297) & 65 \\
+UnitedKingdom & 0.0144 & (0.0960) & -0.0010 & (0.0799) & 65 \\
+India & 0.0027 & (0.1305) & 0.0305 & (0.0879) & 65 \\
+Brazil & -0.1526 & (0.2828) & -0.0477 & (0.1920) & 65 \\
+RepublicofKorea & 0.0414 & (0.1059) & -0.0053 & (0.1112) & 62 \\
+Mexico & -0.3638 & (0.2521) & -0.2446 & (0.3307) & 65 \\
+SouthAfrica & -0.1717 & (0.1946) & 0.0495 & (0.1537) & 65 \\
+RussianFederation & 0.0689 & (0.1339) & -0.0181 & (0.0389) & 25 \\
+EUR & -0.0791 & (0.0653) & -0.0261 & (0.0531) & 65 \\
+OPEC & -0.2878 & (0.2756) & 0.0916 & (0.1709) & 65 \\
+ROW & -0.1547 & (0.3468) & 0.1760 & (0.2319) & 65 \\
+SAM & -0.3387 & (0.2436) & 0.0996 & (0.0744) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run Structures Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & 0.0139 & (0.0556) & 0.0012 & (0.0350) & 65 \\
+Canada & -0.0273 & (0.0398) & 0.0222 & (0.0168) & 65 \\
+NewZealand & 0.0518 & (0.0481) & -0.0526 & (0.0477) & 65 \\
+UnitedStates & -0.0271 & (0.0430) & 0.0101 & (0.0282) & 63 \\
+ChinaandHongKong & -0.8854 & (0.5340) & 0.3719 & (0.2609) & 63 \\
+Japan & 0.4970 & (0.4112) & -0.4290 & (0.4075) & 65 \\
+UnitedKingdom & 0.0231 & (0.0321) & 0.0141 & (0.0271) & 65 \\
+India & -0.0748 & (0.1237) & 0.0483 & (0.0832) & 65 \\
+Brazil & -0.3348 & (0.4010) & 0.0303 & (0.2295) & 65 \\
+RepublicofKorea & -0.0033 & (0.0995) & 0.0201 & (0.1053) & 62 \\
+Mexico & -0.2514 & (0.2580) & 0.1398 & (0.3938) & 65 \\
+SouthAfrica & -0.0879 & (0.1173) & 0.0757 & (0.1070) & 65 \\
+RussianFederation & -0.1053 & (0.1394) & 0.0289 & (0.0382) & 25 \\
+EUR & -0.0821 & (0.0650) & -0.0286 & (0.0528) & 65 \\
+OPEC & -0.3137 & (0.2695) & 0.1092 & (0.1669) & 65 \\
+ROW & -0.1295 & (0.3839) & 0.1775 & (0.2564) & 65 \\
+SAM & -0.3029 & (0.2316) & 0.0895 & (0.0710) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run Machinery Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & -0.0262 & (0.0912) & -0.0154 & (0.0577) & 65 \\
+Canada & 0.0878 & (0.0808) & -0.0616* & (0.0319) & 65 \\
+NewZealand & -0.2242 & (0.1367) & 0.1969 & (0.1334) & 65 \\
+UnitedStates & -0.0138 & (0.0959) & 0.0160 & (0.0644) & 63 \\
+ChinaandHongKong & -0.5732 & (0.3820) & 0.2251 & (0.1915) & 63 \\
+Japan & -0.1683 & (0.2612) & 0.3174 & (0.3663) & 65 \\
+UnitedKingdom & -0.0974 & (0.1484) & -0.0900 & (0.1247) & 65 \\
+India & 0.0883 & (0.2009) & -0.0482 & (0.1346) & 65 \\
+Brazil & -0.5398 & (0.5997) & 0.1634 & (0.4120) & 65 \\
+RepublicofKorea & 0.0930 & (0.1162) & 0.0086 & (0.1180) & 62 \\
+Mexico & -0.0502 & (0.2249) & -0.4110 & (0.4020) & 65 \\
+SouthAfrica & -0.2254 & (0.2608) & -0.1249 & (0.2340) & 65 \\
+RussianFederation & 0.4917 & (0.9463) & -0.1260 & (0.2629) & 25 \\
+EUR & -0.0752 & (0.0834) & -0.0123 & (0.0681) & 65 \\
+OPEC & 0.0550 & (0.2239) & -0.0625 & (0.1463) & 65 \\
+ROW & -0.3271 & (0.3826) & 0.2731 & (0.2595) & 65 \\
+SAM & -0.4285 & (0.2912) & 0.1252 & (0.0886) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run Transportation Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & -0.0349 & (0.0561) & 0.0122 & (0.0355) & 65 \\
+Canada & 0.1162 & (0.1076) & -0.0358 & (0.0357) & 65 \\
+NewZealand & -0.2972 & (0.1861) & 0.2164 & (0.1760) & 65 \\
+UnitedStates & -0.0687 & (0.1136) & 0.0402 & (0.0746) & 63 \\
+ChinaandHongKong & -1.0076 & (0.6506) & 0.3593 & (0.3193) & 63 \\
+Japan & -0.1562 & (0.1598) & 0.1424 & (0.2007) & 65 \\
+UnitedKingdom & -0.0066 & (0.1073) & 0.0915 & (0.0958) & 65 \\
+India & 0.0659 & (0.2372) & -0.0383 & (0.1587) & 65 \\
+Brazil & 0.5827 & (0.7923) & -0.1394 & (0.5420) & 65 \\
+RepublicofKorea & 0.0773 & (0.2416) & -0.0826 & (0.2538) & 62 \\
+Mexico & -0.0849 & (0.3012) & -0.5687 & (0.5478) & 65 \\
+SouthAfrica & -0.1172 & (0.2126) & 0.1893 & (0.2034) & 65 \\
+RussianFederation & 1.5891 & (1.9512) & -0.4514 & (0.5569) & 25 \\
+EUR & -0.0245 & (0.0562) & 0.0005 & (0.0489) & 65 \\
+OPEC & -0.0007 & (0.4067) & -0.0977 & (0.2652) & 65 \\
+ROW & -0.1733 & (0.2404) & 0.1195 & (0.1587) & 65 \\
+SAM & -0.8215* & (0.4888) & 0.2406 & (0.1484) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run Other Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & 0.1835 & (0.3887) & -0.2289 & (0.2533) & 65 \\
+Canada & -0.0658 & (0.1075) & -0.0030 & (0.0344) & 65 \\
+NewZealand & -0.0207 & (0.2188) & 0.0057 & (0.2150) & 65 \\
+UnitedStates & -0.0719 & (0.2978) & 0.0951 & (0.2027) & 63 \\
+ChinaandHongKong & -0.7930* & (0.4582) & 0.2626 & (0.2412) & 63 \\
+Japan & -0.1332 & (0.3880) & 0.0988 & (0.4799) & 65 \\
+UnitedKingdom & 0.1863 & (0.2326) & -0.1310 & (0.1884) & 65 \\
+India & 0.5020 & (0.6268) & -0.3644 & (0.4232) & 65 \\
+Brazil & -0.6423 & (0.5745) & 0.0807 & (0.3717) & 65 \\
+RepublicofKorea & -0.2183 & (0.1347) & 0.1584 & (0.1305) & 62 \\
+Mexico & -0.0089 & (0.3651) & -0.5155 & (0.6372) & 65 \\
+SouthAfrica & 0.3818 & (0.2844) & -0.1063 & (0.2203) & 65 \\
+RussianFederation & 2.2662 & (3.8554) & -0.4604 & (1.0196) & 25 \\
+EUR & -0.0786 & (0.0812) & -0.0157 & (0.0700) & 65 \\
+OPEC & -0.8810* & (0.4469) & 0.3495 & (0.2739) & 65 \\
+ROW & -0.4251 & (0.2834) & 0.1921 & (0.1808) & 65 \\
+SAM & -0.5334 & (0.4135) & 0.1456 & (0.1264) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp] \centering
+\caption{Long-Run LabourProductivity Response to Temperature}
+\begin{tabular}{lrrrrr}
+\hline
+\hline
+Country & Linear & Linear SE & Quadratic & Quadratic SE & N \\
+\hline
+Australia & 0.0192 & (0.0546) & -0.0257 & (0.0351) & 65 \\
+Canada & -0.0242 & (0.0394) & 0.0170 & (0.0141) & 65 \\
+NewZealand & -0.0181 & (0.0722) & -0.0029 & (0.0627) & 45 \\
+UnitedStates & -0.0714 & (0.0579) & 0.0582 & (0.0430) & 62 \\
+ChinaandHongKong & -0.3546 & (1.4584) & 0.1421 & (0.7427) & 55 \\
+Japan & 0.0292 & (0.0784) & -0.1148 & (0.1078) & 65 \\
+UnitedKingdom & 0.0088 & (0.0355) & 0.0057 & (0.0297) & 65 \\
+India & -1.1661 & (1.1432) & 0.8808 & (0.7707) & 45 \\
+Brazil & -0.1064 & (0.1553) & 0.0618 & (0.1134) & 65 \\
+RepublicofKorea & 0.0464 & (0.0895) & 0.0021 & (0.0911) & 62 \\
+Mexico & -0.0137 & (0.1140) & -0.0493 & (0.1876) & 65 \\
+SouthAfrica & -2.9868 & (7.8666) & 1.8610 & (4.9037) & 9 \\
+RussianFederation & -0.6266 & (0.7629) & 0.0864 & (0.1991) & 23 \\
+EUR & 0.0456 & (0.0722) & 0.0478 & (0.0631) & 65 \\
+OPEC & -0.2203 & (0.2805) & 0.3302 & (0.3015) & 52 \\
+ROW & -0.0464 & (0.1233) & 0.0136 & (0.0834) & 65 \\
+SAM & 0.3603 & (0.2632) & -0.1060 & (0.0811) & 65 \\
+\hline
+\multicolumn{6}{l}{\textit{Note:} Standard errors in parentheses. $^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01.} \\
+\end{tabular}
+\end{table}
+
+\end{document}

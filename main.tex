@@ -1,0 +1,2497 @@
+%% 
+%% Copyright 2019-2024 Elsevier Ltd
+%% 
+%% Version 2.4
+%% 
+%% This file is part of the 'CAS Bundle'.
+%% --------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'CAS Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for cas-sc documentclass for 
+%% single column output.
+
+%\documentclass[a4paper,fleqn,longmktitle]{cas-sc}
+\documentclass[a4paper]{cas-dc}
+
+%\usepackage[authoryear,longnamesfirst]{natbib}
+%\usepackage[authoryear]{natbib}
+\usepackage[all]{nowidow}
+\usepackage{blindtext}
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{pdflscape}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{bigdelim}
+\usepackage{bigstrut}
+\usepackage{booktabs}
+\usepackage{siunitx}
+% \usepackage{bm}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\setcounter{secnumdepth}{4}
+\usepackage{microtype}
+\usepackage{dsfont}
+\usepackage{hyperref}
+\usepackage[printonlyused,nolist]{acronym}
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+% \usepackage{lmodern}
+% \usepackage[natbibapa]{apacite}
+\usepackage[numbers]{natbib}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\cfoot{Page \thepage\ of \ref{LastPage}}
+\usepackage{bookmark}
+\usepackage{placeins}
+\usepackage{threeparttable}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\sisetup{
+  detect-all,
+  input-signs = + -,
+  table-number-alignment = center,
+  tight-spacing = true
+}
+
+%%%Author definitions
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+\tsc{EP}
+\tsc{PMS}
+\tsc{BEC}
+\tsc{DE}
+%%%
+
+\begin{document}
+\let\WriteBookmarks\relax
+% \def\floatpagepagefraction{1}
+% \def\textpagefraction{.001}
+\shorttitle{Precision agriculture and biofuel pass-through: how food and fuel can feed a Canadian net-zero world}
+
+\title [mode = title]{Precision agriculture and biofuel pass-through: how food and fuel can feed a Canadian net-zero world}                      
+\tnotemark[1]
+
+\tnotetext[1]{This research contains the views of the authors' alone and not the views of
+Environment and Climate Change Canada.}
+
+\begin{abstract}
+The ``Food versus Fuel" debate antagonises biofuel production claiming that it raises food prices. 
+However, biofuels accounted for 11.4 $MtCO_2$ avoided emissions in the Canadian transportation sector in 2023 alone. 
+Transportation and agriculture contributed to 45\% of Canadian GHG emissions in 2021, indicating the need to abate 
+emissions in both sectors in light of Canada's net-zero pledge by 2050. Precision-agriculture (PA) increases efficiency 
+of agricultural production, reducing fuel and fertiliser inputs, despite prohibitive fixed costs. 
+As a result, under a net-zero objective, PA could increase biofuel demand, lower food prices, and reduce agricultural 
+and transportation non-$CO_2$ and $CO_2$ emissions. We quantify the role that Canadian PA adoption plays 
+in achieving net-zero by 2050 using Environment Canada’s Multi-Sector, Multi-Region (EC-MSMR) recursive-dynamic 
+Computable General Equilibrium (CGE) model. We are the first to test PA's role in achieving net-zero targets, 
+to estimate the relative cost of PA technologies by input by crop, and account for temperature-related economic 
+damages to factor inputs in the CGE framework. We find that when Canada achieves net-zero with PA, consumption 
+increases by up to 0.31\%, crop production increases by up to 28.03\%, and food prices would reduce by
+up to 4.02\% relative to net-zero without PA. Road transportation biofuel use increases by up to 6.97\%, 
+road transportation $CO_2$ emissions fall by up to 21.33\% by 2050, and agricultural N2O emissions intensity 
+decreases by up to 1.88\%. Our study responds to SDG 7, 11, and 13 showing that PA unlocks
+emissions-abatement by increasing Canadian biofuel affordability while reducing food prices.
+\end{abstract}
+
+\begin{keywords}
+Computable General Equilibrium 
+\sep Renewable Fuel Policy 
+\sep Agricultural Efficiency \& Abatement Technologies 
+\sep Net-Zero by 2050
+\end{keywords}
+
+
+\maketitle
+\begin{acronym}[EC-MSMR] % Give the longest label here so that the list is nicely aligned
+ \acro{PA}{Precision Agriculture}
+ \acro{OECD}{Organisation of Economic Cooperation and Development}
+ \acro{METRO}{Modelling Trade at the OECD}
+ \acro{PEM}{Policy Evaluation Model}
+ \acro{MAGNET}{Modular Applied General Equilibrium Tool}
+ \acro{CET}{Constant Elasticity of Transformation}
+ \acro{ACET}{Additive Constant Elasticity of Transformation}
+ \acro{BEA}{Bureau of Economic Analysis}
+ \acro{ADF}{Augmented Dickey Fuller}
+ \acro{IV}{Instrumental Variables}
+ \acro{ARDL}{Autoregressive Distributed Lag}
+ \acro{MG}{Machine Guidance}
+ \acro{VRT}{Variable Rate Technology}
+ \acro{VRNA}{Variable Rate Nutrient Application}
+ \acro{VRPA}{Variable Rate Pesticide Application}
+ \acro{VRP}{Variable Rate Planting}
+ \acro{VRS}{Variable Rate Seeding}
+ \acro{VRI}{Variable Rate Irrigation}
+ \acro{E3MC}{Energy, Economy, Environment Model of Canada}
+ \acro{ARMS}{Agricultural Resource Management Survey}
+ \acro{ROI}{Return on Investment}
+ \acro{RTK}{Real-Time Kinematic}
+ \acro{ITMOs}{Internationally Traded Mitigation Outcomes}
+ \acro{Ymon}{Yield Monitoring}
+ \acro{Li-ion}{Lithium ion}
+ \acro{YM}{Yield Mapping}
+ \acro{LULUCF}{Land-Use and Land-Use Change and Forestry}
+ \acro{LULUC}{Land-Use and Land-Use Change}
+ \acro{LUC}{Land-Use Change}
+ \acro{FvF}{Food versus Fuel}
+ \acro{EC-MSMR}{Environment Canada's Multi-Sector Multi-Region Computable General Equilibrium Model}
+ \acro{CGE}{Computable General Equilibrium}
+ \acro{IAM}{Integrated Assessment Model}
+ \acro{SUT}{Supply-Use Table}
+ \acro{SAM}{Social Accounting Matrix}
+ \acro{IO}{Input-Output}
+ \acro{CER}{Clean Electricity Regulation}
+ \acro{MRIO}{Multi-Regional Input-Output}
+ \acro{GTAP}{Global Trade Analysis Project}
+ \acro{AEZ}{Agro-ecological zone}
+ \acro{SOE}{Small Open Economy}
+ \acro{GA}{Global Action}
+ \acro{CAA}{Canada Acts Alone}
+ \acro{LCA}{Life-Cycle Assessment}
+ \acro{EV}{Electric Vehicles}
+ \acro{ICEV}{Internal Combustion Vehicle}
+ \acro{BEV}{Battery Electric Vehicles}
+ \acro{E0}{0\% Ethanol Blend}
+ \acro{E15}{15\% Ethanol Blend}
+ \acro{B15}{15\% Biodiesel Blend}
+ \acro{E85}{85\% Ethanol Blend}
+ \acro{E100}{100\% Ethanol Blend}
+ \acro{E27}{27\% Ethanol Blend}
+ \acro{E18}{18\% Ethanol Blend}
+ \acro{B100}{100\% Biodiesel Blend}
+ \acro{LBD}{Learning by Doing}
+ \acro{PJ}{Petajoules}
+ \acro{USD}{United States Dollars}
+ \acro{CAD}{Canadian Dollars}
+ \acro{$CO_2$}{Carbon Dioxide}
+ \acro{$N_2O$}{Dinitrogen Oxide (Nitrous Oxide)}
+ \acro{$CH_4$}{Carbon Tetrahydride (Methane)}
+ \acro{$NH_4NO_3$}{Ammonium Nitrate}
+ \acro{$MtCO_2eq$}{Megatonnes of $CO_2$ equivalent}
+ \acro{$GtCO_2eq$}{Gigatonnes of $CO_2$ equivalent}
+ \acro{$MtCO_2$}{Megatonnes of $CO_2$}
+ \acro{TWh}{Terrawatt hours}
+ \acro{BUSD}{Billion United States Dollars}
+ \acro{MUSD}{Million United States Dollars}
+ \acro{BAU}{Business As Usual}
+ \acro{DAC}{Direct Air Capture}
+ \acro{CCS}{Carbon Capture and Sequestration}
+ \acro{BECCS}{Bioenergy Carbon Capture and Sequestration}
+ \acro{MAC}{Marginal Abatment Cost}
+ \acro{MACC}{Marginal Abatment Cost Curve}
+ \acro{FFV}{Flex-Fuelled Vehicle}
+ \acro{RFS}{Renewable Fuel Standard}
+ \acro{v/v}{Volume/Volume Percentage}
+ \acro{EMS}{Engine Management System}
+ \acro{CP}{Cylinder Pressure}
+ \acro{CT}{Cylinder Temperature}
+ \acro{EGO}{Exhaust Gas Oxygen}
+ \acro{AFR}{Air-Fuel Ratio}
+ \acro{IMEP}{Indicated Mean Effective Pressure}
+ \acro{LHV}{Lower Heating Value}
+ \acro{RON}{Research Octane Number}
+ \acro{MON}{Motor Octane Number}
+ \acro{GHG}{Greenhouse Gas}
+ \acro{HLFB}{High-Lignin Fermentation Byproducts}
+ \acro{N}{Nitrogen}
+ \acro{MT}{Mato Grosso State}
+ \acro{EU-KLEMS}{European Union Capital-Labour-Energy-Materials-Services}
+\acro{USD/gal}{US dollars per gallon}
+ \acro{MESP}{minimum ethanol selling price}
+ \acro{BTA}{Border Tax Adjustment}
+ \acro{MEA}{Monoethanolamine}
+ \acro{TFP}{Total Factor Productivity}
+ \acro{MPSGE}{Mathematical Programming System for General Equilibrium}
+ \acro{GAMS}{General Algebraic Modelling System}
+ \acro{ETS}{Emissions Trading System}
+ \acro{UNFCCC}{United Nations Framework Convention on Climate Change}
+ \acro{AEO}{American Energy Outlook}
+ \acro{IEO}{International Energy Outlook}
+ \acro{EPA}{Environmental Protection Agency}
+ \acro{RA}{Representative Agent}
+ \acro{CES}{Constant Elasticity of Substitution}
+ \acro{KLEM}{Capital-Labour-Energy-Materials}
+ \acro{KLE}{Capital-Labour-Energy}
+ \acro{KL}{Capital-Labour}
+ \acro{M}{Materials}
+ \acro{E}{Energy}
+ \acro{K}{Capital}
+ \acro{CGO}{Coal-Gas-Oil}
+ \acro{R}{Resources}
+ \acro{L}{Labour}
+ \acro{ELE}{Electricity}
+ \acro{FOC}{First Order Condition}
+ \acro{NRCan}{Natural Resources Canada}
+ \acro{ODE}{Ordinary Differential Equation}
+ \acro{MDE}{Matrix Differential Equation}
+ \acro{BCA}{Border Carbon Adjustment}
+ \acro{CBAM}{Carbon Border Adjustment Mechanism}
+ \acro{EMH}{Energy Modelling Hub}
+ \acro{MMCF}{Multi-model comparison forum}
+ \acro{ISTC}{Investment-Specific Technical Change}
+ \acro{KATC}{Capital Augmenting Technical Change}
+ \acro{DBE}{Demand-based Emissions}
+ \acro{ARIMA}{Autoregressive Integrated Moving Average}
+ \acro{FAIR}{Finite Amplitude Impulse Response}
+ \acro{CONOPT3}{Convexity Optimiser v.3}
+ \acro{NLP}{Non-linear Programming}
+ \acro{MCP}{Multiple Complimentarity Programming}
+ \acro{QCP}{Quadratically Constrained Programming}
+ \acro{WLS}{Weighted Least Squares}
+ \acro{USDA}{United States Department of Agriculture}
+ \acro{HCCME}{Heteroskedasticity-consistent Covariance Matrix Estimator}
+ \acro{ACT}{Agricultural Clean Technology}
+ \acro{ADVT}{Advanced Abatement Technologies (Industrial)}
+ \acro{AR(p)}{autoregression with p lagged terms}
+ \acro{IID}{Independent and Identically Distributed}
+ \acro{CLT}{Central Limit Theorem}
+ \acro{E2020}{Energy 2020}
+ \acro{ITC}{Investment Tax Credit}
+ \acro{OBPS}{Output-based Pricing System}
+ \acro{CFR}{Clean Fuel Regulations}
+ \acro{GDP}{Gross Domestic Product}
+ \acro{G7}{Canada, USA, Japan, Italy, France, Germany, and the UK}
+ \acro{OPEC}{Organisation of Petroleum Exporting Countries}
+ \acro{DICE}{Dynamic Integrated Climate-Economy}
+ \acro{UNSNA}{United Nations System of National Accounts}
+ \acro{SEEA}{System of Environmental Economic Accounting}
+ \acro{$CO$}{Carbon Monoxide}
+ \acro{$HC$}{Hydrocarbon}
+ \acro{$NO_x$}{Nitrogen Oxides}
+ \acro{FAO}{Food and Agriculture Organisation of the United Nations}
+ \acro{EROI}{Energy Return on Investment}
+ \acro{GIS}{Geographic Information System}
+ \acro{CDM}{Clean Development Mechanisms}
+ \acro{Fgas}{Fluorinated Gas}
+ \acro{ROW}{Rest of the World}
+ \acro{PV}{Photovoltaic}
+ \acro{Mha}{Megahectares}
+ \acro{SDG}{Sustainable Development Goals}
+ \acro{PWT}{Penn World Tables}
+ \acro{CLP}{Crop and Livestock Products}
+ \acro{RNG}{Renewable Natural Gas}
+ \acro{DBE}{Demand-Based Emissions}
+ \acro{CI}{Composite Input}
+\end{acronym}
+
+\section{Introduction}
+It was established at COP21 in Paris in 2015 that there is a growing need to abate \ac{GHG} emissions globally to limit warming to 
+1.5\degree C to 2\degree C relative to pre-industrial levels. It was also agreed at COP21 that by 2025, 
+emissions levels must have peaked and by 2030, we must observe a 43\% emissions reduction relative to 2005 
+levels and hit net-zero by 2050 in order to obtain 1.5\degree C warming \citep{unfccc_2015}. The use of biofuels 
+in transportation can reduce \ac{GHG} emissions by 410-640 \ac{$MtCO_2eq$}/year in the USA \citep{brown_biofuel_2023} 
+partially due to their low sulphur concentration \citep{zhao_how_2020}. In Canadian transportation, the \ac{CFR} have 
+already accounted for 8.4 \ac{$MtCO_2$} in 2022 and 11.4 \ac{$MtCO_2$} in 2023 of avoided emissions \citep{navius_research}. 
+The \ac{FvF} debate opposes climate objectives and food production in the agricultural sector given growing food demand 
+requirements by 2050. The agricultural sector is emissions-intensive, largely due to the blanket application of chemical 
+fertilisers and pesticides \cite{sethi_impact_2022,zhan_evolution_2021} and on-farm fuel use \citep{balafoutis_precision_2017}. 
+This paper posits that an incentive to adopt \ac{PA} (the shadow price of emissions from an economy-wide net-zero cap), a set of 
+cost-prohibitive, efficiency-enhancing, and emissions-reducing agricultural production technologies, could offer indirect 
+subsidisation of biofuel and food production in Canada. This emissions pricing or trading incentive structure would serve 
+to decarbonise the agricultural sector and the transportation sector while mitigating the \ac{FvF} debate. This paper 
+contributes to Canada's decarbonisation pathways and abatement strategies to reach Paris agreement targets by 2050 and 
+to achieve \ac{SDG} 7, 11,  and 13 as we look to discover ways to increase the affordability of clean and renewable 
+energy, ameliorate the sustainability of Canadian communities, and engage climate action.
+\subsection{Food Versus Fuel}
+The \ac{FvF} debate argues against food shortages and rising food prices due to the use of agricultural 
+production from food to transportation fuel \citep{ifpri_2008}. Proponents of this debate often cite 
+that the world requires 70\% more food by 2050 from 2005 levels \citep{fao_2009} and 56\% more food 
+by 2050 relative to 2010 \citep{ranganathan_how_2018} and that producing biofuels counteracts this 
+objective. Biofuels comprise a set of renewable fuels already present in gasoline and diesel in 
+limited quantities that are produced from biomass feedstocks and mixed with refined oil. First 
+generation biofuels include biodiesels produced from oilseed feedstocks such as rapeseed and 
+vegetable oils and ethanol produced from sugary grain feedstocks such as corn, sorghum, or soybeans \citep{thompson_agricultural_2012a}. Second generation biofuels include biodiesel and ethanol produced from inedible miscanthus. Third generation biofuels include biofuels produced from cellulosic feedstocks such as algae, which are also inedible \cite{thompson_agricultural_2012b,karpagam_algae_2023}. 
+
+In this paper, we will be focusing solely on first generation biofuels. While bioenergy is the most 
+adopted form of renewable energy in the US \citep{struhs_ultrasonic-assisted_2021}, 
+it is cited as less acceptable and effective at abating emissions than solar and wind 
+electricity \citep{vandijk_2024}. However, biofuels such as ethanol and biodiesel are paramount to reduce transportation end-use 
+emissions on a life-cycle basis and are argued to be more effective than \ac{BEV}s in reducing 
+transportation emissions \citep{gauto_hybrid_2023}. Like electricity, biofuel production and 
+use require subsidisation to become cost-effective \citep{ajanovic_biofuels_2011}. The lack of political
+support for biofuels caused by the \ac{FvF} debate has inhibited its potential as an abatement technology \citep{tomei_food_2016}.
+
+Despite public perception, the \ac{FvF} overlooks several important considerations. 
+While first generation biofuels are land intensive
+(1540 \ac{Mha} produces 172 $\frac{L}{ha}$ of oil from corn \citep{christi_2007}), 
+third generation biofuels derived from microalgae require 2 \ac{Mha} 
+to produce 136900 $\frac{L}{ha}$ of biodiesel \citep{bhagea_microalgae_2019}. 
+While cellulosic biofuel feedstocks respond to 
+the land intensity of biofuel production, there are economic and geographic 
+limitations that have prohibited their development \cite{ajanovic_biofuels_2011,lynd_grand_2017}. 
+Additionally, the use of non-food crops as fuel feedstocks may 
+still redirect land that would have otherwise been used for food crops to non-food crops \citep{thompson_agricultural_2012b}.
+The \ac{FvF} debate also advocates for a mere 20\% of the 
+world's poor population who are urban \citep{thompson_agricultural_2012b}. 
+The rural poor may benefit from increased food prices and an alternative market to 
+sell produce (depending on profit appropriation from other actors in the agri-food sector) 
+\cite{thompson_agricultural_2012b,tomei_food_2016}. 
+Finally, The \ac{FvF} debate ignores the potential to convert inedible biomass to 
+feed the urban poor in the event of food shortages \citep{thompson_agricultural_2012b}.
+The opportunity cost of land, the characterisation of the poor, and conceptions of ``food" are three shortfalls of the \ac{FvF} debate.
+
+This is not the first time a global food shortage has been feared. In his 1803 \textit{An Essay on the Principle of Population}, 
+Thomas Malthus predicted that population growth would outstrip food growth and cause famine \citep{malthus_2000}.
+However, technological innovation inducing efficiency or productivity improvements in the agri-food sector has caused 
+food production to outstrip population growth.
+\ac{PA} is another improvement that plays a crucial role in overcoming environmental and production constraints.
+\subsubsection{Biofuel Use in Transportation}
+Ethanol and biodiesel are underused in transportation, comprising 5.34\% of conventional transportation fuels 
+globally in 2022 \citep{Russo2025-lz}. In Canada and the US, blends range between 10\% and 85\%. Registered 
+\ac{E85}s comprised only 7.37\% of all registered motor vehicles in the US and registered \ac{EV}s comprised 
+1.25\% \cite{us_department_of_energy_vehicle_technologies_office_alternative_nodate,united_states_department_of_transportation_bureau_of_transportation_statistics_national_2019}. Even in 2022, the \ac{EV} 
+market share is depressed compared to \ac{FFV}s, particularly in passenger transportation in the US, Canada,
+and Brazil. Therefore, \ac{FFV}s may pose an intermediate solution to decarbonise the transportation sector.
+\paragraph{Regulated Use}
+In Canada, the biofuel regulation landscape is similar. Across provinces, 
+renewable fuel mandates require between 5\%-10\% ethanol and 2\%-5\% biodiesel. 
+Qu\'{e}bec and Ontario have pledged to increase the renewable content requirements 
+in gasoline to 15\% and Qu\'{e}bec has pledged to increase renewable 
+content requirements in diesel to 10\% by 2030 as part of the Cleaner Transportation 
+Fuels regulations of the provinces \citep{eccc_2020}. 
+\paragraph{Ethanol Combustion Characteristics}
+To accommodate higher ratios of ethanol in gasoline, adjustments must be made to the fuel supply system,
+\ac{EMS}, intake, exhaust system, combustion chamber design, and lubrication system \citep{azhaganathan_critical_2022}.
+In terms of engine efficiency and power, \citet{machado_flex-fuel_2021} find that overall engine efficiency increased by 
+5.5\% comparing \ac{E100} to \ac{E0} engines. This also results in increased engine power by 3.9\% \citep{machado_flex-fuel_2021}. 
+The anti-knock index also increases with higher ethanol content due to the higher octane levels which have positive impacts on 
+engine longevity \cite{machado_flex-fuel_2021,azhaganathan_critical_2022}. However, 
+tailpipe \ac{$CO_2$} emissions are higher with higher ethanol content. Instead, life-cycle \ac{$CO_2$} emissions are reduced through biofuel 
+feedstock production and liquefaction (\autoref{fig:Biofuel Production}) versus crude oil extraction and refining. 
+For corn, there are 19-48\% less emissions compared to conventional gasoline (\autoref{fig:Biofuel Emissions}). 
+Emission reductions due to the use of biofuels produced through miscanthus and jatropha feedstocks could reach 77\% 
+to 115\%. Engine efficiency and power improvements, reduced knocking, and lower life-cycle emissions indicate that 
+higher ethanol blends in gasoline may benefit gasoline consumers.
+\subsection{Precision Agriculture}
+\subsubsection{Precision Agriculture and Achieving Net-zero by 2050}
+As mentioned, wider adoption of biofuels in transportation requires subsidisation. 
+However, direct biofuel subsidies are contentious due to the \ac{FvF} debate 
+\cite{ajanovic_biofuels_2011,tomei_food_2016}. 
+Indirect subsidisation can be achieved through carbon pricing or emissions 
+trading which would reduce cost of abatement technologies relative to 
+conventional technologies in biofuel production. Abatement technologies 
+can be linked to production such as sectoral \ac{CCS}, require technology-switching
+like electric arch furnaces 
+in iron and steel production, or can form an entirely new market such as \ac{DAC}. 
+\ac{DAC} avoids alteration of sectoral production already path-dependent 
+on fossil energy, but is cost-prohibitive and underutilised. This leaves a crucial 
+role to existing and emerging sectoral production abatement technologies in sectors 
+that are more emissions-intensive to achieve net-zero by 2050.
+
+The agricultural sector remains a considerable emitter, 
+particularly of non-\ac{$CO_2$} \ac{GHG}s. 
+The \ac{FAO} estimates that crop and livestock 
+production is responsible for 9.3 \ac{$GtCO_2eq$}
+and agricultural land use and crop and livestock emissions
+ have grown over time \autoref{fig:Time Series breakdown of ag emissions} 
+ \citep{fao_2020}. While agricultural emissions have decreased as a 
+ percentage of global \ac{GHG} emissions, the sector still comprised 
+ 17\% of global emissions in 2018 \citep{fao_2020}. Crop and livestock 
+ production accounts for approximately 10\% of Canada's \ac{GHG} 
+ emissions \citep{aafc_2023_GHG}. Crop production process and fuel 
+ use emissions have grown relative to total sectoral emissions 
+ (\autoref{fig:Agricultural Emissions in Canada by subsector}). 
+ While animal agriculture still makes up the majority of agricultural 
+ process emissions (predominantly \ac{$CH_4$}), refined oil and coal 
+ combustion forms a greater share in crop agriculture (67.53\% and 56.18\%) 
+ than animal agriculture (32.47\% and 43.82\%).
+\subsubsection{The Status of PA}
+
+\ac{PA} reduces fuel, 
+fertiliser, and pesticide input costs per unit of output \cite{balafoutis_precision_2017,cilento_2022}. 
+Examples of \ac{PA} include \ac{YM}, \ac{Ymon}, \ac{VRT}, and \ac{MG}. Particularly, \ac{VRNA} 
+offers the highest and most quantified reduction in process \ac{$N_2O$} soil emissions and \ac{MG} 
+offers the highest and most quantified reduction in combustion \ac{$CO_2$} emissions. Higher \ac{PA} adoption could reduce agricultural soil and combustion \ac{GHG} emissions, optimise yield to foster global food security, and could increase the possibility of biofuel production by reducing feedstock costs. However, many \ac{PA} technologies remain cost-prohibitive. \ac{MG} adoption in the US varies between 50\% and 80\% from 2016-2019 across crop types (\autoref{fig:MG Adoption}) and \ac{VRT} varies between 14\% and 25\% between 2016-2019 with corn being an outlier in 2016 at 37\% adoption (\autoref{fig:VRT Adoption}). Like the US, Canadian \ac{VRT} adoption trails significantly behind \ac{MG} in most provinces with average adoption being 16\% and 27\% respectively (\autoref{fig:Precag Adoption Rates Canada}). \ac{VRT}'s limited-adoption can be largely attributed to scalability, implying that required input expenditures prohibit large-scale expansion \citep{mcfadden_2023}. Emissions-pricing or cap-and-trade systems could permit broader adoption of \ac{PA} \cite{balafoutis_precision_2017,cilento_2022}. These systems act as incentives for abating production practices by making fossil fuel and process emission inputs more costly. This would increase the incentive to adopt \ac{PA} for farmers on a cost-reduction basis.
+
+\subsection{Objectives}
+The objective of this paper is to determine how crucial a role \ac{PA} will play in achieving net-zero by 2050. 
+We use \ac{EC-MSMR} to test whether \ac{PA} incentives through a net-zero cap-and-trade system is an 
+optimal response to the \ac{FvF} debate by incentivising increased biofuel use in transportation while reducing food prices. 
+We hypothesize that the policy will increase fossil fuel input costs and incentivise \ac{PA} due to it's lower emissions-intensity. 
+Greater output of biofuel feedstocks through increased \ac{PA} efficiency would then lead to lower food prices and 
+greater biofuel use in transportation as biofuel feedstock costs decline. 
+We examine the impact of a net-zero cap-and-trade system on \ac{PA} adoption when \ac{CAA} and identify the 
+role \ac{PA} would play in achieving this cap.
+We also stress-test these results under a case where \ac{DAC}, \ac{CCS}, and \ac{ADVT} are adopted when \ac{CAA}, 
+with and without climate damage accounting, and stochastic agricultural \ac{TFP}. We are the first to estimate and implement \ac{PA} costs, 
+emissions intensity reductions, and stochastic output by crop 
+as well as economy-wide climate damage coefficients by factor input in a 
+recursive-dynamic multi-region, multi-sector \ac{CGE} model.
+
+Section 2 reviews prior attempts to test the \ac{FvF} debate and other research surrounding \ac{PA} technologies. 
+Section 3 introduces \ac{EC-MSMR}, outlines model assumptions, and reviews \ac{CGE} technology implementation methodologies. 
+Section 4 outlines data preparation required to extend \ac{EC-MSMR} and address the research gaps identified in section 2 and section 3. 
+Section 5 outlines policy simulations and sensitivities. 
+Section 6 demonstrates results, provides interpretations, and contextualises with other works. 
+Section 7 summarises, concludes, and outlines limitations and future research opportunities.
+
+% Literature Review
+
+\section{Literature Review}
+We provide a comprehensive literature review of previous attempts to debunk the \ac{FvF} debate and examine the usage of \ac{CGE} or \ac{MRIO} models. 
+Secondly, we review previous attempts to identify cost structures and barriers to \ac{PA} adoption to better understand how to characterise \ac{PA} in \ac{EC-MSMR}. 
+Finally, we outline previous works that employ \ac{EC-MSMR}.
+\subsection{Food Versus Fuel}
+\subsubsection{Feedstock Production Constraints and Regional Dependency}
+Previous attempts to debunk the \ac{FvF} debate have recommended second or third generation biofuel feedstocks such as lignocellulosic feedstocks \cite{thompson_agricultural_2012b,lynd_soil_2024} and crop residues \citep{lynd_soil_2024} or harvest marginal lands that could not otherwise have been used to produce food \cite{poudel_2012,Russo2025-lz}. Conservation farming practices and double-cropping maize and soybean through intercropping or crop rotation have also been explored \cite{moreira_2020,viccaro_2022}. However, \ac{FvF} arguments often arise during times of high crop and food price volatility such as 2008 and 2014, stunting biofuel growth and development of alternative strategies \citep{ajanovic_biofuels_2011}. Meanwhile, other renewables have thrived during these crises, limiting biofuel competitiveness \citep{lynd_grand_2017}. \citet{preethi_lignocellulosic_2021} also mention that the convertibility of cellulosic feedstocks to biofuels depends on the cellulose versus lignin content. Cellulosic feedstocks with a higher cellulose or hemicellulose content are better used as biofuel feedstocks than those with a higher lignin content, often necessitating lignin removal to recover the sugars required for biofuel production. \citet{preethi_lignocellulosic_2021} estimate that this could contribute up to 30\% of the cost of biofuel production with other pretreatment costs. Additionally, a technoeconomic study on lignocellulosic biomass concludes that second-generation ethanol produced from coffee pulp, itch grass, and agave bagasse have an \ac{MESP} that would not be cost competitive in Mexico versus the 2.5\ac{USD/gal}, and all second-generation options would not be cost-competitive in the US as they all have an \ac{MESP} greater than the free-on-board price of 1.5\ac{USD/gal} (average \ac{MESP} of 2.2\ac{USD/gal}) \cite{SADHUKHAN2019100230}. Conventional biofuels derived from corn or sugarcane residues are efficient but currently insufficient to meet energy needs \cite{preethi_lignocellulosic_2021,glauber_2023}. Finally, growing lignocellulosic feedstocks on marginal land would not avoid competition for land \citep{thompson_agricultural_2012b} or resources \citep{viccaro_2022}, and crop residues still require scaling to be converted into useable feedstocks \citep{glauber_2023}. 
+
+Biofuel feedstock production and the feasibility of alternative strategies are regionally dependent. \citet{lynd_soil_2024} conclude that returning \ac{HLFB} from biofuel production to the field could result in a ``win-win" through double \ac{N} application; however, it is site-specific. \citet{viccaro_2022} propose a crop-land suitability model for rapeseed and cardoon and focus on Basilicata in Italy. They determine that local factors affect crop productivity and biofuel feedstock yields, particularly rainfall and irrigation, and emphasise the strong spatial variability in the magnitude of impacts on the Water-Energy-Food nexus. However, the authors admit that their study neglects climatic and economic assessment on land feasibility to grow rapeseed and cardoon. Most importantly, their study reveals that the feasibility of biofuel production is interregionally dependent and that a climatic assessment of feedstock production would be a valuable addition to this literature. Our focus lies on first-generation biofuel feedstocks including grains, sugarcrops, and oilseeds due to the scaling limitations of alternative feedstock production. As discussed, we use a multi-region, multi-sector \ac{CGE} model with emissions accounting to respond \citet{lynd_soil_2024} and \citet{viccaro_2022}.
+\subsubsection{CGE Applications of FvF}
+\ac{CGE} models capture interaction and trickle-down effects of climate policy, clean fuel regulations, trade restrictions, and other macroeconomic policies or shocks \cite{lu_2011,Puspitawati_Nurdianto_Pambudi_Alamsyah_Pakerti_Maharani_2024}. Specifically, \ac{CGE}s test competitiveness in commodity production and competition for scarce resources such as land \citep{beckman_market_2018}. \citet{SAJEMS593} compare advantages of \ac{CGE}, \ac{IO}, and \ac{SAM} models and find the highest redistribution of resources across sectors in \ac{CGE} results. However, single-region \ac{CGE}s miss biofuel feedstock trade, particularly the comparative advantages of major feedstock exporters. \citet{villatoro_flores_analysis_2016} focus on rice biofuel feedstock production feasibility in Japan and find reductions in rice consumption with higher ethanol blends. However, they exclude trade in biofuel feedstocks between regions and assume Cobb-Douglas production. \citet{ge_non-grain_2014} investigate the impact of Chinese non-grain fuel ethanol (sweet sorghum and cassava) projects on food price, supply, and consumption. The authors find increased food prices by 1.725\% to 1.855\%, lower food consumption in urban areas, and increased food consumption in rural areas by 0.31\% to 0.53\%. However, \citet{ge_non-grain_2014}'s model assumes that China is a \ac{SOE}. On the other hand, \citet{Puspitawati_Nurdianto_Pambudi_Alamsyah_Pakerti_Maharani_2024} conduct an analysis using 2016 Indonesian \ac{IO} tables with a single-region \ac{CGE} and conclude that biodiesel production from palm oil is necessary to develop energy and food security in Indonesia. These three studies indicate that the \ac{MRIO} framework is best suited to study the \ac{FvF} debate due to regional comparative advantages in energy sectors.
+
+\ac{MRIO} and multi-region \ac{CGE} studies reach different conclusions than their single-region counterparts. \citet{lu_2011} studies the impact of  US' \ac{RFS} and other renewable fuel policies on commodity prices in Brazil, the EU, and the USA. He finds that only first generation biofuel production increases food insecurity while second or third generation feedstocks reduce it. However, first generation subsidies achieve reductions in food insecurity by reducing production costs. \citet{poudel_2012} find that necessary biofuel feedstock production could require increased yields by 43\% by 2050 if pasture land were converted to farmland and grain demand was capped at 20\%. They also find that switchgrass and miscanthus harvested on marginal land could produce more biofuel per unit of land, but are intensive in exhaustible resources. Both studies use interregional \ac{CGE} models and conclude that improving agricultural production efficiency escapes the \ac{FvF} debate. \citet{lu_2011} and \citet{poudel_2012} demonstrate the need for an \ac{MRIO} framework as food insecurity occurs mostly in underdeveloped nations \citep{lu_2011} and biofuel producers are attractive to small-scale farmers to increase their income in developing countries \citep{thompson_agricultural_2012b}. 
+
+Developed countries use biofuels to achieve energy security \citep{poudel_2012}. \citet{banse_global_2014} find that international grain prices could increase more than 30\% for a $<1.5\%$ increase in biofuel blends when EU and US biofuel mandates are enacted. However, when Brazilian, Japanese, and Chinese mandates are accounted, biofuel blends double and global commodity prices rise minimally due to strong domestic grain production. However, Chinese arable land requirements increase by 4\%, limiting the short-term feasibility of these results as China only uses 12.8\% of its land for agricultural production \citep{mukhopadhyay_food_2018}. \citet{beckman_market_2018} note that China's goals of reaching a 15\% biofuel blend in gasoline and diesel by 2030 \citep{banse_global_2014} may be limited as 80\% of Chinese ethanol inputs remain land-intensive maize and wheat. While \citet{beckman_market_2018} cite that waste cooking oil for feedstock may increase, imports of first-generation feedstocks would be necessary to achieve China's pledges and would counteract China's goal of 95\% grain self-sufficiency by 2030. \citet{mukhopadhyay_food_2018} mention that China has already become a net grain importer and note that this deficit is likely to grow from 420~\ac{MUSD} in 2010 to 1.674~\ac{BUSD} by 2030 with no policy intervention. Arable land constraints are a primary caveats prohibiting China from achieving 95\% self-sufficiency and~\ac{E15} in transportation fuels by 2030 and what intensify the \ac{FvF} debate more broadly. Deforestation resulting from the expansion of feedstock production is another primary concern due to negative~\ac{LULUCF} consequences \citep{beckman_market_2018}. Both \citet{beckman_market_2018} and \citet{mukhopadhyay_food_2018} exclude emission accounting and would be unable to price emissions, disincentivising deforestation while subsidising less emissions-intensive technologies. On the other hand, \citet{moreira_2020} cite emission reductions due to~\ac{LUC} as a result of double cropping soybean and maize. While double and intercropping procedures may not need incentives to become cost effective, automated emissions-abating technologies such as~\ac{PA} require subsidisation which would necessitate emissions pricing to accomplish.
+
+There have been mixed quantitative conclusions on how biofuel production impacts food prices and emissions in \ac{CGE} models. Primarily, these results are sensitive to regional comparative advantages, relative land endowments, emissions accounting, and technology adoption. \ac{EC-MSMR} is unique as it is recursive-dynamic, multi-region, and has emissions accounting. This permits capital, land, and resource accumulation and regional heterogeneity, technology diffusion and \ac{LBD}, and emissions pricing. An element missing in previous \ac{CGE} studies and in \ac{EC-MSMR} is \ac{PA}. Incentivising \ac{PA} with cap-and-trade systems or emissions pricing could enhance feedstock yields which would reconcile increased food and fuel demand while abating emissions.
+\subsection{Precision Agriculture}
+\ac{PA} affects prices through reducing input costs, leading to lower crop prices or product differentiation through labelling \citep{balafoutis_precision_2017}. \ac{EC-MSMR} assumes that each sector produces a homogeneous product, limiting the viability of within-sector product differentiation. Thus, we focus on estimating input cost structure of \ac{PA} relative to conventional production. However, the literature is dated and there are some methodological issues and questionable assumptions.
+\subsubsection{VRT}
+\paragraph{Adoption and Environmental Impacts}
+There are several types of \ac{VRT}. \ac{VRNA} is a subcategory of \ac{VRT} that identifies the status of the crop and correlates it with nutrient needs \citep{balafoutis_precision_2017}. \citet{khan_myth_2007} mention that the production and application of nitrogen fertilisers is emissions intensive. In fact, the agricultural sector has contributed up to 80\% of anthropogenic \ac{$N_2O$} emissions \citep{sehy_nitrous_2003}. A more recent study estimates that \ac{N} fertilisers account for up to 1.2\% of global \ac{GHG} emissions \citep{jovarauskas_comparative_2021}. \ac{VRNA} reduces demand for nitrogen fertiliser production, which is intensive in \ac{$CH_4$} and \ac{$NH_4NO_3$}, and application, reducing \ac{$N_2O$} emissions \citep{balafoutis_precision_2017}. \ac{VRNA} could reduce \ac{$N_2O$} emissions on corn farms by 34\% in low-yielding areas \citep{sehy_nitrous_2003}. Another estimate reaches 40\%, however this is derived from catalytic \ac{$N_2O$} abatement systems in \ac{$NH_4NO_3$} production rather than field application \citep{brentrup_2008}. \citet{sehy_nitrous_2003}'s results suffer from limited external validity as they are only applicable for low-yielding maize fields and \citet{brentrup_2008}'s results are only applicable to nitrogen fertiliser production. Furthermore, the nitrogen-reducing and efficiency-enhancing potential of \ac{VRNA} depends on field and crop characteristics. Due to these heterogeneities, the yield-enhancing benefit of \ac{VRNA} could reach 6\%-46\% on a input (specfically \ac{$N_2O$}) cost-reduction basis \citep{koch_economic_2004}. \citet{glenn_soil_2021} mention that \citet{sehy_nitrous_2003} is the only successful attempt to quantify the \ac{$N_2O$} emission reduction potential of \ac{VRNA}. \citet{balafoutis_precision_2017} and \citet{glenn_soil_2021} cite the need for research to quantify the impact of \ac{PA} on \ac{GHG} emissions.
+\paragraph{Overhead Costs and Barriers to Adoption}
+In 2016, less than 30\% of US agricultural land employed \ac{VRT} \citep{mcfadden_2023} (\autoref{fig:VRT Adoption}). Technology scaling is primarily culpable limiting adoption to large commercial farms \citep{mcfadden_2023}. \ac{VRT} has yield-enhancing and cost-reducing benefits \cite{balafoutis_precision_2017,koch_economic_2004}, but these benefits are variable. \citet{tekin_2010} estimates the nitrogen cost-reducing benefits between 10\% to 34\% and productivity enhancements between 1\% to 10\%. \citet{schimmelpfennig_2016} estimate that \ac{VRT} has 32\% higher capital costs and 19\% higher labour costs than conventional agriculture. However, these estimates are based on US corn farms using \ac{ARMS} data, highlighting the need to estimate \ac{PA} input cost parameters by crop.
+\subsubsection{MG}
+\paragraph{Adoption and Environmental Impacts}
+\ac{MG} varies in efficiency and cost depending on the boom size and type. \ac{MG} systems with a sub-meter receiver bolted to the sprayer and those with \ac{RTK} positioning systems are most renowned \citep{shockley_whole_2012}. \ac{MG} reduces fuel, chemical, and seed inputs over-applied from deviations in farm implement passes, particularly at the end of each row when turning around. Bolt-on systems are cheaper but less precise than \ac{RTK} systems \citep{shockley_whole_2012}. \ac{MG} is more broadly adopted than \ac{VRT} in the US and Canada according to \citet{mcfadden_2023} and \citet{statscan_2022} due to more time to scale (\autoref{fig:VRT Adoption}, \autoref{fig:MG Adoption}). \citet{mcfadden_2023} list lower variable input costs and increased free time in the cab as two primary benefits of \ac{MG}.
+\paragraph{Overhead Costs and Barriers to Adoption}
+While US adoption rates of \ac{MG} already exceed 50\% for some crops \citep{mcfadden_2023}, capital costs still prohibit adoption for small- or medium-scale farmers in Canada and the USA. \citet{shockley_whole_2012}, \citet{grisso_2008}, \citet{batte_economics_2006}, and \citet{schimmelpfennig_2016} estimate the overhead capital cost of bolt-on auto-steer systems at \$6000-\$7000 and \ac{RTK} systems at \$30000-\$50000. \citet{shockley_whole_2012} amortise these costs over a ten-year useful life assuming 8\% interest to reach \$980 and \$4900 respectively. \citet{schimmelpfennig_2016} estimates the increase in upfront capital costs associated with \ac{MG} at 135\%. These upfront capital costs explain why \ac{MG} is only affordable for large commercial operations \citep{mcfadden_2023}. \citet{shockley_whole_2012} estimate reductions in herbicide, seed, and nitrogen costs at  6.94\%, 2.24\%, and 2.22\%, respectively. \citet{schimmelpfennig_2016} estimates labour costs to be 26.5\% less than non-adopters averaged across size of operation. Whereas, \citet{bora_energy_2012} estimate cost reductions of 5.75\% and 5.33\% in labour and fuel, respectively. Unfortunately, these results based on a sample size of $N = 60$, limiting asymptotic validity. \citet{batte_economics_2006} model three hypothetical field shapes and boom sizes with and without waterways and estimate average savings per hectare at \$5.25/ha-\$6.12/ha, increasing with boom size and waterways. All input cost results suffer from limited scope in field characteristics, crop representation, and methodological concerns. Previous attempts to estimate the costs of \ac{PA} are dated, based on a homogeneous crop or simulated conditions, and suffer from a small sample size. \autoref{tab:Summary of Coefficients} summarises an input cost structure for \ac{MG} relative to conventional production costs \cite{schimmelpfennig_2016,shockley_whole_2012}.
+\begin{table}[!htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{l r}
+    \hline\hline
+         Input & Cost Parameter \\
+         \hline\hline
+         Capital & 2.24\footnotemark\\
+         Labour & 0.735 \\
+         Chemicals (Pesticides \& Fertilisers) & 0.95\footnotemark\\
+         Seeds & 0.9765 \\
+         Fuel & 0.896\\ [0.5ex]
+    \hline\hline
+    \end{tabularx}
+    \caption{Input cost coefficients by input type for MG. Represents the PA-to-conventional cost ratio by input.}
+    \label{tab:Summary of Coefficients}
+\end{table}
+\footnotetext[1]{Employs the ordinary annuity formula in \citet{savci_investigation_2012} with interest as in \citet{shockley_whole_2012}. The capital cost is then divided by the non-adopter estimate as in \citet{schimmelpfennig_2016}.}
+\footnotetext[2]{Coefficients from \citet{shockley_whole_2012} are averaged by proportional weights calculated using the \ac{BEA} \ac{SUT}s for 2017 \citep{bea_2017}.}
+\subsection{Applications of the EC-MSMR model}
+The first appearance of \ac{EC-MSMR} was in \citet{bohringer_costs_2010} identify the adjustment costs of Canada's Kyoto Protocol commitments and find reduced Canadian welfare and industrial competitiveness, which is lessened when emissions trading between regions is permitted. \citet{porporino_2024} contrasts emissions pricing schemes including \ac{ITMOs} systems for Canada to achieve 2030 targets of 440\ac{$MtCO_2eq$}. \citet{porporino_2024} and \citet{bohringer_costs_2010} similarly conclude that Canada's participation in international \ac{ETS} could lead to welfare gains relative to the national \ac{ETS}. \citet{ghosh_border_2012} study the impacts of BTAs on non-\ac{$CO_2$} and \ac{$CO_2$} gases and find that broad \ac{GHG} emissions policies reduce welfare losses and \ac{BTA}s on energy intensive and trade exposed sectors reduce leakage and increase competitiveness. Additionally, \citet{ghosh_border_2012} find that when non-\ac{$CO_2$} emissions are excluded, agriculture is more competitive and output is 4\% higher versus \ac{$CO_2$}-only emissions pricing. \citet{ghosh_2022} develops and tests \ac{ADVT} in \ac{EC-MSMR} under various emissions pricing policies focusing on Molten-Oxide Electrolysis, \ac{MEA}-based \ac{$CO_2$} capture \& electrification, Electrochemical processes, and Electrified mechanical pulping in the USA. They find that \ac{ADVT} lessens \ac{GDP} and consumption losses and reduces the burden on \ac{DAC} to abate emissions, but \ac{DAC} limits \ac{ADVT} penetration and economic impact. \ac{ADVT} increase competitiveness under emissions pricing as input costs reduce by 1.58\%-8.71\%, exports increase between 0\% to 40.6\%, and imports decrease between 3.72\%-21.7\%, depending on the sector. These studies indicate that welfare losses from emissions pricing are reduced by international emissions trading, \ac{BTA}s and \ac{ADVT} increase competitiveness, and broad emissions pricing reduces agricultural free-riding.
+
+
+
+\section{Methodology}
+This section overviews our methodology including a background on \ac{IO} and \ac{CGE} modelling and descriptions of \ac{EC-MSMR}, the climate damages module, stochastic \ac{CGE}s.
+\subsection{IO and CGE modelling}
+Wassily Leontief developed and won the 1973 Nobel prize for the first \ac{IO} model in 1949 that calibrated to the US \ac{SUT} comprising 500 sectors \citep{leontief_1951}. This was an open economy model in which the production vector equalled internal plus external demand. The price vector is obtained by assuming the economy is productive (Leontief inverse is strictly positive) such that prices are greater than zero. The general equilibrium solution assumes perfectly competitive markets and requires zero economic profit, commodity market balance, and income balance \citep{arrow_existence_1954}. The zero profit condition requires balanced values of inputs and outputs, commodity market balance requires equilibrium demand and supply, and income balance necessitates the \ac{RA} to expend all income in each period, including investment. A competitive general equilibrium includes quantities and prices relative to a numeraire based on these three assumptions. More detailed descriptions specific to \ac{EC-MSMR} are listed in \autoref{sec:Appendix A}.
+\subsection{EC-MSMR}
+\subsubsection{Assumptions}
+\ac{EC-MSMR} relies on the zero profit condition, commodity market balance, and income balance. 
+The \ac{RA} is endowed with labour, capital, and resources. The \ac{RA} trades these factor input endowments for goods and services. 
+\ac{EC-MSMR} assumes that each sector produces a homogeneous good (\ac{SUT} symmetry) while sectors with advanced technologies 
+like industry have multiple production technologies to produce the same good. Full employment is assumed and final production 
+is demanded by a myopic \ac{RA} \cite{zhu_revenue_2018,ghosh_2022}. \ac{EC-MSMR} is deterministic and production is characterised 
+by nested \ac{CES} functions for each sector in each region. Thus, each input's elasticity of substitution is constant across the horizon. 
+Capital depreciates at a constant rate of $\delta = 7\%$. New capital and labour services are mobile across sectors but immobile across regions \citep{zhu_revenue_2018}. 
+Therefore, there is no capital investment across regions and no financial sector. Land is traditionally aggregated into capital, making it mobile across sectors. 
+Regions are connected through \citet{armington_theory_1969} bilateral trade. Emissions from \ac{LULUCF} are assumed to be exogenous and grow to 100 \ac{$MtCO_2eq$} 
+by 2050 \citep{eccc_2024_LTS}.
+\subsubsection{Nested CES Production Technology}
+\paragraph{Commodity Production}
+\ac{EC-MSMR} minimises production costs represented by nested \ac{CES} production functions. 
+Sectoral output is produced using resources which substitute for \ac{KLEM} inputs at 
+the top-level substitution elasticity (excluding emissions). In a typically commodity production function, 
+there are the elasticiites of substitution of \ac{KLEM} for \ac{R},\ac{KLE} for \ac{M}, \ac{KL} for \ac{E}, \ac{K} for \ac{L}, 
+electricity for fossil fuels, and gas and oil for coal, respectively (\autoref{fig:MSMR output activities}).
+% $Y_{i,r}$ is the value added of the output of $i$ in $r$ and $R_{i,r}$, $M_{i,r}$, $E_{i,r}$, $K_{i,r}$, $L_{i,r}$, $ELE_{i,r}$, $C_{i,r}$, and $GO_{i,r}$ are the values added of each input to production of $i$ in $r$. $\theta_{(KLEM)R,i,r}$, $\theta_{(KLE)M,i,r}$, $\theta_{(KL)E,i,r}$, $\theta_{KL,i,r}$, $\theta_{(ELE)CGO,i,r}$, and $\theta_{(GO)C,i,r}$ represent input cost shares.
+% \begin{align}\label{eq:comm_prod_nest}
+%     Y_{i,r} =& \Biggl[\theta_{(KLEM)R,i,r} \biggl[\Bigl[\theta_{(KLE)M,i,r} \biggl[\Bigl[\theta_{(KL)E,i,r} \biggl[\Bigl[\theta_{KL,i,r} K_i^{\frac{\sigma_{KL,i,r}-1}{\sigma_{KL,i,r}}} \nonumber\\\nonumber &+ (1-\theta_{KL,i})L_{i,r}^{\frac{\sigma_{KL,i,r}-1}{\sigma_{KL,i,r}}}\Bigr]^{{\frac{\sigma_{KL,i,r}}{\sigma_{KL,i,r}-1}}}\biggr]^{\frac{\sigma_{(KL)E,i,r}-1}{\sigma_{(KL)E,i,r}}} \\\nonumber &+ (1-\theta_{(KL)E,i})\biggl[\Bigl[\theta_{(ELE)CGO,i,r} ELE_{i,r}^{\frac{\sigma_{(ELE)CGO,i,r}-1}{\sigma_{(ELE)CGO,i,r}}} \nonumber\\\nonumber &+ (1-\theta_{(ELE)CGO,i})\biggl[\Bigl[\theta_{(GO)C,i,r} GO_{i,r}^{\frac{\sigma_{(GO)C,i,r}-1}{\sigma_{(GO)C,i,r}}} \\\nonumber &+ (1-\theta_{(GO)C,i})C_{i,r}^{\frac{\sigma_{(GO)C,i,r}-1}{\sigma_{(GO)C,i,r}}}\Bigr]^{{\frac{\sigma_{(GO)C,i,r}}{\sigma_{(GO)C,i,r}-1}}}\biggr]^{\frac{\sigma_{(ELE)CGO,i,r}-1}{\sigma_{(ELE)CGO,i,r}}}\\\nonumber &\Bigr]^{{\frac{\sigma_{(ELE)CGO,i,r}}{\sigma_{(ELE)CGO,i,r}-1}}}\biggr]^{\frac{\sigma_{(KL)E,i,r}-1}{\sigma_{(KL)E,i,r}}}\Bigr]^{{\frac{\sigma_{(KL)E,i,r}}{\sigma_{(KL)E,i,r}-1}}}\biggr]^{\frac{\sigma_{(KLE)M,i,r}-1}{\sigma_{(KLE)M,i,r}}} \\\nonumber & + (1-\theta_{(KLE)M,i})M_{i,r}^{\frac{\sigma_{(KLE)M,i,r}-1}{\sigma_{(KLE)M,i,r}}}\Bigr]^{{\frac{\sigma_{(KLE)M,i,r}}{\sigma_{(KLE)M,i,r}-1}}}\biggr]^{\frac{\sigma_{(KLEM)R,i,r}-1}{\sigma_{(KLEM)R,i,r}}} \\ &+ (1-\theta_{(KLEM)R,i})R_{i,r}^{\frac{\sigma_{(KLEM)R,i,r}-1}{\sigma_{(KLEM)R,i,r}}}\Biggr]^{{\frac{\sigma_{(KLEM)R,i,r}}{\sigma_{(KLEM)R,i,r}-1}}}
+% \end{align}
+\paragraph{Backstop Technologies}
+The \ac{E} composite can alternatively be nested as in \autoref{fig:Backstop fuel and technology substitution in EC-MSMR}. 
+Backstop fuels or technologies include \ac{RNG}, green hydrogen, biofuels, and renewable electricity 
+(\autoref{fig:Backstop fuel and technology substitution in EC-MSMR}). 
+Backstop fuels and technologies substitute for fossil generation types when climate 
+policies increase their cost competitiveness with their conventional counterparts.
+
+\paragraph{Emissions}
+Process emissions are emissions directly emitted from production activities unrelated to the combustion of fossil fuels. 
+\ac{$CO_2$} and non-\ac{$CO_2$}-related combustion emissions are linked to \ac{$CO_2$} and non-\ac{$CO_2$} emission 
+coefficients related to the combusted fuel. non-\ac{$CO_2$} process emissions are treated as inputs with substitution 
+elasticities (\autoref{fig:Non-CO2 emissions nesting}) \citep{zhu_revenue_2018}.
+
+
+\paragraph{Trade}
+\ac{EC-MSMR} assumes \citet{armington_theory_1969} bilateral trade which differentiates production of 
+$i$ across regions creating Ricardian comparative advantages. Region $r$ substitutes imports of $i$ 
+from region $s$ where $s\neq r$ for imports of $i$ from all other regions $n$ where $\{s,r\} \notin n$ 
+(\autoref{fig:Armington Trade nesting}). \citet{armington_theory_1969} bilateral trade also permits 
+relative factor endowments to dictate trade between regions \cite{costinot_2009,zhu_revenue_2018}, 
+particularly pertinent for agriculture when considering regional land endowments.
+
+\paragraph{Utility}
+\ac{EC-MSMR} has a regional \ac{RA} whose utility function is a version of \citet{porporino_2024} 
+and \citet{rutherford_2002} disaggregated into passenger transportation and residential buildings 
+in Canada. All other regions follow \citet{porporino_2024} and \citet{rutherford_2002} identically.
+\autoref{eq:Carl_Justin_consumption} characterises the \ac{RA}'s constrained optimisation problem.
+{\small
+\begin{align}\label{eq:Carl_Justin_consumption}
+    & U(pas_r, rbd_r)  = \Biggl(\gamma\bigl(\sum_i \alpha_i\frac{pas_{i,r}}{\bar{pas}_{i,r}}\bigr)^\rho + (1-\gamma)\bigl(\sum_i \beta_i\frac{rbd_{i,r}}{\bar{rbd}_{i,r}}\bigr)^\rho\Biggr)^\frac{1}{\rho}\\
+    & \text{s.t. } 0 \leq \{\alpha,\beta\} \leq 1\text{, } \sum_i \alpha_i = 1\text{, } \sum_i \beta_i = 1\text{, } -\infty \leq \rho \leq 1 \text{, } 0\leq \gamma \leq 1 \nonumber\\\nonumber
+    & pas_{i,r} > 0\text{, } rbd_{i,r} > 0 \text{, }\bar{pas}_{i,r} > 0\text{, }\bar{rbd}_{i,r} > 0 \text{, }\forall (i,r)
+\end{align}
+}
+Where $\rho = \frac{\sigma_{rbd(pas)} - 1}{\sigma_{rbd(pas)}}$ is the elasticity of substitution parameter between 
+residential buildings ($rbd$) and passenger transport ($pas$) consumption of input $i$ in region $r$. ($\bar{rbd}$) 
+and ($\bar{pas}$) represent the benchmark input demands. This is set to 0.05 as it is assumed there is little 
+substitution between residential building goods and passenger transport goods. $\gamma$ is the cost share of 
+passenger transport versus residential buildings in the consumption bundle, and $\{\alpha_i,\beta_i\}$ differentiates 
+inputs by the preferences of consumers in consuming passenger-transport-related inputs and residential-buildings-related 
+inputs, respectively.
+\subsubsection{Advanced Technologies}
+\citet{ghosh_2022} implements \ac{ADVT} into \ac{EC-MSMR} and employs an \ac{LBD} algorithm for input cost decay. 
+These authors calculate cost coefficients that assess the additional cost of electrification technologies 
+relative to conventional fossil energy-intensive production from the StatsCan 2016 \ac{SUT}s and \ac{NRCan} 
+electricity prices. 
+To apply the relative cost coefficients, the value added of 
+each input in the original \ac{IO} matrix is scaled by the coefficients 
+such that the original cost shares hold (prices must also be scaled by the inverse coefficient), 
+but the input mix for each advanced production technology differs from the conventional technology. 
+\citet{ghosh_2022} then decay \ac{ADVT} input costs using the \ac{LBD} algorithm in 
+(\autoref{eq:LBD2} and \autoref{fig:LBD_OG}).
+\begin{align}
+        PR_t = \lambda^{ln(exp_{t-1})}\label{eq:LBD1}\\
+        LR_t = 1 - PR_t\label{eq:LBD2}
+\end{align}
+
+The \ac{LBD} algorithm used in \citet{ghosh_2022} was developed by \citet{moore_1965} who posited that technology costs decay exponentially as a function of time. 
+Another related algorithm that could have been employed is Wright's Law \citep{wright_1936} which suggests that costs decay 
+exponentially as a function of cumulative production \cite{wright_1936,doyne_2024}.
+Learning rates and diffusion are continuously evolving fields \citep{Lafond_2026}. We use the conventional approach from \citet{moore_1965}
+and leave implementation of alternative approaches such as \citet{lafond_et_al_2018} and \citet{Farmer_2016} to future research.  
+\subsection{Climate Damage Accounting}
+One issue with results from most recursive dynamic models are the damages (from wildfires, floods,
+heat stress, or soil degradation) caused by rising temperatures that accrue during the forecasting horizon. 
+We estimate damages that accrue to capital structures, machinery, transportation, and other types of capital
+as well as labour productivity. Damages to land productivity
+are excluded from our estimation as they would require separate soil quality modelling such as in \cite{Taormina2025}.
+This would capture lost land productivity and lost potential soil carbon sequestration.
+Rising temperatures leading to droughts and shifting precipitation could release stored carbon which would
+feed back into rising temperatures.
+\citet{SADHUKHAN2022960} estimates that the potential of soil carbon sequestration across crops reaches 
+260-4040 \ac{kg $CO_2$} and 280 \ac{kg $CO_2$} for forests.
+However, integrating this soil carbon sequestration feedback loop and 
+the loss of soil productivity is an area for future research.
+\subsubsection{Capital Stock and Labour Productivity}
+\citet{vandermensbrugghe_2024} account the damages that accrue to factor inputs 
+from rising temperatures by region and characterise their damage function as \autoref{eq:damage_function_1}. 
+This function then scales each input's endowment value by the coefficients $\beta_1$ and $\beta_2$ proportional to an 
+adaptation cost parameter $\chi_{r}$. The temperature increases in region r relative to a base year
+are represented by $T_{r,t} - T_{r,0}$.
+{\small
+\begin{align}\label{eq:damage_function_1}
+    I_{r,f} = 1 + \chi_{r}\left(\beta_{0,r,f} + \beta_{1,r,f}\left(T_{r,t}-T_{r,0}\right) + \beta_{2,r,f}\left(T_{r,t} - T_{r,0}\right)^2\right)
+\end{align}
+}
+Where $I_{r,k,f}$ is applied to the endowment of factor input $f$ in region $r$. 
+Temperatures are endogenously forecast using the \ac{FAIR} climate module described in 
+\citet{Millar_et_al_2017} and \citet{vandermensbrugghe_2024}.
+\subsection{Stochastic Modelling Framework}
+While \ac{EC-MSMR} controls for sectoral interactions, 
+intrasector noise from events exogenous to production and consumption are ignored. 
+\citet{tanaka_optimality_2022} estimate stochastic processes to model the variability of agricultural \ac{TFP} then apply them to a
+multi-sector, multi-region \ac{CGE}. They fit FAOSTAT yield data with \ac{ARIMA} models to 
+estimate the variance of the residual, $\hat{\sigma_u}^2$ and inform the \ac{TFP} parameter 
+$TFP_{j,r} \sim \mathcal{N}(1,\hat{\sigma_u}^2)$.
+\begin{align}\label{eq:Tanaka_stoch}
+    Z_{j,r} = TFP_{j,r}\min\left(\{\frac{X_{j,r}}{ax_{i,j,r}}\},\frac{Y_{i,j,r}}{ay_{j,r}}\right), \forall j,r
+\end{align}
+To resample the residual, low-order Gaussian quadrature for distributional approximation is 
+computationally inexpensive compared to Monte Carlo in \ac{CGE}s. However, Monte Carlo 
+simulations are preferred as the marginal distribution of the random variable is 
+restricted and computational complexity increases with higher-order approximations 
+\citep{villoria_2017}. Additionally, the optimal number of 
+Monte Carlo simulations to converge to normally distributed residuals while minimising 
+computational expense at 1000 \citep{tanaka_optimality_2022}.
+\citet{tanaka_optimality_2022} only account for autocorrelation and residual serial correlation when
+estimating their variance $\hat{\sigma_u}^2$, but assume that TFP is \ac{IID}.
+
+
+\section{Data Preparation and Sources for the EC-MSMR Model}
+The current structure of \ac{EC-MSMR} could limit internal and external validity of its inferences. 
+This section addresses the methodology used to account for climate damages, ameliorate \ac{LBD} algorithms, 
+estimate and implement \ac{PA} input cost parameters and stochastic agricultural \ac{TFP} processes,
+implement land as a separate factor of production, and model \ac{EV} adoption.
+\subsection{Disaggregating Agriculture}
+Several authors show that the benefits of \ac{PA} technologies depend on the crop \cite{koch_economic_2004,balafoutis_precision_2017,cilento_2022}. 
+This has primarily motivated crop agriculture disaggregation into eight \ac{GTAP} sectors (\autoref{tab:GTAP_crop_sectors}) using \ac{GTAP} v.11 to share out StatsCan's 2017 \ac{SUT} and \ac{E2020} energy and emissions data. 
+Additionally, regional comparative advantages in agricultural products are ignored if agriculture is aggregated \citep{armington_theory_1969}. 
+For example, Brazil and the USA have a comparative advantage in producing first-generation ethanol feedstocks \citep{azhaganathan_critical_2022}. 
+\begin{table}[!htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+         Sector & Description \\
+         \hline\hline
+         pdr & Paddy Rice \\
+         gro & Cereals and Grains (excl. wheat) \\
+         wht & Wheat \\
+         c\_b & Sugar crops (Sugar beets and Sugar cane) \\
+         v\_f & Vegetables and Fruits (incl. nuts) \\
+         osd & Oilseeds \\
+         pfb & Plant-based Fibres (cotton) \\
+         ocr & Other Crops \\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{Disaggregated EC-MSMR Agricultural Sectors}
+    \label{tab:GTAP_crop_sectors}
+\end{table}
+\subsection{Accounting for Climate Damages}
+\ac{EC-MSMR} does not account for climate damages to the capital and labour stocks due to rising temperatures. 
+The myopic \ac{RA}s in \ac{EC-MSMR}'s recursive-dynamic formulation do not optimise the net present value 
+of all future climate damages. Instead, we employ the \ac{FAIR} climate model \cite{Millar_et_al_2017,vandermensbrugghe_2024} to forecast temperatures and econometrically 
+estimate damage coefficients, exogenous of optimisation, to form a damage function on factor inputs \citep{vandermensbrugghe_2024}.
+We use regional average surface temperature data from Berkeley Earth \citep{berkeley_2024} and 
+factor input valuations from Penn-World Tables Database \citep{feenstra_2015} as in \citet{bilal_kanzig_2024} to 
+estimate $\beta_{i,r}$ and $\beta_{i,r,k}$ ($i \in \{1,2\}$) in \autoref{eq:L_clim_dam} and \autoref{eq:K_clim_dam}.
+\begin{align}
+    LP_{r,t+h} - LP_{r,t-1} & = \beta_{1,r}(T_{r,t} - T_{r,t-1}) \nonumber\\
+    & + \beta_{2,r}\bigl[(T_{r,t} - T_{r,1954})^2 \nonumber\\
+    & - (T_{r,t-1} - T_{r,1954})^2 \bigr] + \nonumber\\
+    & + \rho_{1,r}(LP_{r,t+h-1} - LP_{r,t-2})  \nonumber\\
+    & + \rho_{2,r}(LP_{r,t+h-2} - LP_{r,t-3})  \nonumber\\
+    & +\mathbf{X}^{LP}_{r,t}\omega^{LP}_r + u^{LP}_{r,t}\label{eq:L_clim_dam}\\
+    K_{r,t+h,k} - K_{r,t-1,k} & = \beta_{1,r,k}(T_{r,t} - T_{r,t-1}) \nonumber\\
+    & + \beta_{2,r,k}\bigl((T_{r,t} - T_{r,1954})^2 \nonumber\\
+    & - (T_{r,t-1} - T_{r,1954})^2 \bigr) + \nonumber\\
+    & + \rho_{1,r,k}(K_{r,t+h-1,k} - K_{r,t-2,k})  \nonumber\\
+    & + \rho_{2,r,k}(K_{r,t+h-2,k} - K_{r,t-3,k}) + u^{K}_{r,t,k}\label{eq:K_clim_dam}
+\end{align}
+$LP_{r,t}$ is logged labour productivity, 
+$K_{r,t,k}$ is the capital stock of capital type $k$ in region $r$ at time 
+$t$, $T_{r,t}$ is temperature, and $\mathbf{X}^{LP}_{r,t}$ is a row vector of 
+exogenous covariates for labour productivity in region $r$ at time $t$ which 
+includes household consumption price, a human capital index, and the labour 
+share of income where $\omega^{LP}_{r}$ its associated
+column vector of coefficients. We choose the \ac{ARDL} design with $p = 2$ and $h = 2$ as in 
+\citet{bilal_kanzig_2024} since temperature impulse response takes several years to accrue \cite{bilal_kanzig_2024} and to control for endogenous stationarity.
+We replace the \ac{IV} component with the quadratic specification
+of \citet{vandermensbrugghe_2024} to recover the desired coefficients for projection.
+To accomplish the latter,
+we back out long-run steady-state coefficients (\autoref{LR_coeffs}) as in \citet{Kripfganzetal2023}. We choose $h = 2$ through sensitivities
+between $h \in \{1,2,...,10\}$ (range featured in \citet{bilal_kanzig_2024}) to determine the number of leads
+that maximises the asymptotic significance of both steady-state parameters across regions. We employ the Delta method \cite{Oehlert01021992} to 
+estimate the their standard errors which are then used to estimate the t-test critical values.
+\begin{align}
+    \beta^{LR}_{i,r,f} = \frac{\beta_{i,r,f}}{1-\rho_{1,r,f}-\rho_{2,r,f}}, f \in &\{k, LP\}, i \in \{1,2\}\label{LR_coeffs}
+\end{align}
+We separate the quadratic and linear steady-state coefficients
+as we project both terms separately \cite{vandermensbrugghe_2024}.
+As such, $\beta^{LR}_{i,r,f} = \beta_{i,r,f}$ from \autoref{eq:damage_function_1} and are
+used with estimated temperature growth from \ac{FAIR} in the climate damage functions 
+(\autoref{eq:damage_function_1}), which are multiplied by the equilibrium capital of capital type 
+$k$ ($XKS_{t,k,r}$) and labour ($EVOM_{lab,t,r}$) stocks as in (\autoref{eq:clim_dam_applications1} 
+and \autoref{eq:clim_dam_applications2}).
+\begin{align}
+    & XKS_{t,k,r} = I_{t,r,k,cap}XKS_{t,k,r}\label{eq:clim_dam_applications1} \\
+    & EVOM_{lab,t,r} = I_{t,r,lab}EVOM_{lab,t,r}\label{eq:clim_dam_applications2}
+\end{align}
+\subsection{PA Input Cost Parameters}
+\subsubsection{Estimation}
+Zero economic profit necessitates that the value-added and cost of input $i$ to produce $g$ are equal. 
+Therefore, marginal cost coefficients estimated using a Cobb-Douglas production function
+would also equal the marginal change in the value-added 
+of each input given the presence of \ac{PA}. We regress logged agricultural production $Y_{c,i}$ of 
+crop $c$ in county $i$ on logged \ac{PA} adoption ($PA_i$) in county $i$ and logged production costs 
+of capital, labour, seeds, chemicals (excl. fertilisers), fertilisers, and fuel (petroleum) in county 
+$i$ ($\mathbf{VAFM}_{i}$) (\autoref{eq:PA_input_cost_reg}). Capital costs include machinery, depreciation, 
+and interest. Labour costs include casual and seasonal hired labour wages. $\mathbf{X}_{c,i}$ 
+controls for covariates including average operator age and experience \citep{castle_factors_2016}, 
+planted acreage \cite{batte_economics_2006,bora_energy_2012}, ethnicity and sex of 
+farm operators \cite{bora_energy_2012,schimmelpfennig_2016}, and average farm income 
+\citep{castle_factors_2016}. Finally, $\psi_s$ are state fixed-effects.
+\begin{align}\label{eq:PA_input_cost_reg}
+    Y_{c,i} &= \alpha_c + \mathbf{X}_{c,i}\mu_c + \delta_c PA_{i} \nonumber\\ 
+    &+ \mathbf{VAFM}_{i} \gamma_c  + PA_{i} \mathbf{VAFM}_{i} \rho_c + \psi_{s} + u_{c,i}
+\end{align}
+$\rho^c$ is the column vector of coefficients characterising the percent increase in value added of each input 
+($\mathbf{VAFM}_{i}$) in production of $Y^c_{i}$ given a 1\% increase in \ac{PA} adoption. 
+Standard errors are clustered at the state-level to estimate asymptotic t-statistics. 
+A bootstrap test is then conducted to relax parametric assumptions on the t-statistics for each 
+$\hat{\rho^c}$ using the \ac{HCCME} no.3 in \citet{davidson_textiteconometric_2021} to control for heteroskedasticity in bootstrap samples.
+\subsubsection{Implementation}
+The regional crop agriculture \ac{IO} submatrices ($VAFM_{ik,agr,r}$) representing the input ($ik$ where $ik \in \{cap,lab,oil,agr,crp\}$) structure of each of \ac{EC-MSMR}'s crop ($agr$) production functions
+are scaled elementwise by the vector of relative input coefficients ($\hat{\rho}_{ik,agr}$) estimated in \autoref{eq:PA_input_cost_reg} and applied in \autoref{eq:GAMS_coef_implementation1}. $VAFM\_t_{ik,agr,r}$ is the 
+resulting advanced \ac{IO} submatrix in each region representing the value-added of inputs into \ac{PA} crop ($agr$) production.
+To scale the chemical input into agricultural production, a weighted average is taken following the \ac{BEA} 2017 \ac{SUT}s of fertiliser and 
+chemical inputs into each agricultural sector \citep{bea_2017}.
+\ac{$N_2O$} process emissions are scaled by the same coefficient as the chemical input to 
+proxy the reduced \ac{$N_2O$} emissions associated with lower fertiliser application \autoref{eq:GAMS_coef_implementation2}.
+$refnco2\_t_{n2o,agr,r}$ is the reference value of \ac{$N_2O$} emissions ($refnco2_{n2o,agr,r}$)
+emitted from producing agricultural product $agr$ using \ac{PA}.
+\begin{align}
+    & VAFM\_t_{ik,agr,r}  = (\mathbf{I}+\hat{\rho}_{ik,agr}) VAFM_{ik,agr,r}\label{eq:GAMS_coef_implementation1}\\
+    & refnco2\_t_{n2o,agr,r} = (1+\hat{\rho}_{crp,r})refnco2_{n2o,agr,r}\label{eq:GAMS_coef_implementation2}
+\end{align}
+\subsection{Learning by Doing and Upper Bounds}
+\ac{PA} input costs are decayed using a \ac{LBD} rate similar to the industrial electrification technologies in \citet{ghosh_2022}. 
+Once \ac{PA} becomes cost-effective through emissions pricing, the \ac{LBD} algorithm (\autoref{eq:LR1}) then scales input costs 
+as a function of \ac{PA} experience to mimic efficiency improvements from learning where $\lambda{PA} = 0.95$ \cite{ghosh_2022}. The sigmoid function (\autoref{eq:LR4}) acts as deployment limit on 
+\ac{PA} to ensure that the adoption growth path remains realistic, mimicking the stages of technology adoption \citep{oyetunde-usman_heterogenous_2022}, \citep{Lafond_2026}, \citep{doyne_2024}, and \citep{young_cost_2023}. 
+Our work builds upon \citet{ghosh_2022}'s linear deployment constraints. (\autoref{eq:LR1}) also scales capital and labour costs of \ac{DAC} 
+and \autoref{eq:LR2} limits biofuel blends in passenger and freight transportation.
+\begin{align}
+    LBD_{adt, r} &= \lambda_{PA}^{\ln{exp_{PA,adt,r,t-1}}}\label{eq:LR1}\\
+    UB_{rnw,e,g,r} &= (output\_t_{rnw,e,g,r} + output_{e,g,r})*\nonumber \\ & \biggl(\frac{1}{1+\exp(-0.5*exp_{rnw,e,g,r,t-1})}\biggr)\label{eq:LR2}\\
+    UB_{adt,r} &= (output\_t_{adt,r} + output_{adt,r})*\nonumber \\ & 1.5\biggl(\frac{1}{1+\exp(-0.5*exp_{adt,r,t-1})}\biggr)\label{eq:LR3}\\
+    UB_{agr,r} &= (output\_t_{agr,r} + output_{agr,r})*\nonumber \\ & \Biggl(\beta_{agr,r} + 1.5\biggl(\frac{1}{1+\exp(-0.5*exp_{agr,r,t-1})}\biggr)\Biggr)\label{eq:LR4}
+\end{align}
+$exp_{adt,t}$ is the number of years that the technology ($adt$) has 
+been deployed in sector $adt$ (where $agr \subset adt$). $exp_{rnw,e,g,t}$ is the number of years that
+renewable fuel $rnw \in \{BF,HY,RNG\}$ has blended with fuel $e$ and been deployed in sector $g$. We have
+chosen the height of the diffusion function for renewable fuels and technologies to corresponds to \citet{Lafond_2026} and 
+except for $adt$. Because we are setting an upper bound advance output contribution to total output, 
+and because $output\_t_{adt,r}$ and $output_{adt,r}$ represent recursed optimal output from the previous year of advanced and conventional production, respectively,
+we allow the advanced technology's output to grow beyond total output in the previous year. Additionally,
+the height of the sigmoid function (\autoref{eq:LR4}) 
+is purposefully over-estimated in the latter half of the horizon to allow an 
+endogenous equilibrium technology adoption by 2050 if the upper bound is reached (\autoref{fig:LR_PA}).
+For renewable fuels, because $output\_t_{rnw,e,g,r} + output_{e,g,r}$ represents the blend of renewable fuel $rnw$ with
+fossil fuel $e$ for use in sector $g$ in region $r$, we can never have more than 100\% blend of a renewable fuel so we limit this to 100\% 
+of the previous years blend. The upper bound on \ac{PA} ($agr$) (\autoref{eq:LR4}) is differentiated by region and from other sectoral
+advanced technologies ($adt \notin agr$) based on 
+estimated current \ac{PA} adoption rates ($\beta_{agr,r}$) \autoref{tab:Market Share}. Finally, \ac{DAC} upper bounds are grown
+similarly to renewable fuels and advanced sectoral technologies; however, the sigmoid function has been tuned to reach 77 \ac{$MtCO_2eq$} by 2050.
+This is the best estimate of Canadian \ac{DAC} potential based on results from the 2025 \ac{EMH} \ac{MMCF}. While we would like to model
+better terminal assumptions for Canadian \ac{DAC} diffusion, there is no information to the author's knowledge on these estimates out to 2050.
+\subsection{Advanced Abatement Technology Cost Assumptions}
+The input cost structure of \ac{DAC} and \ac{CCS} are features to which 
+scenario results can be sensitive. \ac{CCS} input cost information is
+listed in \autoref{tab:ccs}. The total cost of \ac{DAC} is constant at a total 
+160 $\frac{\$}{t}$ consisting of capital, labour, natural gas, and electricity
+inputs. This input structure is the same as applied in \citep{eccc_2024_LTS}.
+\subsection{Stochastic Agricultural TFP}
+\citet{tanaka_optimality_2022} attempt to make agricultural total factor productivity stochastic in a multi-region, 
+multi-sector \ac{CGE} model assuming a normally distributed \ac{IID} process (\autoref{eq:Tanaka_stoch}). 
+As crop yields may be autocorrelated and residuals may be serially correlated since it may take yields 
+several years to recover from drought, pests, or other exogenous events, regional and crop-specific 
+\ac{AR(p)} processes are estimated using \citet{fao_2024_RL} and \citet{fao_2024_QCL}. \autoref{eq:AR} 
+characterises the \ac{AR(p)} model used to estimate coefficients and covariance matrices.
+\begin{align}\label{eq:AR}
+    y_{t,r,c} - y_{t-1,r,c} = \sum^P_{p=1}\rho_{p,r,c} (y_{t-p,r,c} - y_{t-p-1,r,c}) + u_{t,r,c}
+\end{align}
+Where $y_{t,r,c}$ is the logged yield of crop $c$ in region $r$ at time $t$. $u_{t,r,c}$ is an exogenous 
+\ac{IID} innovation. Yields are first differenced and logged to control for stationarity and heavy skewness. 
+The optimal number of lags was based on the significance of 
+the asymptotic t-test of the $p^{th}$ parameter estimate.
+Each optimal model was jointly tested using an asymptotic Wald test of $p$ restrictions and parametric assumptions 
+on the test statistic were relaxed using Wild Boostrapping \citep{davidson_textiteconometric_2021}.
+
+The recursive forecasting procedure (\autoref{eq:recursion AR}) used the parameter 
+estimates $\hat{\rho}_{p,r,c}$ to calculate stochastic \ac{TFP} growth  (\autoref{eq:TFP}) 
+for state $sw$. A Monte Carlo simulation resampled the innovations ($\hat{u}_{t,sw,r,c}$) 
+to create five realisations ($sw$) of $TFP_{t,r,sw,c}$. Where $\hat{u}_{t,sw,r,c} \sim 
+\mathcal{N}(0,\hat{\sigma}^2)$ and $\hat{\sigma}^2$ is the estimated sample variance of 
+the innovations in \autoref{eq:AR} in \autoref{eq:recursion AR}.
+\begin{align}
+    & y_{t,r,sw,c} = y_{t-1,r,c} + \sum^P_{p=1}\hat{\rho}_{p,r,c} (y_{t-p,r,c} - y_{t-p-1,r,c}) + \hat{u}_{t,sw,r,c}\label{eq:recursion AR}\\
+    & TFP_{t,r,sw,c} = 1+(y_{t,r,sw,c}- y_{t-1,r,c})\label{eq:TFP}
+\end{align}
+A Markov chain is used to transition from a given state $sw$ to a new state 
+$sow$ with probability $\pi_{agr,sow,r}$ where $\{sw,sow\} \in S$ and $S$ 
+is the set of all five states. $\pi_{agr,sow,r}$ is sampled from a normal 
+distribution with variance $\hat{\sigma}^2$ truncated at the first and last 
+state in $S$ to avoid extrapolation. \autoref{fig:Markov} demonstrates the 
+stochastic structure of this Markov chain for the five states of agricultural 
+\ac{TFP} starting from the initial state ($s_1$).
+
+The stochastic \ac{TFP} parameter is multiplied by 
+the output value of commodity $agr$ at time $t$ in region $r$. 
+The realisations of the output value for each transition 
+node are averaged using the transition probability weights 
+which are then used as the baseline output of $agr$ for each $sw$. 
+Five simulations are chosen to minimise computational and time 
+expense.
+\subsection{Land Representation}
+\ac{EC-MSMR} conventionally aggregates land into capital as a mobile input across sectors. 
+This is problematic as land heterogeneity has been proven to lead to different policy results than with land represented
+as one factor and particularly when aggregated into capital
+\cite{Zhao2020}. Additionally, \ac{PA} and
+biofuel adoption is sensitive to land productivity, soil structure, and availability.
+\ac{$N_2O$} abatement potential heavily depends on soil type and yield which is sensitive to the \ac{AEZ} in which 
+Canada exists \cite{koch_economic_2004,sehy_nitrous_2003}. 
+For example, \citet{glenn_soil_2021} mention that soil \ac{N} availability and moisture
+were important indicators of \ac{$N_2O$}. Additionally, high-yield zones had substantially lower fertiliser-induced \ac{$N_2O$} emission
+factors than low-yield zones. Growing enough biofuel feedstock to satisfy the net-zero transition
+depends on the availability of the land type on which starchy grains or oilseeds can be grown. Increasing the friction 
+by which other types of land are transformed to be used by the grains and oilseeds sectors and annuling the 
+possiblity that agricultural 
+land can be employed in other sectors other than forestry is crucial for more a accurate assessment of biofuel's 
+potential as part of the portfolio of
+renewable alternatives in the net-zero transition. Converting land requires additional tilling, planting legumes or 
+leaving the land fallow 
+for a growing season as pesticide strategies. Converting forest to cropland or pastureland conversion requires 
+harvesting and removing trees and performing additional tillage. This may lead
+to \ac{PA} being more attractive than conversion as more output can be produced with
+equivalent input costs in the presence of an emissions price.
+
+For these reasons we disaggregate land into 18 agro-ecological zones using the \ac{GTAP} Land Use and 
+Land Cover database \cite{lantzbaldos2025development} and employ nested \ac{CET} functions for each \ac{AEZ} and region 
+to control substitutability of each \ac{AEZ} across use sectors (\autoref{eq:LNDNEST} and \autoref{fig:land_cet}) where $\rho_{X} = \frac{\sigma_{X}-1}{\sigma{X}}$
+and $\sigma_{AR(F)}=\sigma_{AR(OTHL)}=\sigma_{OTHL}=0.05$, $\sigma_{AR(CER,OTH)}=0.14$,
+$\sigma_{CER}=\sigma_{OTH}=0.58$ \cite{oecd2019}. $AEZ_{AR(F),r}$ is the function for converting agriculturally arable land to forestry or vice versa,
+$AEZ_{AR(OTH),r}$ represents transformation between $pdr$ and $ocr$ ($OTHL$) and other agriculturally arable land ($AR$). $AEZ_{AR(CER,OTH),r}$ represents the
+pasture to cereal and other crop agricultural products transformation nesting. Finally, $AEZ_{CER,r}$ and $AEZ_{OTH,r}$ represent transformation between
+between cereal types ($wht$ and $gro$) and other crop types ($c_b,pdr,ocr,pfb,\text{and } v_f$), respectively.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.8,
+    transform shape,
+    level 1/.style={sibling distance=5cm},
+    level 2/.style={sibling distance=3cm},
+    level 3/.style={sibling distance=2cm},
+    every node/.style={align=center, font=\small}
+]
+
+\node {$PLND_{AEZ,r}$\\$\sigma_{AR(F)}=0.05$}
+    child {node {$FRS$}}
+    child {node {$OA$\\$\sigma_{AR(OTHL)}=0.05$}
+        child {node {$OTHL$\\$\sigma_{OTHL}=0.05$}}
+        child {node {$AR$\\$\sigma_{AR(CER,OTH)}=0.14$}
+            child {node {$ANL$}}
+            child {node {$CER$\\$\sigma_{CER}=0.58$}}
+            child {node {$OTH$\\$\sigma_{OTH}=0.58$}}
+        }
+    };
+\end{tikzpicture}
+\caption{Nested CET structure for land allocation}
+\label{fig:land_cet}
+\end{figure}
+
+\begin{equation}\label{eq:LNDNEST}
+\resizebox{0.96\columnwidth}{!}{$\displaystyle
+\begin{aligned}
+AEZ_{AR(F),r}
+&=
+\left[
+\alpha_{AR(F)}
+AEZ_{AR(OTH),r}^{\rho_{AR(F)}}
++
+\left(1-\alpha_{AR(F)}\right)
+AEZ_{F,r}^{\rho_{AR(F)}}
+\right]^{\frac{1}{\rho_{AR(F)}}}
+\\[0.5em]
+AEZ_{AR(OTH),r}
+&=
+\left[
+\alpha_{AR(OTHL)}
+AEZ_{AR(CER,OTH),r}^{\rho_{AR(OTHL)}}
++
+\left(1-\alpha_{AR(OTHL)}\right)
+AEZ_{OTHL,r}^{\rho_{AR(OTHL)}}
+\right]^{\frac{1}{\rho_{AR(OTHL)}}},
+\\[0.5em]
+AEZ_{OTHL,r}
+&=
+\left[
+\alpha_{pdr}
+AEZ_{pdr,r}^{\rho_{OTHL}}
++
+\alpha_{ocr}
+AEZ_{ocr,r}^{\rho_{OTHL}}
+\right]^{\frac{1}{\rho_{OTHL}}},
+\\[0.5em]
+AEZ_{AR(CER,OTH),r}
+&=
+\left[
+\alpha_{AR}
+AEZ_{AR,r}^{\rho_{AR(CER,OTH)}}
++
+\alpha_{CER}
+AEZ_{CER,r}^{\rho_{AR(CER,OTH)}}
++
+\alpha_{OTH}
+AEZ_{OTH,r}^{\rho_{AR(CER,OTH)}}
+\right]^{\frac{1}{\rho_{AR(CER,OTH)}}},
+\\[0.5em]
+AEZ_{CER,r}
+&=
+\left[
+\sum_{i\in CER}
+\alpha_i
+AEZ_{i,r}^{\rho_{CER}}
+\right]^{\frac{1}{\rho_{CER}}},
+\\[0.5em]
+AEZ_{OTH,r}
+&=
+\left[
+\sum_{i\in OTH}
+\alpha_i
+AEZ_{i,r}^{\rho_{OTH}}
+\right]^{\frac{1}{\rho_{OTH}}}
+\end{aligned}
+$}
+\end{equation}
+% \begin{align}
+%     LND_{AEZ,AR(F),r} = \biggl(\alpha_{AR(F)}LND_{AEZ,AR(OTH),r}^{\rho_{AR(F)}} + (1-\alpha_{AR(F)})LND^{\rho_{AR(F)}}_{AEZ,F,r} \biggr)^{\frac{1}{\rho_{AR(F)}}}, \rho_{AR(F)} = \frac{\sigma_{AR(F)}-1}{\sigma_{AR(F)}}, \sigma_{AR(F)} = 0.05 \\
+%     LND_{AEZ,AR(OTHL),r} = \biggl(\alpha_{AR(OTHL)}LND_{AEZ,AR(CER,OTH),r}^{\rho_{AR(OTHL)}} + (1-\alpha_{AR(OTHL)})LND^{\rho_{CF}}_{AEZ,OTHL,r} \biggr)^{\frac{1}{\rho_{AR(OTHL)}}}, \rho_{AR(OTHL)} = \frac{\sigma_{AR(OTHL)}-1}{\sigma_{AR(OTHL)}}, \sigma_{AR(OTHL)} = 0.05 \\
+%     LND_{AEZ,OTHL,r} = \biggl(\alpha_{pdr}LND_{AEZ,pdr,r}^{\rho_{OTHL}} + \alpha_{ocr}LND^{\rho_{OTHL}}_{AEZ,ocr,r} \biggr)^{\frac{1}{\rho_{OTHL}}}, \rho_{OTHL} = \frac{\sigma_{OTHL}-1}{\sigma_{OTHL}}, \sigma_{OTHL} = 0.05 \\
+%     LND_{AEZ,AR(CER,OTH),r} = \biggl(\alpha_{AR}LND_{AEZ,AR,r}^{\rho_{AR(CER,OTH)}} + \alpha_{CEROTH}LND^{\rho_{AR(CER,OTH)}}_{AEZ,CEROTH,r} \biggr)^{\frac{1}{\rho_{AR(CER,OTH)}}}, \rho_{AR(CER,OTH)} = \frac{\sigma_{AR(CER,OTH)}-1}{\sigma_{AR(CER,OTH)}}, \sigma_{AR(CER,OTH)} = 0.05 \\
+%     LND_{AEZ,CEROTH,r} = \biggl(\alpha_{CER}LND^{\rho_{AR(CER,OTH)}}_{AEZ,CER,r} + \alpha_{OTH}LND^{\rho_{AR(CER,OTH)}}_{AEZ,OTH,r} \biggr)^{\frac{1}{\rho_{AR(CER,OTH)}}}, \rho_{AR(CER,OTH)} = \frac{\sigma_{AR(CER,OTH)}-1}{\sigma_{AR(CER,OTH)}}, \sigma_{AR(CER,OTH)} = 0.05 \\
+%     LND_{AEZ,CER,r} = \biggl(\sum_{i\in CER}\alpha_{i}LND^{\rho_{CER}}_{AEZ,i,r} \biggr)^{\frac{1}{\rho_{CER}}}, \rho_{CER} = \frac{\sigma_{CER}-1}{\sigma_{CER}}, \sigma_{CER} = 0.05 \\
+%     LND_{AEZ,OTH,r} = \biggl(\sum_{i\in OTH}\alpha_{i}LND^{\rho_{OTH}}_{AEZ,i,r} \biggr)^{\frac{1}{\rho_{OTH}}}, \rho_{OTH} = \frac{\sigma_{OTH}-1}{\sigma_{OTH}}, \sigma_{OTH} = 0.05 \\
+% \end{align}
+We believe that the \ac{METRO} nesting structure is more realistic than the \ac{OECD}'s \ac{PEM} model, an optional
+nesting structure in the \ac{MAGNET} model documentation \cite{woltjer2014magnet}. Since only a subset of forested land is 
+suitable for agricultural production whereas most pasture and cropland can be converted with less difficulty.
+ We find that horiticultural land, like pastureland,
+should be subsitutable with fallow or tillage to convert to crop arability, weakening the \ac{OECD} \ac{PEM} nesting structure. Finally,
+$pdr$ and some $ocr$ such as coffee are grown on land that would not otherwise be arable for $gro$ or $osd$ so should be nested at a higher
+level. We use the nested \ac{CET} structure as the functions make large transformation of land difficult because they tend to preserve 
+input shares \cite{GURGEL2021102772}. Additionally, \citet{Taheripour2011} argue that substituting forest or pastureland to cropland 
+is subject to decreasing marginal productivity which is corroborated quantitatively by \citet{Tyner2010GTAP}. 
+We include all crop agriculture sectors 
+featured in \autoref{tab:GTAP_crop_sectors}, forestry, and aggregated animal agriculture.
+
+\citet{Taormina2025} integrate an \ac{ACET} function in place of the conventional
+\ac{CET} function as \ac{ACET} constrains physical quantities of land \cite{Zhao2020}, permitting the flexibility 
+to relax the full land employment assumption \cite{woltjer2014magnet}. However, we have kept the standard \ac{GTAP} \ac{CET} 
+framework due to time and to remain in scope and will leave integrating the \ac{ACET} framework for future research. 
+We finally did not include a separate land conversion cost structure to model cost-based frictions associated with land conversion more accurately as in \cite{Gurgel2016} and
+assume that these are included in the \ac{CET}s. This assumption is somewhat problematic since converting land from agriculture to forestry 
+is much less costly than converting agriculture to forestry \cite{GURGEL2021102772}; however, the \ac{CET} structure assumes that they are equal. 
+Therefore, we conclude that our estimates on land conversion from agriculture to forestry are conservative. 
+We have assumed the \ac{CES} nesting structure in \autoref{eq:KLLNDNEST} with $\sigma_{K(L)} = 1$, $\sigma_{(KL)LND} = 0.28$ 
+\cite{DuduSmeetsKristkova2017}, and $\sigma_{AEZ} = 20$ \cite{lee2005,Bouet2022MIRAGRODEP,tran2023development} for all regions. 
+
+\begin{equation}\label{eq:KLLNDNEST}
+\resizebox{0.96\columnwidth}{!}{$\displaystyle
+\begin{aligned}
+    KLLND_{g,r}
+    &=
+    \Bigg[
+        \alpha_{KL}
+        \left(
+            \alpha_K K_{g,r}^{\rho_{K(L)}}
+            +
+            \alpha_L L_{g,r}^{\rho_{K(L)}}
+        \right)^{\frac{\rho_{KL(LND)}}{\rho_{K(L)}}}
+        \\
+    &\qquad+
+        \alpha_{LND}
+        \left(
+            \sum_{AEZ}
+            \alpha_{AEZ}
+            LND_{AEZ,g,r}^{\rho_{AEZ}}
+        \right)^{\frac{\rho_{KL(LND)}}{\rho_{AEZ}}}
+    \Bigg]^{\frac{1}{\rho_{KL(LND)}}}.
+\end{aligned}
+$}
+\end{equation}
+
+The high elasticity of subsitution is defensible as it allows a high possibility of production to be reallocated across \ac{AEZ}s \cite{Bouet2022MIRAGRODEP} and 
+the return to land to comove closely within a given use and across \ac{AEZ}s \cite{Hertel2006GlobalLandUse}.
+\citet{Taormina2025} nest land with each factor input individually: $K(LND)$ and $L(LND)$ arguing that the substitutability between capital ($\sigma_{K(LND)} = 2$) 
+and land is higher than land and labour ($\sigma_{K(LND)} = 1.5$). We chose a conservative
+empirical estimate and will leave this alternative \ac{CES} nesting structure to future literature.
+\subsection{Electric Vechicle Adoption}
+\subsubsection{Input Coefficients}
+Due to the recent uptake in \ac{EV} adoption in Canada and in light of the recent import quota of Chinese \ac{EV}s into Canada
+which begins at 49,000 units and increases by 5\% per year that receive a preferential 6.1\% tariff rate versus the conventional
+100\% penalty rate the entire imported fleet faced before enforcing their affordability by mandating that 50\% of the fleet 
+should be \ac{CAD} 35,000 or less makes \ac{EV} an attractive option
+going forward. Therefore, \ac{EV} adoption may annul the need to blend conventional gasoline or diesel with renewable alternatives
+to achieve targets, so we are interested in validating our results against a scenario with increased \ac{EV} adoption.
+
+Because \ac{EC-MSMR} assumes that the only inputs into passenger transportation consumption are $vafm_{i,pas,r}, 
+\text{where } i \in \{teq,trn,oil,ele\}$, 
+we take a bottom-up approach to estimating the cost of owning a Canadian \ac{EV} by estimating the 
+fuel and battery cost ratios under the assumption that
+these are the inputs that deviate the most from an \ac{ICEV} \cite{IEA2025WhatNextGlobalCarIndustry}.
+
+The fuel ratio \autoref{eq:EV_fuel_ratio} compares the price of electricity 
+to refined oil ($oil$) into passenger transportation ($pas$). To normalise these inputs, we multiply the price of
+each ($\frac{\$}{L}$ \cite{CAANationalNDGasPrices} and $\frac{\$}{kWh}$ \cite{GlobalPetrolPrices2025CanadaElectricity}) 
+by their respective efficiencies
+($\frac{L}{100km}$ \cite{FuelEfficientCarsAustralia} and $\frac{kWh}{100km}$ \cite{EVDatabaseNDEnergyConsumption}). 
+The result is $\frac{\frac{\$}{km}_{EV}}{\frac{\$}{km}_{ICEV}}$.
+The conventional $oil$ input is multiplied by this ratio, added to the
+electricity input \autoref{eq:EV_fuel_ratio}, then annuled.
+
+\begin{align}\label{eq:EV_fuel_ratio}
+    EV\_ratio &= \frac{\frac{\$}{L}\frac{L}{100km}}{\frac{\$}{kWh}\frac{kWh}{100km}} = 0.3946 \\
+    vafm\_t_{ele,pas,can} &= vafm_{ele,pas,can} \nonumber\\ &+ EV\_ratio*vafm_{oil,pas,can} \\
+    vafm\_t_{oil,pas,can} &= 0
+\end{align}
+
+For the critical mineral and metal inputs in \ac{EV} batteries, 
+we identify the concentration of each mineral in a battery \cite{Bhutada2022KeyMineralsEVBattery}, 
+the unit cost of each material \cite{NRCan2025CopperFacts,NRCan2025AluminumFacts,
+NRCan2026IronOreFacts,NRCan2026NickelFacts,NRCan2025CobaltFacts,NRCan2026LithiumFacts} in a typical \ac{EV}
+\ac{Li-ion} battery \autoref{tab:mineral_costs}, multiply by the total number of \ac{EV}s on the road \cite{IEA2026GlobalEVOutlook}
+then add this to the $teq$ input into $pas$ \autoref{eq:CritAdder}.
+
+\begin{table}[!htbp]
+
+\centering
+
+\caption{Mineral composition and costs of materials used in an electric vehicle battery.}
+
+\label{tab:mineral_costs}
+
+{\footnotesize
+
+\setlength{\tabcolsep}{3pt}
+
+\renewcommand{\arraystretch}{1.05}
+
+\begin{tabularx}{\columnwidth}{X X X X X}
+
+\hline\hline
+
+Material & kg of Mineral & Cost/kg (2017 USD/kg) & Total Cost (2017 USD/unit) & Total Cost (2017 BUSD) \\
+
+\hline\hline
+
+Lithium                  & 6  kg & \$40.87 & \$238.84 & \$0.2495\\
+Nickel                   & 29 kg & \$19.03 & \$539.58 & \$0.5637\\
+Cobalt                   & 8  kg & \$30.96 & \$242.28 & \$0.2531\\
+Manganese                & 10 kg & \$1.24  & \$12.09  & \$0.0161\\
+Graphite                 & 52 kg & \$4.71  & \$239.61 & \$0.2503\\
+Copper                   & 20 kg & \$7.51  & \$146.35 & \$0.1529\\
+Aluminium                & 35 kg & \$1.98  & \$67.86  & \$0.0709\\
+Steel                    & 20 kg & \$2.19  & \$42.09  & \$0.0006\\
+Iron                     & 5  kg & \$0.11  & \$0.55   & \$0.0006\\
+
+\hline\hline
+
+\end{tabularx}
+
+}
+
+\end{table}
+
+\begin{align}\label{eq:CritAdder}
+    vafm\_t_{teq,pas,can} &= vafm_{teq,pas,can} \nonumber\\ &+ \sum_{i} material\_cost\_2017_{i}
+\end{align}
+
+The resulting cost coefficients are listed in \autoref{tab:EV_ratio_outcome}. The transportation ($trn$) input was also adjusted according to a premium cost adjustment
+mechanism that was incumbent in \ac{EC-MSMR}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Resulting input cost ratios in \ac{EC-MSMR}}
+\label{tab:EV_ratio_outcome}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{tabularx}{\columnwidth}{l r}
+
+\hline\hline
+Input & Ratio (EV/Conv) \\
+\hline\hline
+teq & 1.00132 \\
+trn & 1.32613 \\
+ele & 147.894 \\
+gas & 0 \\
+oil & 0 \\
+\hline\hline
+\end{tabularx}
+}
+\end{table}
+
+\subsubsection{Diffusion bounds}
+To model diffusion, we include \ac{E3MC} \ac{EV} adoption from 2020 to 2024. We then use an average between the \ac{E3MC} bounds
+and BloombergNEF Long-Term Electric Vechicle Outlook 2025's projection on Canadian EV market share ($LBD_ub_bb_{t}$) from 2024 to 2040 \cite{bnef2026electric}. After 2040, we extrapolate the market share
+from BloombergNEF's estimate using the sigmoid function similar to \autoref{eq:LR2}. \autoref{eq:EV_bounds} describes the piecewise non-linear function used to 
+estimate \ac{EV} adoption.
+\begin{equation}\label{eq:EV_bounds}
+\resizebox{0.96\columnwidth}{!}{$\displaystyle
+\begin{aligned}
+UB_{EV} &=
+\begin{cases}
+LB_{E3MC,t}
+    & \text{if } t < 2024, \\[6pt]
+\begin{gathered}
+\max\{LB_{E3MC,t},\,LB_{E3MC,t}(1-LBD\_ub\_bb_t)\\
+{}+ total\_output_{pas,t}(LBD\_ub\_bb_t)\}
+\end{gathered}
+    & \text{if } 2024 < t \le 2040, \\[6pt]
+\begin{gathered}
+\begin{aligned}
+&total\_output_{pas,t}[LBD\_ub\_bb_{2040}\\
+&{}+ (1-LBD\_ub\_bb_{2040})(\frac{1}{1+\exp(-0.5\,exp_{pas,t})})]
+\end{aligned}
+\end{gathered}
+    & \text{if } 2040 < t \le 2045, \\[6pt]
+1
+    & \text{if } t = 2050.
+\end{cases}
+\end{aligned}
+$}
+\end{equation}
+\subsection{Primary Data Sources}
+\subsubsection{EC-MSMR Calibration}
+\begin{enumerate}
+    \item \textbf{\ac{IEO}} \citep{eia_2021} for energy demand and supply in regions outside of Canada and the USA.
+    \item \textbf{\ac{AEO}} \citep{eia_2023} for energy demand and supply in the USA.
+    \item ECCC's \textbf{\ac{E2020}} model forecasts for Canadian energy demand and supply as well as Canadian emissions.
+    \item \textbf{\ac{EPA}} \citep{epa_2024} for American emissions data.
+    \item \textbf{StatsCan} 2017 Supply Use Tables \citep{statscan_2023} for Canadian macro and microeconomic data such as domestic and imported value added of intermediate inputs.
+    \item \textbf{\ac{GTAP} v.11} \citep{aguiar_2023} projections for emissions, macroeconomic, microeconomic, emissions, and energy supply and use data for countries other than Canada.
+    \begin{itemize}
+        \item \ac{GTAP} v.9 includes $1^{st}$ generation grain (corn and wheat) ethanol, sorghum ethanol, sugarcane ethanol, soy biodiesel, palm biodiesel, and rapeseed biodiesel, and $2^{nd}$ into corn-stover, miscanthus, and switchgrass biogasoline \citep{taheripour_2017}. This is carried into \ac{GTAP} v.11.
+    \end{itemize}
+\end{enumerate}
+\subsubsection{Data Preparation for EC-MSMR}
+\begin{enumerate}
+\setlength{\itemsep}{7mm}
+    \item To estimate \ac{PA} input cost parameters we use the \textbf{2022 USDA Census of Agriculture} \citep{usda_nass_2023}.
+    \item To estimate stochastic processes for agricultural yields, we use \textbf{FAOSTAT's \ac{CLP} Database} \cite{fao_2024_QCL,fao_2024_RL}.
+    \item To estimate climate damages, \textbf{Berkeley Earth} \citep{berkeley_2024} country-specific temperature data and the \textbf{\ac{PWT}} database \citep{feenstra_2015} for total factor productivity, labour productivity, and capital stock is used.
+    \item To parameterise \ac{EV} costs, adoption, and diffusion \cite{NRCan2025CopperFacts,NRCan2025AluminumFacts,NRCan2026IronOreFacts,NRCan2026NickelFacts,NRCan2025CobaltFacts,NRCan2026LithiumFacts}, \cite{IEA2026GlobalEVOutlook}, and \cite{bnef2026electric}.
+\end{enumerate}
+
+
+\section{Scenarios and Sensitivities}
+To test the effectiveness of \ac{PA} at propagating transportation biofuel adoption, a Canadian net-zero by 2050 with several sensitivities is carried out 
+(\autoref{tab:scen_sensitivities}). The components of each sensitivity are indicated by yes "Y" or no "N" where 
+"Climate" indicates the presence of climate damages, "\ac{PA}" indicates the presence of \ac{PA} technologies, "Stoch" indicates the presence of stochastic 
+agricultural \ac{TFP}, and "Tech" indicates the presence of abatement technologies (\ac{DAC}, \ac{CCS}, and \ac{ADVT}).
+The counterfactual for each sensitivity is the identical scenario without the sensitivity adjustment (agriculture disaggregation, climate damages, etc.) 
+(\autoref{tab:counterfactuals}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Scenarios, sensitivities, and nomenclature used in results and discussion.}
+\label{tab:scen_sensitivities}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{tabularx}{\columnwidth}{X c c c l c c c}
+\hline\hline
+Name & Climate & Ag Disagg & Stoch & DAC CCS & EV & Land & PA \\
+\hline\hline
+
+No PA Base & N & Y & Y & -- & N & N & N \\
+PA Base & N & Y & Y & -- & N & N & Y \\
+PA ADVT & N & Y & N & ADVT & N & N & Y \\
+
+No PA CLIM & Y & Y & Y & -- & N & N & N \\
+PA CLIM & Y & Y & Y & -- & N & N & Y \\
+PA CLIM ADVT & Y & Y & N & ADVT & N & N & Y \\
+
+No PA EV & N & Y & N & -- & Y & N & N \\
+PA EV & N & Y & N & -- & Y & N & Y \\
+No PA CLIM EV & Y & Y & N & -- & Y & N & N \\
+PA CLIM EV & Y & Y & N & -- & Y & N & Y \\
+
+No PA Land & N & Y & N & -- & N & Y & N \\
+PA Land & N & Y & N & -- & N & Y & Y \\
+
+\hline\hline
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize
+\textit{Notes:} Graph labels abbreviate CLIMDAM as CLIM, DAC CCS ADVT as ADVT, and EVs BB as EV. All scenarios use agricultural disaggregation (CAA). Five stochastic realizations are available for Base and CLIM, with and without PA; Stoch=Y indicates that realization bands are available. ADVT and CLIM ADVT occur only in PA runs; deviation tables compare them to the corresponding no-ADVT Base and CLIM baselines. Land labels refer to the NZ\_2050\_CAA\_stoch scenario family; this is the land sensitivity, not a stochastic-realization flag.
+\end{minipage}
+}
+\end{table}
+
+The reference case includes the Canadian federal fuel charge, the \ac{ITC}, \ac{OBPS}, \ac{CER}, and the \ac{CFR}. 
+
+\begin{table}[!htbp]
+\centering
+\caption{Counterfactuals by Scenario and Sensitivity Used in Results and Discussions}
+\label{tab:counterfactuals}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{tabularx}{\columnwidth}{l X c}
+
+\hline\hline
+Name & PA v no PA & Climate v no Climate \\
+\hline\hline
+
+NZ Climate & -- & NZ \\
+PA NZ & NZ & -- \\
+PA NZ Climate & NZ Climate & -- \\
+PA NZ DAC CCS & PA NZ & -- \\
+PA NZ Climate DAC CCS & PA NZ Climate & -- \\
+PA NZ Stoch & NZ & -- \\
+PA NZ Climate Stoch & NZ Climate & -- \\
+PA NZ EV & NZ EV & -- \\
+PA NZ Climate EV & NZ Climate EV & -- \\
+PA NZ Land & NZ Land & -- \\
+
+\hline\hline
+\end{tabularx}
+}
+\end{table}
+
+The regional emissions cap declines linearly from the emission level in 2020 to near-zero by 2050 as in \citet{eccc_2024_LTS}. This scenario 
+tests the effectiveness of \ac{PA} at facilitating pathways to achieve Canada's Paris agreement target by 2050.
+
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} sensitivities accord with \citet{ghosh_2022} testing the interaction between \ac{PA} and \ac{DAC}, 
+\ac{CCS}, and \ac{ADVT} abatement and implications on sectoral competitiveness \cite{bohringer_costs_2010,ghosh_2022}. 
+The stochastic agricultural \ac{TFP} sensitivities test the robustness of the \ac{PA} scenario results to different baseline
+crop valuations.
+
+\section{Results and Discussion}
+In this section, results from the \ac{PA} input 
+cost coefficient estimation, simulations using 
+the estimated climate damage impulse functions, and 
+deterministic and stochastic sensitivities comparing a Canadian 
+net-zero scenario with and without \ac{PA} are reviewed. 
+\autoref{subsec:PAvnoPA} is structured such that
+variable groups supernest sensitivities. For example, 
+deterministic and stochastic macroeconomic and macroemissions
+results from the \ac{PA}-only case are reported in \autoref{sec:PA_only_macroeconomic}
+then deterministic results from the sensitivity where
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} are added are reported in \autoref{sec:PA_tech_macroeconomic} under the
+macroeconomic and macroemission results heading.
+\subsection{Precision Agriculture Input Coefficients}
+The estimated \ac{PA} interaction coefficient for \ac{PA} by input 
+are listed in \autoref{tab:Precag Coefficients}. Labour and capital 
+are more expensive relative to conventional production of most crops. 
+Labour and capital costs for grain, vegetable and fruit, oilseed, 
+and other crop production increase by 16.2\% and 14.3\%, 13.2\% 
+and 4.7\%, 16.4\% and 9\%, 2.8\% and 5.5\%
+per 100\% \ac{PA} adoption, respectively. The capital 
+coefficients are asymptotically insignificant except for grains while the labour
+coefficients are asymptotically significant and quite similar (between 16.2\% and 16.4\%)
+for the three major cash crops: wheat, grains, and oilseeds. 
+\ac{PA} sugarcrops and plant-based fibres
+exhibit negative marginal returns to capital; however this
+has little relevance to us as Canadian sugarcrop and plant based fibre
+production is minimal and irrelevant for biofuel production.
+This is contrary to the labour savings (26.5\%) and increase in capital
+costs (135\%) cited by \citet{schimmelpfennig_2016} who exclude 
+technician wages and only consider the total incremental capital 
+costs incurred by farmers employing \ac{MG}. 
+In effect, their estimate excludes farm credit instruments that 
+permit farmers to amortise these costs over time and reduce the 
+initial upfront capital cost. Principal and interest payments 
+on these instruments and depreciation costs are included in our estimates. 
+Furthermore, \citet{schimmelpfennig_2016} only consider \ac{MG}, 
+whereas the \ac{USDA}'s ``Precision Agriculture" conglomerate includes 
+\ac{MG}, \ac{VRT}, soil mapping, drones, and other practices.
+
+\begin{table*}[!t]
+\caption{Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{0.8\textwidth}{@{\extracolsep{\fill}}lccccccccc}
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{9}{c}{Dependent variable} \\ 
+\cline{2-10} 
+ & \multicolumn{1}{c}{AGR} & \multicolumn{1}{c}{pdr} & \multicolumn{1}{c}{cb} & \multicolumn{1}{c}{vf} & \multicolumn{1}{c}{osd} & \multicolumn{1}{c}{ocr} & \multicolumn{1}{c}{pfb} & \multicolumn{1}{c}{gro} & \multicolumn{1}{c}{wht} \\ 
+\\[-1.8ex] & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} & \multicolumn{1}{c}{(5)} & \multicolumn{1}{c}{(6)} & \multicolumn{1}{c}{(7)} & \multicolumn{1}{c}{(8)} & \multicolumn{1}{c}{(9)}\\ 
+\hline \\[-1.8ex] 
+ Labour & $0.027^{**}$ & $0.0002$ & $-0.341^{***}$ & $0.132$ & $0.164^{*}$ & $0.066$ & $0.028$ & $0.162^{***}$ & $0.163^{**}$ \\ 
+  & $(0.012)$ & $(0.034)$ & $(0.081)$ & $(0.089)$ & $(0.096)$ & $(0.072)$ & $(0.057)$ & $(0.045)$ & $(0.069)$ \\ 
+  & & & & & & & & & \\ 
+ Fuel & $-0.157^{***}$ & $0.076$ & $0.034$ & $-0.288$ & $-0.189$ & $-0.127$ & $0.149$ & $-0.237^{**}$ & $0.080$ \\ 
+  & $(0.029)$ & $(0.093)$ & $(0.220)$ & $(0.244)$ & $(0.228)$ & $(0.197)$ & $(0.150)$ & $(0.092)$ & $(0.164)$ \\ 
+  & & & & & & & & & \\ 
+ Chemical & $0.043^{***}$ & $-0.007$ & $0.057$ & $0.023$ & $0.097$ & $-0.011$ & $0.151^{**}$ & $-0.083^{*}$ & $-0.019$ \\ 
+  & $(0.016)$ & $(0.045)$ & $(0.106)$ & $(0.117)$ & $(0.122)$ & $(0.096)$ & $(0.073)$ & $(0.046)$ & $(0.089)$ \\ 
+  & & & & & & & & & \\ 
+ Seed & $0.033^{*}$ & $0.023$ & $-0.260^{**}$ & $0.023$ & $-0.002$ & $-0.220^{**}$ & $-0.251^{***}$ & $0.153^{**}$ & $-0.049$ \\ 
+  & $(0.018)$ & $(0.049)$ & $(0.116)$ & $(0.129)$ & $(0.138)$ & $(0.104)$ & $(0.082)$ & $(0.062)$ & $(0.100)$ \\ 
+  & & & & & & & & & \\ 
+ Fertiliser & $-0.007$ & $-0.055$ & $0.623^{***}$ & $-0.055$ & $-0.110$ & $0.047$ & $-0.034$ & $-0.184^{***}$ & $-0.017$ \\ 
+  & $(0.018)$ & $(0.051)$ & $(0.121)$ & $(0.134)$ & $(0.137)$ & $(0.108)$ & $(0.083)$ & $(0.065)$ & $(0.103)$ \\ 
+  & & & & & & & & & \\ 
+ Capital & $0.012$ & $0.0003$ & $-0.263$ & $0.047$ & $0.090$ & $0.183$ & $-0.055$ & $0.143^{*}$ & $-0.124$ \\ 
+  & $(0.025)$ & $(0.091)$ & $(0.216)$ & $(0.238)$ & $(0.199)$ & $(0.192)$ & $(0.139)$ & $(0.079)$ & $(0.146)$ \\ 
+  & & & & & & & & & \\ 
+\hline \\[-1.8ex] 
+Observations & \multicolumn{1}{c}{2,530} & \multicolumn{1}{c}{1,712} & \multicolumn{1}{c}{1,710} & \multicolumn{1}{c}{1,763} & \multicolumn{1}{c}{2,537} & \multicolumn{1}{c}{1,886} & \multicolumn{1}{c}{1,940} & \multicolumn{1}{c}{496} & \multicolumn{1}{c}{2,391} \\ 
+R$^{2}$ & \multicolumn{1}{c}{0.864} & \multicolumn{1}{c}{0.686} & \multicolumn{1}{c}{0.723} & \multicolumn{1}{c}{0.378} & \multicolumn{1}{c}{0.360} & \multicolumn{1}{c}{0.252} & \multicolumn{1}{c}{0.658} & \multicolumn{1}{c}{0.868} & \multicolumn{1}{c}{0.532} \\ 
+Adjusted R$^{2}$ & \multicolumn{1}{c}{0.860} & \multicolumn{1}{c}{0.676} & \multicolumn{1}{c}{0.714} & \multicolumn{1}{c}{0.355} & \multicolumn{1}{c}{0.342} & \multicolumn{1}{c}{0.223} & \multicolumn{1}{c}{0.647} & \multicolumn{1}{c}{0.860} & \multicolumn{1}{c}{0.518} \\ 
+\hline 
+\hline \\[-1.8ex] 
+\end{tabular*}
+\vspace{2pt}
+\parbox{0.8\textwidth}{\footnotesize Standard errors in parentheses.\\ $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$}
+\end{table*}
+
+The intermediate grain input coefficients broadly reflect \citet{shockley_whole_2012}. 
+While mostly insignificant, the fuel interaction coefficients range between -28.8\% 
+for vegetables and fruits to 18.9\% for oilseeds while grains see a fuel reduction of 23.7\% 
+statistically signifcant at the 1\%
+level which is considerably higher than \citet{shockley_whole_2012} (10.4\%) 
+\autoref{tab:Precag Coefficients}. Again, \citet{shockley_whole_2012} only study 
+\ac{MG} so this may indicate that the fuel savings from other \ac{PA} practices 
+may outweigh \ac{MG}. The chemical and fertiliser coefficients (-9.7\% to 15.1\% 
+and -18.4\% to 62.3\%) vary in asymptotic significance across crops, but the grain 
+coefficients (-8.3\% and -18.4\%) are significant and higher than \citet{shockley_whole_2012}. 
+\citet{shockley_whole_2012} estimate a 5\% reduction in chemical and fertiliser 
+costs whereas we estimate a 13.03\% reduction. The seed interaction coefficients 
+range across crops between -26\% for sugarcrops to 15.3\% for grains, which diverges 
+from \citet{shockley_whole_2012} (2.35\% reduction). This could be driven by an 
+interaction between grains and \ac{PA} technologies in animal agriculture driven 
+by the use of grains as feed.
+
+These input coefficients equally stress the importance of estimating \ac{PA} 
+input costs by technology, by crop. For robustness, we bootstrap our estimates 
+to identify their significance levels relaxing the \ac{CLT}. This does not impact 
+estimate significance largely, likely due to our large sample sizes 
+\autoref{tab:Precag Coefficients}. 
+The grain and wheat coefficients are surprisingly different despite similar 
+farming techniques. As wheat and other grains require practically the same inputs
+and are often intercropped with legumes 
+to increase soil nitrogen. Additionally, the literature does not support such 
+decreases in capital input costs for wheat and sugarcrops and increases in 
+fertiliser input costs for sugarcrops particularly. However, we focus
+mostly on grains and oilseeds as they are the only
+inputs into biofuel use in Canada and their cost structures are directionally and magnitudinally
+sound.
+\citet{schimmelpfennig_2016,shockley_whole_2012,balafoutis_precision_2017}.
+\subsection{Climate Damages}
+We first compare the economic impacts of climate damages. 
+The counterfactual is the identical scenario without climate damages. 
+The estimated climate damage coefficients on Canadian capital and labour stocks suggest a negative impact of rising temperatures on Canadian 
+capital and labour productivity. Note that these coefficients were not estimated on land productivity.
+Future climate damages could cause a 2.1\% reduction in Canadian consumption and a 1.3\% reduction in Real \ac{GDP} 
+despite achieving net-zero by 2050 (\autoref{tab:Macro_climate_v_noclimate}). 
+
+\begin{table}[!htbp]
+\centering
+\caption{Macroeconomic impacts of climate damages relative to the otherwise identical no-climate-damage scenario without PA (\% difference).}
+\label{tab:macro_climdam_deviations}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Variable & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+
+Consumption & -0.52 & -1.06 & -1.53 & -1.89 & -1.78 & -2.10 \\
+PGHG & -4.45 & -4.99 & -8.64 & -0.03 & 21.75 & 16.26 \\
+RealGDP & -0.33 & -0.67 & -0.96 & -1.17 & -1.10 & -1.30 \\
+Rental & -0.80 & -1.68 & -2.24 & -3.05 & -2.78 & -2.28 \\
+Wage & 0.44 & 0.64 & 0.81 & 0.55 & -0.21 & -0.28 \\
+ch4 & -0.01 & -0.24 & -0.50 & -2.90 & -5.25 & -5.26 \\
+co2 & 0.04 & 0.15 & 0.37 & 1.70 & 4.32 & 12.68 \\
+n2o & -0.59 & -1.67 & -3.69 & -9.07 & -13.07 & -12.81 \\
+ntexport & -6.64 & -21.12 & -33.80 & -44.55 & -36.05 & -33.00 \\
+
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+Rental rates decrease throughout the horizon reaching 2.28\% lower by 2050 reflecting lower production potential substitution of capital for labour
+as labour is less afflicted by climate damages than most capital components. Wages
+increase initially with climate damages reaching 0.81\% by 2035 as the temperature anomaly is low and there is higher demand from capital substitution;
+however, as damages worsen, labour becomes less productive and while fuels become relatively cheaper as the shadow price dispersion lessens so labour is substituted for fuel and 
+the wage reduces by 0.28\% by 2050 (\autoref{tab:macro_climdam_deviations}). Net exports reduce by 33\% by 2050 
+indicating Canada's weakened competitiveness due to climate damages both from internal and external damage factors,
+particularly in industry and agriculture. The shadow price reduces by 8.64\% by 2035 due to the reduced value added of
+labour and capital driving down production. By 2040-2050, the shadow price reaches 16.26\% higher than the counterfactual as factor inputs partially substitute
+to fuel inputs (note $CO_2$ emissions steadily reach 12.68\% by 2050 and the lower return to labour in 2045 and 2050) as fuels become the cheaper option as their value-added
+is untouched by damages and renewable technologies become unfeasible due to high capital costs to begin with. Lowered production is becomes preferred over mitigation options.
+Demand for $N_2O$ and $CH_4$ steadily reduces following lower production and reaching 12.81\% and 5.26\% by 2050 due to the Leontief substitution elasticity assumption.
+ Additionally, renewable
+blending is less feasible with climate damages as there is less productive capital and labour available driving biofuel, hydrogen, and \ac{RNG} demand down by 12.97\% and 5.34\% across all sectors by 2050. 
+The reduction in biofuel demand is also driven by reduced production of oilseeds and grains (10.3\% and 9.7\%, respectively) driving slightly higher domestic prices. However, the effect is
+mainly driven by higher import prices relative to the counterfactual from China and Brazil, major exporters of grains.
+
+In sum, climate damages induce higher capital and labour costs which inhibits production across sectors leading to lower competitiveness of renewable energy 
+against their conventional alternatives, particularly when the shadow price reduces leading to lower costs of 
+fossil fuels or generating types. Our results are in line with \citet{tsigaris_potential_2019} who cite a 7\% to 21.7\% in per capita income by 2100, assuming that the
+temperature anomaly reaches 4.1\degree C by then. Also, \citet{casey_understanding_2024} cite damages to welfare from reduced
+labour productivity at 4\%-23\% by 2100, so our 2.28\% reduction in consumption by 2050 demonstrates a reasonable outcome respective of the shorter horizon.
+While our temperature anomaly hits 1.97\degree C by 2050, the 1.3\% reduction in real GDP
+is reasonable on the global average given the discrepancy in temperature anomalies, particularly if Canada experiences negative productivity 
+damage as in \citet{Winter_Kiehl_2022}.
+\subsection{PA versus no PA}
+\label{subsec:PAvnoPA}
+In this section, macroeconomic, trade, crop production and price, renewable versus fossil energy use, and emissions impacts
+from the \ac{PA} versus no-\ac{PA} (counterfactual) simulation trials are analysed.
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} sensitivities are compared to a \ac{PA}-only counterfactual. 
+The stochastic sensitivities are juxtaposed with comparable deterministic results.
+
+\subsubsection{Macroeconomic and Macroemission Impacts}
+\begin{table}[!htbp]
+\centering
+\caption{Macroeconomic impacts of land scenario relative to the counterfactual without PA (\% difference).}
+\label{tab:macro_pa_deviations_lnd}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Crop & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+Consumption & 0.00 & 0.00 & 0.00 & -0.01 & -0.01 & 0.31 \\
+PGHG & 0.00 & 0.01 & -0.08 & 0.78 & 0.57 & 2.37 \\
+RealGDP & 0.00 & 0.00 & 0.00 & -0.01 & -0.01 & 0.19 \\
+Rental & 0.00 & -0.00 & 0.01 & 0.06 & 0.15 & 0.59 \\
+Wage & 0.00 & 0.00 & 0.01 & 0.18 & 0.37 & 1.17 \\
+ch4 & 0.00 & 0.04 & 0.16 & 2.61 & 6.39 & 24.01 \\
+co2 & 0.00 & -0.00 & -0.01 & -0.42 & -1.45 & -13.09 \\
+n2o & 0.00 & 0.01 & 0.13 & 3.23 & 6.61 & 18.52 \\
+ntexport & 0.00 & -0.00 & -0.17 & -0.30 & -0.29 & 2.16 \\
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+
+\autoref{tab:macro_pa_deviations_lnd} demonstrates the percent difference between \ac{PA} and no-\ac{PA} in select macroeconomic and macroemission variables in the land sensitivity from 2025 to 2050. 
+The reason being other scenarios demonstrate negligible significant differences as little \ac{PA} adoption occurs (\autoref{tab:macro_pa_deviations_all}).
+By 2050, \ac{PA} technologies permit higher consumption (0.31\%) and real \ac{GDP} (0.19\%) relative to the counterfactual (\autoref{tab:Macro_PA_v_noPA}). 
+Net Canadian exports are 2.16\% lower by 2050 but higher throughout the horizon (\autoref{tab:macro_pa_deviations_lnd}) with small positive differences beforehand.
+As \ac{PA} adoption increases towards the end of the horizon, oilseed and grain production grows to suffice biofuel demand in transportation leading to increased intermediate input demand, 
+this contributes to higher input prices for other sectors reducing their competitiveness. This leads to lower exports in industrial sectors unrelated to agriculture.
+
+The wage and rental rate reach 1.17\% and 0.59\% higher than the counterfactual by 2050 (\autoref{tab:macro_pa_deviations_lnd}) indicating greater capital and labour demand by \ac{PA} adopting sectors. 
+The shadow price is nearly consistently higher with \ac{PA} relative to the counterfactual reaching 2.37\% by 2050 (\autoref{tab:Macro_PA_v_noPA}) 
+driven by greater \ac{$N_2O$} and \ac{$CH_4$} emissions in \ac{PA} sectors (namely grains and oilseeds) due to higher output to suffice biofuel demand.
+Overall, \ac{PA} leads to greater labour and capital demand to suffice greater demand for agricultural output due to lower prices as efficiency in intermediate inputs improves
+which is well corroborated in \citet{mcfadden_2023} and \citet{schimmelpfennig_2016}.
+\begin{table}[!htbp]
+\centering
+\caption{Macroeconomic and macroemission impacts of the \ac{ADVT} sensitivity relative to the counterfactual with PA (\% difference).}
+\label{tab:macro_pa_deviations_advt}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Crop & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+Consumption & -0.00 & -0.10 & -0.11 & -0.39 & -0.35 & 0.10 \\
+PGHG & -0.18 & -18.80 & -24.49 & -3.77 & -2.57 & -56.70 \\
+RealGDP & -0.00 & -0.06 & -0.07 & -0.24 & -0.21 & 0.06 \\
+Rental & 0.00 & 0.76 & 1.34 & 0.79 & 0.47 & 2.03 \\
+Wage & 0.00 & 0.15 & 0.36 & -0.34 & -0.25 & 1.11 \\
+ch4 & 0.01 & 2.27 & 3.95 & 0.66 & 1.06 & 16.18 \\
+co2 & -0.00 & -0.48 & -0.95 & 0.11 & 0.08 & -27.16 \\
+n2o & 0.01 & 1.95 & 3.17 & -2.30 & -2.45 & 9.40 \\
+ntexport & 0.00 & 1.34 & 0.00 & 4.01 & 5.97 & 1.97 \\
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+Aggregate consumption and real \ac{GDP} reach 0.10\% and 0.06\% higher 
+relative to the counterfactual with \ac{PA} by 2050, 
+respectively (\autoref{tab:macro_pa_deviations_advt}). This is primarily driven by \ac{DAC} achieving a 56.7\% lower shadow price of emissions by 2050 (\autoref{tab:macro_pa_deviations_advt}), reducing fossil fuel costs across sectors.
+However, earlier in the horizon consumption and real \ac{GDP} are consistently lower relative to the counterfactual with \ac{PA}. Interestingly, this is driven by the interaction 
+between \ac{CCS} and electrochemical processes in the chemicals sector. \ac{CCS} becomes the
+more attractive option as revenues from credit sales minus \ac{CCS} costs drive higher profit than electrochemical processing in the chemicals sector.
+This is likely due to the lower emissions price driven by the combined \ac{CCS} deployment across sectors. Therefore, electrochemical processing is adopted later in the horizon and
+the endogenous bounds limit its deployment such that output is consistently lower than it would have otherwise been in the \ac{PA} scenario without \ac{CCS}. In effect, this reduces electricity demand
+since electrochemical processing is an electrification technology and contributes to lower aggregate Canadian electricity generation. Finally, as \ac{DAC} 
+activates in 2040, this reduces the emissions price more such that revenue from \ac{CCS} in the chemicals sector is further diminished. \ac{CCS} makes up most of the abatement early in the
+horizon whereas \ac{DAC} dominates by the end. 
+
+The rental rate of capital and wage are higher reaching 2.03\% and 1.11\% greater than the \ac{PA} counterfactual by 2050 (\autoref{tab:Macro_PA_v_noPA_tech}) resulting
+from increased capital and labour demand from \ac{CCS}, \ac{DAC} \cite{eccc_2024_LTS} and higher output from other unrestrained (relative to the \ac{PA} case) sectors. However, earlier
+in the horizon, the wage and rental rate of capital are lower driven by lower chemical and electricity output leading to lower demand for electrical equipment also leading to lower output 
+and a higher chemical price. Additionally, \ac{DAC} is restrained by its upper bound as the technology scales.
+
+Net-exports are consistently higher than the \ac{PA} case across the horizon culminating in 1.97\% by 2050 (\autoref{tab:Macro_PA_v_noPA_tech}). In 2040 and 2045,
+electricity generation was lower due to lagging demand from electrochemical processing relative to the counterfactual and therefore demanded less electrical equipment from the 
+other manufacturing sector which found other external demand opportunities, increasing exports. Because electricity generation and other manufacturing output was lower, there was less input demand 
+from either sector leading to lower imports relative to the counterfactual of the electrical equipment. This also occurs in other manufacturing sectors during these two years.
+Canadian \ac{$CO_2$} emissions decrease by 27.16\% relative to the \ac{PA}-only case by 2050 with compensating increases of 
+9.40\% increase in \ac{$N_2O$} and 16.18\% increase in \ac{$CH_4$} process emissions.
+\ac{$CH_4$} emissions increase from enteric fermentation in animal agriculture 
+and process emissions (flaring and venting) from increased extraction of crude oil and natural gas.
+\ac{$N_2O$} emissions increase with crop production (Leontief substitution elasticities) relative to the counterfactual. This is also what drives the reduction in \ac{$N_2O$}
+emissions in 2040-2045 as \ac{$DAC$} outcompetes biofuels limiting their deployment relative to the \ac{PA}-only scenario.
+Taken together, these data suggest that supplementing \ac{PA} and other \ac{ADVT} with \ac{DAC} and \ac{CCS} yields uncertain interim macroeconomic benefits that are only fully
+realised once all technologies achieve their full potential.
+
+\subsubsection{Sectoral Production and Competitiveness}
+\paragraph{PA versus no PA}
+Total crop agricultural production increases with \ac{PA} by 28.03\% when land is included as a separate nested factor input by 2050 (\autoref{fig:agr_output_by_scen_stoch}); 
+\ac{PA} adoption is limited in other sensitivities leading to 0.46\% to 1.86\% higher crop agriculture production by 2050 (\autoref{fig:agr_output_by_scen_stoch}), primarily driven
+by \ac{PA} cost effectiveness in plant-based fibres
+(\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). Grains and oilseeds see output improvements by 5.02\% and 12.52\%, respectively, in the \ac{PA} land sensitivity
+(\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}) while their output remains constant across other sensitivities except for the \ac{DAC} and \ac{CCS}
+trials with and without climate damages in which their outputs primarily decrease by 2050. In the \ac{DAC} and \ac{CCS} with and without climate damages sensitivities,
+oilseed output decreases until 2050 when it is higher than the \ac{PA} counterfactual with and without climate damages. The reduction is driven by lower biofuel demand in both cases
+relative to the \ac{PA} counterfactual and the increased oilseed output in 2050 is driven by higher export demand for oilseeds since the domestic oilseed price is lower relative to the \ac{PA} case.
+On aggregate, an aggregate crop production increase of 28.03\% is in line with \citet{koch_economic_2004}'s estimate of a 6-46\% yield benefit accruing to \ac{PA}. Since \citet{koch_economic_2004}'s
+results only accounted for improved nitrogen intensity and ignored efficiency gains in other inputs, this estimate may be conservative \citep{balafoutis_precision_2017}.
+
+Grain and oilseed prices reduce by 39.76\% and 27.76\% (\autoref{fig:gro_price_vol},\autoref{fig:osd_price_vol}), 
+imports reduce by 5.4\% and 7.09\%, 
+and exports increase by 6.26\% and 24.36\%, respectively 
+when land is accounted (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa},\autoref{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}). 
+Higher grain and oilseed competitiveness is driven by the increased output
+that \ac{PA} permits in either sector that outweighs the increase in demand for these crops from biofuel blending in transportation. 
+Thus, Canadian oilseeds become more attractive in Europe, Japan, China, and the USA. 
+Oilseeds are exported more than grains for use in these regions because the import price relative to the domestic price of oilseeds is lower than grains.
+Japan consumes Canadian oilseeds for biofuel production, China for additional food production, and the other regions to replace domestic production.
+Without land, the reduction in grain and oilseed prices reaches 0.17\% (SE: 0.08\%) and 0.15\% (SE: 0.07\%) by 2050, 
+primarily driven by the modest adoption of \ac{PA} in plant-based fibre
+and sugarcrop production (\autoref{tab:grains_oilseeds_price_pa_deviation}). 
+This reaches 3.38\% and 4.88\%, respectively by 2050 when \ac{DAC} and \ac{CCS} are active due to the lower shadow price enabled by \ac{DAC} and \ac{CCS}.
+There is little change in exports of grains and oilseeds without land accounting except when \ac{DAC} and \ac{CCS} are active (0.43\% and 3.64\% increase
+in exports for grains and oilseeds relative to the \ac{PA} case, respectively) and particularly
+when they interact with climate damages leading to a 0.73\% and 5.40\% increase in exports driven by the lower emissions price and increased external demand for
+Canadian grains and oilseeds from other regions with climate damage accounting applied in all regions. This is mirrored by lower imports of grains and oilseeds
+by 0.84\% and 1.53\%, respectively in the \ac{DAC} and \ac{CCS} scenarios and 1.03\% and 1.57\%, respectively in the \ac{DAC}, \ac{CCS} and climate damage scenarios.
+When climate damages are present, grain and oilseed prices rise slightly but insignificantly across stochastic sensitivities by 0.01\% (SE: 0.04\%) and 0.04\% (SE: 0.04\%), respectively
+by 2050 relative to the no-\ac{PA} with climate damages counterfactual (\autoref{tab:grains_oilseeds_price_pa_deviation}). However, when \ac{DAC} and \ac{CCS} are active,
+the price increases are again mitigated due to the lower shadow price and lower demand for biofuel enabled by these technologies. When \ac{EV} adoption is present, 
+\ac{PA} leads to negligible change in oilseed and grain prices (\autoref{tab:grains_oilseeds_price_pa_deviation}).
+
+% Increased efficiency in oilseed and grain production using \ac{PA} increases the competitiveness of biofuels versus petroleum in producing
+% refined oil products which leads to lower domestic refined oil prices under the cap constraint throughout the horizon (\autoref{fig:oil_price_vol}).
+
+% While imports of crops other than biofuel feedstocks remain comparable to the counterfactual 
+% (\autoref{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}), Canada becomes more efficient at producing
+% biofuel feedstocks, so imports of grains and oilseeds reduce as Canada shifts to domestic production (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}).
+
+% Sugarcrop imports increase slightly (\autoref{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}) since \ac{PA} never becomes cost effective in sugarcrop production, but most of the additional
+% sugarcrop supply demanded in Canada is domestically produced to supplement grains and oilseeds in biofuel production and use. The greatest reductions in Canadian biofuel feedstock imports come from China (24.91\%), the USA (6.97\%), 
+% and Mexico (17.29\%) by 2050.
+
+
+% The result concerning China contradicts \citet{beckman_market_2018}'s results 
+% who find that given the biofuel targets set by China to meet by 2020, China would first expand domestic production then 
+% increase imports of ethanol to meet the \ac{E15} requirement by 2030. 
+Increased trade with Canada facilitated by \ac{PA} adoption could mitigate 
+Chinese land shortages constraining biofuel production and reduce food prices insignificantly. In Japan, 
+\citet{villatoro_flores_analysis_2016} study paddy rice inputs into biodiesel and conclude 
+that even given different elasticities of substitution for land, there is no marked change in food 
+prices given a shift in demand for paddy rice. Our results suggest that Japan 
+would increase imports of oilseeds from Canada to suffice 
+increased domestic biofuel demand.
+Japanese food prices also stay constant in our case as in \citet{villatoro_flores_analysis_2016}.
+
+
+% \paragraph{PA versus no PA with Advanced Abatement Technologies}
+% % \input{PA_v_noPA_tech/Sector/agr_sect_output_by_sect_.tex}
+% % In the \ac{DAC} and \ac{CCS} scenario, grain and sugarcrop production decrease by 3.39\% and 16.99\% while oilseed production 
+% % increases by 18.52\% by 2050 relative to the \ac{PA}-only case (\autoref{tab:agr_output_PA_v_noPA_tech_only_agr}). 
+% When \ac{DAC}, \ac{CCS}, and \ac{ADVT} are adopted, oilseed production increases by 14.29\% in excess of the
+% \ac{PA}-only case by 2050 (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). Greater production potential is accomplished primarily by \ac{CCS} in industrial
+% sectors and \ac{DAC} abating emissions which reduce the shadow price. 
+% Sugarcrop and grain production are 24.23\% and 8.38\% lower than the \ac{PA}-only case in 2050 resulting from a feedstock shift to oilseeds for biofuel
+% production and use (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa} and \autoref{fig:biobar_flagship}). Oilseed, grain, and sugarcrop prices become more competitive when advanced technologies are added as gas (16.75\%), oil (3.07\%), and electricity (15.38\%) prices decrease 
+% leading oilseed, grain, and sugarcrop prices to reduce by 11.86\%, 8.65\%, 5.69\% relative to the counterfactual, respectively.
+% Exports of oilseeds, vegetables and fruits, grains, and wheat increase from 2045 to 2050 (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}) while domestic food production prices decrease by
+% 5.11\% relative to the counterfactual.
+% Both results are permitted by increased agricultural output.
+% Passenger and freight transportation prices are 3.22\% and 11.27\% lower, respectively, despite increased demand in freight and passenger 
+% transportation due to increased refined oil usage relative to the counterfactual resulting from the lower shadow price (\autoref{tab:Macro_PA_v_noPA}).
+
+% Outside of agriculture, crude oil production increases by 5.33\% to satisfy increased internal demand for refined oil and external demand from the USA 
+% for bitumen refining. Natural gas production also increases three-fold relative to the
+% counterfactual to satisfy increased demand from \ac{DAC} and gas-fired \ac{CCS}.
+% Industrial sectors including non-metallic minerals, 
+% iron and steel, oil refining, primary metals, and rubber and plastics increase output due to the reduction in fuel prices. Other manufacturing and lumber demand 
+% and output fall driven by lower demand for electrical equipment as less electricity is produced. Electrical servicing activities decrease, which results in a
+% reduction of service output. When \ac{ADVT} are active, electrochemical and electrified pulping become cost-effective to satisfy increased intermediate 
+% demand in services and increased final demand in residential buildings in 2050.
+
+\subsubsection{Sectoral Energy Use Impacts}
+
+\paragraph{PA versus no PA}
+Canadian biofuel usage in transportation, air transportation, industry, and agriculture increases from 2035 through 2050 
+relative to the counterfactual as a result of \ac{PA}. The biofuel blend in the road transportation sectors increases by 14.75\% 
+driven freight transportation (23.5\%) by 2050 relative to the counterfactual (\autoref{fig:biobar_flagship} and \autoref{fig:trn_bf_use_by_scen_stoch}).
+
+Increased biofuel use in freight transportation is driven by increased biofuel competiveness versus petroleum and increased export demand
+from Canadian agriculture while subject to the net-zero constraint. 
+Hydrogen outpaces biofuels in passenger transportation with \ac{PA} in 2050 (\autoref{fig:trn_energy_CAA}), 
+causing biofuel use to plateau while still being cost effective at blends greater than 15\% (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). 
+The deterministic solution of road transportation biofuel use is the lower bound of its within-year distribution, 
+and could reach 4.76-8.07\% greater than the deterministic solution (\autoref{fig:trn_bf_use_by_scen_stoch}). This results from the stochastic sensitivities
+demonstrating greater oilseed and grain production potential, lower prices than the deterministic, and therefore greater competitivness in Canadian biofuel production and use.
+Higher biofuel demand in Japanese and Chinese road transportation leads to lower refined oil exports and higher biofuel feedstock exports from Canada to these regions. 
+Greater internal biofuel demand to meet the emissions cap reduces these exports from 2045 to 2050 (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}).
+
+While output losses in refined oil (9.47\%) and chemicals (6.35\%) were expected due to lower demand from crop agriculture as a result of \ac{PA} adoption, 
+other energy and industrial sectors also lose competitiveness.
+Industrial output losses result from higher input demand from agriculture, primarily transportation, service, 
+and factor input demand from \ac{PA} sectors which increases input costs in these sectors.
+The oilsands are negatively affected as oilseeds, grains, and sugarcrops replace crude oil as the primary feedstock in refined oil. This leads
+to lower natural gas production (13.35\%) as it is a primary input to crude oil extraction.
+This is intensified with \ac{PA} as biofuels are more competitive.
+Freight transportation output increases by 0.25\% by 2050 following increased export demand.
+Passenger transportation consumption also increases consistently across the horizon relative to the no-\ac{PA} case, 
+reaching 1.7\% higher by 2050 following greater refined oil use due to the lower emissions price relative to the counterfactual.
+Increased road transportation output indicates that despite enhanced biofuel blends,
+transportation sectors are positively impacted relative to the counterfactual without \ac{PA}.
+
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+In the \ac{DAC}, \ac{CCS}, and \ac{ADVT} sensitivity, much of the reduction in output across natural gas, crude and refined oil, and industrial sectors is reversed owing largely to a lower shadow price
+relative to the counterfactual and driven by \ac{DAC}, \ac{CCS}, and \ac{ADVT}. Crude and refined oil output increases to satisfy demand, particularly in passenger transportation. 
+Despite this, biofuel usage across road transportation sectors is 6.89\% higher with \ac{ADVT} relative to the \ac{PA}-only case in 2050 
+(\autoref{fig:trn_energy_CAA}) corresponding to greater domestic biofuel feedstock output. Biofuel replaces hydrogen as the leading renewable
+fuel in passenger transportation due to lower gas and oil prices making hydrogen less competitive. On the other hand,
+biofuel feedstock prices decrease relative to the counterfactual making biofuel fuel-switching more competitive than hydrogen. There is greater demand for natural gas from \ac{DAC} and industrial \ac{CCS} which leads to greater \ac{CCS} in natural gas production 
+(\autoref{fig:ccsbar}). Since \ac{CCS} and output have Leontief elasticities of transformation, greater natural gas output leads to proportionally greater natural gas demand to power the \ac{CCS} in the sector.
+Finally, fossil fuel prices are depressed because the reduction in the shadow price obtained by the increase in \ac{$CO_2$} captured by \ac{DAC} and \ac{CCS}. This is despite
+increased natural gas demand from \ac{DAC} and \ac{CCS} which indicates that the shadow price effect outweighs the energy penalty of gas-fired \ac{CCS}. Additionally,
+some of this increased demand is also supplemented by greater natural gas imports.
+
+\subsubsection{Sectoral Emission Impacts}
+\paragraph{PA versus no PA}
+
+\begin{table}[!htbp]
+\centering
+\caption{Agricultural N2O intensity of the land scenario and crop relative to the counterfactual without PA (\% difference; SE rows use stochastic realizations).}
+\label{tab:n2o_intensity_pa_deviation}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Crop & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+c\_b & 0.00 & 0.14 & 0.25 & -0.36 & -0.50 & -1.33 \\
+gro & 0.00 & -0.00 & 0.00 & -0.97 & -1.42 & -4.41 \\
+ocr & 0.00 & -0.00 & 0.00 & -0.05 & -0.06 & -0.23 \\
+osd & 0.00 & -0.00 & 0.00 & -0.23 & -0.30 & -1.33 \\
+pdr & 0.00 & -0.00 & 0.00 & -0.06 & -0.07 & -0.27 \\
+pfb & 0.00 & 0.27 & 0.35 & 0.12 & 0.06 & -0.22 \\
+v\_f & 0.00 & -0.00 & -0.00 & -0.10 & -0.15 & -0.46 \\
+wht & 0.00 & -0.00 & 0.00 & -0.14 & -0.28 & -0.98 \\
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Aggregate crop-agriculture N2O intensity relative to the counterfactual without PA (\% difference; SE rows use stochastic realizations).}
+\label{tab:n2o_crop_aggregate_intensity_pa_deviation}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Variable & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+
+Base & -0.00 & -0.17 & -0.94 & -0.88 & -0.88 & -0.75 \\
+Base (SE) & 0.00 & 0.04 & 0.03 & 0.04 & 0.13 & 0.25 \\
+CLIM & -0.00 & -0.17 & -1.01 & -1.02 & -1.07 & -3.35 \\
+CLIM (SE) & 0.00 & 0.04 & 0.03 & 0.03 & 0.14 & 2.55 \\
+CLIM EV & 0.00 & -0.17 & -1.02 & -1.12 & -1.17 & -1.06 \\
+EV & 0.00 & -0.17 & -0.94 & -0.98 & -0.98 & -0.89 \\
+Land & 0.00 & -0.00 & -0.33 & -0.57 & -0.65 & -1.88 \\
+PA ADVT vs No PA Base & 0.01 & 0.65 & 0.34 & -1.36 & -1.64 & 4.21 \\
+PA CLIM ADVT vs No PA CLIM & -0.00 & 0.67 & -0.19 & -1.41 & -0.46 & 4.80 \\
+
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Food-production price impacts relative to the counterfactual without PA (\% difference; Base and CLIM report stochastic means and deterministic-centered SEs; other rows are deterministic, with ADVT variants compared to the matching no-ADVT baseline where needed).}
+\label{tab:food_production_price_pa_deviation}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Variable & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+
+PA ADVT vs No PA Base & -0.00 & -0.22 & -0.46 & -0.19 & -0.26 & -1.35 \\
+PA Base & 0.00 & 0.14 & -0.07 & -0.08 & -0.09 & -0.12 \\
+PA Base (SE) & 0.00 & 0.08 & 0.04 & 0.05 & 0.08 & 0.10 \\
+PA CLIM & 0.00 & -0.10 & -0.06 & -0.03 & 0.06 & 0.01 \\
+PA CLIM (SE) & 0.00 & 0.06 & 0.04 & 0.02 & 0.05 & 0.79 \\
+PA CLIM ADVT vs No PA CLIM & 0.00 & -0.21 & -0.36 & -0.14 & -0.81 & -1.62 \\
+PA CLIM EV vs No PA CLIM EV & 0.00 & 0.00 & -0.00 & -0.00 & -0.00 & 0.00 \\
+PA EV vs No PA EV & 0.00 & 0.00 & -0.00 & -0.00 & -0.00 & 0.00 \\
+PA Land vs No PA Land & 0.00 & -0.00 & -0.01 & -0.64 & -1.20 & -4.02 \\
+
+\hline\hline
+\end{tabular}
+}
+\end{table}
+
+
+Agricultural \ac{$N_2O$} emissions intensity decreases by 14.41\% relative to the counterfactual, again driven by grains (10.16\%), 
+oilseeds (20.33\%), and vegetables and fruits (20.16\%) (\autoref{tab:N2O_Agr_PA_v_noPA}). This is a conservative estimate compared to 
+\citet{sehy_nitrous_2003} (34\%), \citet{cilento_2022} (36\%), \citet{brentrup_2008} (40\%), 
+and 10\%-21\% (ICF, 2013; as cited in \cite{balafoutis_precision_2017}) when normalised by output.
+\ac{$CO_2$} combustion emissions in transportation reduce by 16.85\% driven by biofuel usage in freight transportation
+(\autoref{fig:CO2_trn_PA_v_noPA}) due to greater biofuel substitution than the counterfactual. Passenger transportation emissions increase 
+due to higher refined oil use relative to the counterfactual. This is a response to the lower emissions 
+price permitted by \ac{PA}.
+
+Additionally, Canada offshores its emissions-intensive production, increasing emissions elsewhere as global emissions actually increase in
+all scenarios tested. This highlights the importance of global action to achieve \ac{UNFCCC} targets.
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+
+When \ac{DAC}, \ac{CCS}, and \ac{ADVT} are permitted, transportation emissions increase to facilitate increased export demand from \ac{ADVT} 
+and due to the lower shadow price (\autoref{fig:CO2_trn_PA_v_noPA}).
+Across agricultural sectors, \ac{$N_2O$} emissions intensity increases relative to the \ac{PA} only case [\autoref{fig:N2O_agr_PA_v_noPA}, \autoref{tab:N2O_Agr_PA_v_noPA_Tech}].
+This is driven by increased production of oilseeds increasing process emissions as they nest top level with Leontief substitution elasticity. Similarly,
+\ac{$CH_4$} emissions act in the same way. Because \ac{DAC} is permitted to abate emissions at the end of the horizon, 
+this allows sectoral combustion and process emissions to increase despite the binding cap.
+In crop agriculture, \ac{$N_2O$} and \ac{$CH_4$} emissions increase by 17.72\% and 20\%, respectively, driven by grains, vegetables and fruits, and oilseeds for which
+output increases most precipitously. This is also met by an 11\% increase in \ac{$N_2O$} 
+emissions intensity relative to the \ac{PA}-only case (\autoref{fig:N2O_agr_PA_v_noPA}).  
+In the net-zero case, correct market pricing of emissions permitted by the net-zero cap allows agriculture to become more competitive even in the \ac{ADVT} case.
+
+Animal agriculture increases \ac{$N_2O$} (41.1\%) and \ac{$CH_4$} (35.09\%) process emissions the most relative to the \ac{PA}-only case by 2050. Lower fuel costs relative to the \ac{PA}-only case increase the production potential of animal agriculture requiring 
+more process emissions including enteric fermentation. Other notable sectors include waste which emits 3.9\% and 30.3\% more \ac{$N_2O$} and \ac{$CH_4$} by 2050, respectively, and natural
+gas production which emits 3.98 \ac{$MtCO_2eq$} with \ac{DAC}, \ac{CCS}, and \ac{ADVT} versus 0.97 \ac{$MtCO_2eq$} in the \ac{PA}-only case by 2050. 
+This is driven by \ac{DAC} which increases demand for natural gas which requires increased output and flaring and venting methane emissions. 
+Finally, light oil mining releases 41.34\% more \ac{$CH_4$} relative to the \ac{PA}-only case also from flaring and venting.
+
+
+Total \ac{CCS} abatement reaches 21.9 \ac{$MtCO_2$} with \ac{ADVT} versus 9.82 in the reference case versus 2.7 in the \ac{PA}-only case in 2050 (\autoref{fig:ccsbar}). Meanwhile,
+\ac{DAC} reaches 162.9 \ac{$MtCO_2$} with \ac{ADVT}. \ac{CCS} in the natural gas production sector dominates, abating 14.54 
+\ac{$MtCO_2$} versus 1.21 \ac{$MtCO_2$} in the reference case and 0.32 \ac{$MtCO_2$} in the \ac{PA} only case by 2050. This is due to increased production resulting from
+higher demand from \ac{DAC} and other sectors. In the \ac{PA}-only case, \ac{CCS} is prohibited from abating more than the \ac{E2020} projection and less abatement occurs 
+than forecasted in \ac{E2020} because natural gas prices increase due to the cap.
+\section{Conclusion}
+This study has addressed the \ac{FvF} debate, testing the impact and robustness of increased yields on first-generation biofuel 
+use in gasoline and diesel and their impact on food prices in Canada. We have integrated \ac{PA} input cost coefficients, 
+eight disaggregated agricultural sectors, climate damage accounting, and stochastic agricultural \ac{TFP} into \ac{EC-MSMR}, 
+a multi-region, multi-sector \ac{CGE} model to simulate Canada's Paris agreement commitment by 2050. 
+To test robustness, we have run tests with other advanced abatement technologies like 
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} and stochastic agricultural \ac{TFP}. 
+
+Biofuel usage in transportation fuels is a crucial contributor to reach net-zero by 2050 which is in line with 
+\citet{mukhopadhyay_2017}. \ac{PA} helps achieve this goal robustly to stochastic and alternative technology sensitivities.
+The Canadian energy and industrial sectors are detrimented in cases when other advanced abatement technologies such as \ac{DAC}, \ac{CCS}, and \ac{ADVT} 
+do not activate, this is largely reversed when these technologies are permitted to abate as they help boost demand for natural gas and lower emissions for sectors to abate. 
+Additionally, the transportation sector remains strong with and without \ac{DAC}, \ac{CCS}, and \ac{ADVT}.
+While \ac{PA} drives increased competitiveness in biofuel feedstock production in Canada which increases exports to regions and 
+makes biofuels cost-effective in other regions such as Japan and China, carbon leakage still occurs
+through Canada importing inputs that are produced emissions intensively in regions with no emissions price.
+
+Under a net-zero by 2050 regime, the shadow price reaches 230.91-724.44$\frac{2017 USD}{t}$ when \ac{PA} is applied.
+Incentivising \ac{PA} could result in increased consumption by 1.34\%-2.44\%, increased agricultural production by 32\%-40.3\% by 2050, 
+and lower food prices by 1.63\%-6.82\% by 2050, respectively. Most importantly, the biofuel blend in road 
+transportation increases by up to 14.75\% while biofuel use in road transportation increases between 21.1\%-29.48\%.
+Additionally, the 2050 deterministic 
+equilibrium could understate the potential of \ac{PA} to increase biofuel use in road transportation by 4.76\%-8.07\% in the presence 
+of uncertain agricultural \ac{TFP}. We find that \ac{PA} plays a crucial role in hitting net-zero by 2050 by abating $CO_2$ emissions in  
+air, passenger, and freight transportation that reaches 16.85\% without \ac{ADVT} by 2050. With \ac{ADVT}, transportation emissions increase
+due to abatement from \ac{DAC} and \ac{CCS}. Additionally, agricultural $N_2O$ emissions intensity 
+reduces as a result of \ac{PA} by 5.23\%-14.41\% by 2050.
+
+Supplementary policies and outcomes should also be considered to control for the actions of other regions and climate damages.
+\ac{BTA}s or a \ac{CBAM} would improve the competitiveness of Canadian producers relative to emissions intensive production imported from regions
+where emissions are not priced. Medium term price support
+is advised to incentivise earlier action. Finally, 
+policy makers should consider the impacts of future climate damages which could
+negatively impact Canadian consumption by up to 10.15\% by 2050. While mitigation strategies may not change the temperature anomaly drastically
+by 2050, considerable positive impacts on temperature growth and economic damages could be realised by 2100.
+
+The results of this study are duly applicable 
+in the global north, as incentivising \ac{PA} through a net-zero cap-and-trade system increases the efficiency of land in agricultural production which could solve 
+difficulties in the propagation of biofuel deployment in road and rail transportation in Europe. Finally, we provide a future 
+direction for biofuel development beyond 2030 which is lacking in European policy \citep{eca_2023}. This study responds to SDG 7, 11, and 13, as we provide robust evidence that an economy-wide net-zero cap that duly incentises \ac{PA} achieves significant 
+emission reductions, elicit clean energy affordability for producers and consumers, and permit a sustainable future for Canadian 
+and global agriculture and transportation sectors. Chiefly, we hope that future macroeconomic studies on climate mitigation consider 
+agricultural innovations as necessary considerations to achieve Canadian and global sustainability by 2050 under the negative influence of climate change.
+\subsection{Caveats}
+On top of conventional \ac{CGE} assumptions, \ac{EC-MSMR} assumes that climate damages only accrue to structural capital and labour 
+while we do not estimate climate damages accruing to land productivity. 
+Secondly, our calibrated \ac{SUT} is symmetric assuming away \ac{PA}-induced product differentiation. 
+Thirdly, the \ac{PA} input coefficients 
+are estimated on US data but applied to all regions. Fourthly, the \ac{LBD} and sigmoid functions 
+are imposed and parametric assumptions are across sectors. However, this is founded in the literature (Rogers, E., 1983, as cited in 
+\cite{oyetunde-usman_heterogenous_2022,wright_1936,ghosh_2022}). Fifthly, \ac{EC-MSMR} does not represent individual
+biofuels such as ethanol and biodiesel explicitly and we do not model supply or bilateral trade of ethanol or biodiesel. Due to computational limits, the number 
+of states of the world in the stochastic output distribution had to be truncated to five so that the sampling distribution did not converge to the normal 
+under the \ac{CLT}.
+\subsection{Future Research Opportunities}
+Future directions for this research include estimating an adaptation cost parameter in the capital stock and labour productivity climate damage functions as in 
+\citet{vandermensbrugghe_2024} and estimating and integrating climate damages accruing to land productivity and the
+feedback loop between the resulting release of sequestered soil carbon and temperature. Second, elasticities to align to current agricultural production decisions, particularly with regards to capital intensity 
+\citep{weersink_growing_2018} should be re-estimated. Third, learning parameters could be estimated using neural networks or random 
+forests as suggested in \citet{doyne_2024} or at least based on empirical 
+parameter estimates such as those in \citet{Farmer_2016} and \citet{Lafond_2026}. Fourth, 
+disaggregating labour in \ac{EC-MSMR} would isolate the impact of \ac{PA} on agricultural versus service technician wages.
+Fifth, biofuels in \ac{EC-MSMR} should be disaggregated to represent ethanol, biodiesel, and second and third generation biofuels explicitly. 
+Sixth, testing \ac{PA} adoption in all regions while achieving global net-zero and determining whether a first-mover advantage across regions exists 
+to adopt \ac{PA} would further refine an optimal policy recommendation by adding a temporal and regional dimension. Finally,
+the \ac{SEEA} \citep{un_2022} accounts negative impacts of flows of pollutants and emissions on factor inputs in the \ac{SUT} \cite{un_2025_sus_well_being,un_2025_nat_accounts_sus_well}. 
+In future works, this would erase the need for a climate damage function in the base year. However, incremental damage function estimation would still
+be required for projection.
+% Add bibliography
+\bibliographystyle{cas-model2-names}
+\bibliography{bibliography}
+% \input{main.bbl}
+
+\section{Appendix}
+\label{sec:Appendix A}
+\subsection{Zero-Profit Conditions}
+The zero-profit condition for the production of good $Y_{gr}$ such that $\{Y_{gr}: g\notin RES\}$ is characterised by \autoref{eq:ZP1}. Note that all $p$ variables denote prices and are complementarity varaibles in optimisation to ensure that the zero profit conditions and market balance conditions hold.
+{\small
+\begin{align}\label{eq:ZP1}
+    \mathbf{\Pi^Y_{gr}} &= p_{gr}^Y \nonumber\\
+    &+ \sum_{nco2}\sum_{nco2src}\sum_{val} mur_{nco2,nco2src,val,g,r}\beta_{nco2,nco2src,val,g,r}a^{PNCO2}_{nco2,nco2src,g,r}\nonumber\\ - & \Biggl[\sum_{nco2}\sum_{nco2src} pz_{nco2,nco2rc,g,r}a^{PNCO2}_{nco2,nco2src,g,r} + \biggl[\theta^{M}_{gr}p_{gr}^{M(1-\sigma_{gr}^{KLEM})}\nonumber\\ + & (1-\theta_{gr}^M)\Bigl[\theta_{gr}^E p_{gr}^{E(1-\sigma^{KLE}_{gr})} + (1-\theta^E_{gr})\bigl[\theta_{gr}^K p_{gr}^{K(1-\sigma^{KL}_{gr})}\nonumber\\ + & (1-\theta^K_{gr})p_{r}^{L(1-\sigma_{gr}^{KL})}\bigr]^{\frac{(1-\sigma_{gr}^{KLE})}{(1-\sigma_{gr}^{KL})}}\Bigr]^{\frac{(1-\sigma_{gr}^{KLEM})}{(1-\sigma_{gr}^{KLE})})}\biggr]^{\frac{1}{(1-\sigma_{gr}^{KLEM})}}\Biggr] \leq 0
+\end{align}
+}
+The zero-profit condition for the production of good $Y_{gr}$ such that $\{Y_{gr}: g\in RES\}$ is characterised by \autoref{eq:ZP2}.
+{\small
+    \begin{align}\label{eq:ZP2}
+    \mathbf{\Pi^Y_{gr}} &= p_{gr}^Y \nonumber\\ 
+    &+ \sum_{nco2}\sum_{nco2src}\sum_{val} mur_{nco2,nco2src,val,g,r}\beta_{nco2,nco2src,val,g,r}a^{PNCO2}_{nco2,nco2src,g,r}\nonumber\\ - & \Biggl[\theta_{gr}^Q q_{gr}^{(1-\sigma_{gr}^Q)} + (1-\theta^Q_{gr})\biggl[\theta^{L}_{gr}p_r^L + \theta^{K}_{gr}p_{g,r}^K + \sum_{i\notin FE} \theta^{RES}_{igr}p^A_{ir} \nonumber\\ + & \sum_{j\in FE} \theta^{RES}_{igr} \Bigl[p^A_{ir} + p^{CO_2}_{r}a_{igr}^{CO_2} + p_r^{NCO_2}a_{igr}^{FNCO2}\Bigr]^{(1-\sigma_{gr}^Q)}\biggr]^{\frac{1}{(1-\sigma_{gr}^Q)}}\Biggr] \leq 0
+\end{align}}
+The zero-profit condition for the production of the materials aggregate $M_{gr}$ is characterised by \autoref{eq:ZP3}.
+\begin{align}\label{eq:ZP3}
+    \Pi^M_{gr} = p^{M}_{gr} - \biggl[\sum_s\theta^{M}_{igr}p_{ir}^{(1-\sigma^{M}_{gr})}\biggr]^{\frac{1}{(1-\sigma^{M}_{gr})}}\leq 0
+\end{align}
+The zero-profit condition for the production of \citet{armington_theory_1969} energy aggregate $AE_{gr}$ is characterised by \autoref{eq:ZP4}.
+{\small
+\begin{align}\label{eq:ZP4}
+    &\Pi^E_{gr} = p_{gr}^E - \biggl[\sum_{i\in e} \theta_{igr}^{ELE}p^{A(1-\theta_{gr}^{ELE})}_{ir} \nonumber\\ +& \sum_{fe} \theta_{igr}^{fe}\bigl[p_{ir}^A + p_r^{CO_2}a_{igr}^{CO_2} + p_r^{NCO_2}a^{FNCO_2}_{igr}\bigr]^{(1-\sigma^{ELE}_{igr})}\biggr]^{\frac{1}{(1-\sigma^{ELE}_{igr})}}\leq 0
+\end{align}}
+The zero-profit condition for the production of \citet{armington_theory_1969} aggregate supply $A_{ir}$ is characterised by \autoref{eq:ZP5}.
+\begin{align}\label{eq:ZP5}
+    \Pi^A_{ir} = p^A_{ir} - \biggl[\theta^A_{ir}p^A_{ir} + (1-\theta^{IM}_{ir}p^{IM(1-\theta^A_{ir})}_{ir})\biggr]^{\frac{1}{(1-\sigma^A_{ir})}}\leq 0
+\end{align}
+The zero-profit condition for the production of imports $IM_{ir}$ is characterised by \autoref{eq:ZP6}.
+\begin{align}\label{eq:ZP6}
+    \Pi^{IM}_{ir} = p^{IM}_{ir} - \biggl[\sum_s\theta^{IM}_{isr}p_{is}^{(1-\sigma^{IM}_{ir})}\biggr]^{\frac{1}{(1-\sigma^{IM}_{ir})}}\leq 0
+\end{align}
+Process-related, non-CO2 abatement activity $Z_{nco2,n co2src,g,r}$ is characterised by equations \autoref{eq:ZP7}-\autoref{eq:ZP8}. \autoref{eq:ZP7} assumes $val=0$ and \autoref{eq:ZP8} assumes $val\neq 0$
+\begin{align}
+    \Pi^{PNCO_2}_{nco2,n co2src,g,r} &= pz_{ncoo2,n co2src,g,r} - p_r^{NCO_2} \leq 0 \label{eq:ZP7}\\
+    \Pi^{PNCO_2}_{nco2,n co2src,val,g,r} &= pz_{nco2,n co2src,val,g,r} \nonumber \\
+    &- \bigl[p^K_{r}val + mur_{nco2,n co2src,val,g,r}\bigr] \leq 0\label{eq:ZP8}
+\end{align}
+\subsection{Market Clearance Conditions}
+The market clearance condition for labour to produce g in r is characterised by equation \autoref{eq:ZP9}.
+\begin{align}\label{eq:ZP9}
+    \bar{L}_r \geq \sum_{g} Y^{KL}_{gr} \frac{d\Pi_{gr}^{KL}}{d p^L_r}
+\end{align}
+The market clearance condition for capital to produce g in r is characterised by \autoref{eq:ZP10}.
+{\small
+\begin{align}\label{eq:ZP10}
+    \bar{K}_r &\geq \sum_g Y_{gr}^{KL}\frac{d\Pi_{gr}^{KL}}{d p^K_r} \nonumber \\
+    &- \sum_{nco2}\sum_{nco2src}\sum_{val}\sum_{g} Z_{nco2,nco2src,val,g,r}\frac{d\Pi_{nco2,nco2src,val,g,r}^{PNCO2}}{d p^K_r}
+\end{align}}
+The market clearance condition for fossil fuel resources, materials, energy, the value-added composite ($KL_{gr}$), imports, the \citet{armington_theory_1969} composite, commodities, the investment good, and government spending are characterised by (\autoref{eq:ZP11}-\autoref{eq:ZP19}). Note that \autoref{eq:ZP11} demonstrates the exhaustibility of each fossil fuel resource given that $\bar{Q}_{i,r}$ is a fixed endowed quantity.
+\begin{align}
+    \bar{Q}_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^Q}\label{eq:ZP11}\\
+    M_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^M}\label{eq:ZP12}\\
+    AE_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^E}\label{eq:ZP13}\\
+    KL_{gr} \geq & -Y_{gr}\frac{d \Pi_{gr}^Y}{d p_{gr}^KL}\label{eq:ZP14}\\
+    IM_{ir} \geq & -A_{ir}\frac{d \Pi_{ir}^A}{d p_{ir}^IM}\label{eq:ZP15}\\
+    A_{ir} \geq & -Y_{ir}\frac{d \Pi_{ir}^Y}{d p_{ir}^IM}\label{eq:ZP16}\\
+    Y_{ir} \geq & -A_{ir}\frac{d \Pi_{ir}^A}{d p_{ir}^A} - \sum_{s\neq r} IM_{is}\frac{d \Pi_{is}^{IM}}{d p_{ir}}\label{eq:ZP17}\\
+    Y_{i,r} \geq & \bar{I}_r\label{eq:ZP18}\\
+    Y_{g,r} \geq & \bar{G}_r\label{eq:ZP19}
+\end{align}
+Emissions rights market clearance is ensured by equations (\autoref{eq:ZP20}-\autoref{eq:ZP21}).
+{\small
+\begin{align}
+    & CO_2  \geq -\sum_{g}\sum_{i\in fe} E_{gr} \frac{d \Pi_{gr}^E}{d (p_{ir}^A + p_r^{CO2}a^{CO2}_{igr}+p_r^{NCO2} a_{igr}^{FNCO2})}a_{igr}^{CO2}\label{eq:ZP20}\\
+    & NCO2_r \geq  -\sum_{g} Y_{gr} \frac{\Pi_{gr}^Y}{d pz_r} \nonumber \\
+    &- \sum_{g}\sum_{i\in fe} E_{gr}\frac{d \Pi_{gr}^E}{d (p_{ir}^A + p_r^{CO2}a^{CO2}_{igr}+p_r^{NCO2} a_{igr}^{FNCO2})}a_{igr}^{FNCO2}\label{eq:ZP21}
+\end{align}}
+Emissions rights market clearance requires emissions balance (\autoref{eq:ZP22}-\autoref{eq:ZP23}).
+\begin{align}
+    p_r^{CO2} - p_r^{GHG} \leq & 0\label{eq:ZP22}\\
+    p_r^{NCO2} - p_r^{GHG} \leq & 0\label{eq:ZP23}
+\end{align}
+\begin{align}\label{eq:ZP24}
+    GHG_r - CO2_r - \sum_{nco2}NCO2_r \geq 0
+\end{align}
+\subsection{Income Balance}
+Income balance ensures that all agents expend all of their income (including purchasing the investment good) by the end of each period. This is characterised by \autoref{eq:IB1}.
+\begin{align}\label{eq:IB1}
+    Y_{c,r}p_{c,r} &= p_{r}^L \bar{L}_r + p_r^K \bar{K}_{r} + \sum_{i\in RES} p_{ir}^Q \bar{Q}_{ir} \nonumber \\
+    &+ T_r + \bar{B}_r - p_{i,r} \bar{I}_r - p_{g,r}\bar{G}_r + p_r^{GHG} GHG_r
+\end{align}
+% \section{Appendix B: Set and Parameter Definitions}
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+         Sets & Description  \\
+         \hline\hline
+         g & Commodities and final goods \\
+         i & Commodity-producing sectors \\
+         (r,s) & Regions \\
+         e & Energy goods \\
+         et & Electricity Generating Technologies \\
+         fe & Fossil Energy including coal, oil, and gas\\
+         feoth & Fossil Energy and electricity, process, and CCS \\
+         ggas & GHG emissions including CO2, N2O, CH4, Fluorinated Gas, and GHG \\
+         nco2 & Non-CO2 gases \\
+         nco2src & Emitted source of nco2 gases \\
+         val & value of emissions costs\\
+         RES & Exhaustible energy resources: coal, crude oil, and gas\\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Sets}
+    \label{tab:MSMR Sets}
+\end{table}
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+        $Y_{gr}$ & Production of good g in region r. \\
+        $M_{gr}$ & Material composite for g in region r. \\
+        $IM_{ir}$ & Aggregate imports for commodity i in region r. \\
+        $KL_{gr}$ & Value-added composite for g in region r. \\
+        $AE_{gr}$ & Energy composite for g in region r. \\
+        $A_{ir}$ & Armington (1969) aggregate for i in region r. \\
+        $Z_{nco2,n co2src,val,g,r}$ & Process related non-CO2 emissions by gas, source, and cost for g in r. \\
+        [0.5ex]
+        \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Quantity Variables}
+    \label{tab:MSMR Variables}
+\end{table} 
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $\bar{L}_{r}$ & Aggregate endowment of labour in region r. \\
+         $\bar{K}_{r}$ & Aggregate endowment of capital in region r. \\
+         $\bar{I}_{r}$ & Aggregate endowment of capital investment in region r. \\
+         $\bar{G}_{r}$ & Aggregate endowment of government expenditure in region r. \\
+         $\bar{Q}_{gr}$ & Aggregate endowment of exhaustible fossil fuel resources ($g\in RES$) in region r. \\
+         $T_{r}$ & Net lump sum tax revenue in region r. \\
+         $\bar{B}_{r}$ & Initial balance of payments in region r. \\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Endowment Quantities}
+    \label{tab:MSMR Endowments}
+\end{table} 
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $p_{gr}$ & Price of composite item g in region r. \\
+         $p_{gr}^Y$ & Price of item g in region r. \\
+         $p_{gr}^Q$ & Rent to exhaustible fossil fuel resource ($g\in RES$) in r. \\
+         $p_{gr}^M$ & Price of material composite for g in r. \\
+         $p_{gr}^E$ & Price of energy composite for g in r. \\
+         $p_{gr}^K$ & Price of capital for g in r.\\
+         $p_{r}^L$ & Price of labour in region r.\\
+         $p_{gr}^KL$ & Price of value-added composite for g in region r.\\
+         $p_{ir}^IM$ & Price of import composite for i in region r.\\
+         $p_{ir}^A$ & Price of Armington composite good i in region r.\\
+         $p_{r}^CO_2$ & Price of carbon emissions in region r.\\
+         $p_{r}^NCO_2$ & Price of non-carbon emissions in region r.\\
+         $p_{r}^{GHG}$ & Value of GHG in r. \\
+         $pz_{nco2,nco2rc,g,r}$ & Process-related non-CO2 value for nco2, for nco2src, for g in r \\
+        [0.5ex]
+     \hline\hline
+        \end{tabularx}
+    \caption{EC-MSMR prices or complementarity (costate) variables}
+    \label{tab:MSMR complementarity vars}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Regional Definition in EC-MSMR.}
+\label{tab:regions}
+\begin{tabularx}{\columnwidth}{l X}
+\hline\hline
+ & Description \\
+Region &  \\
+\hline\hline
+AUS & Australia \\
+NZL & New Zealand \\
+CHN & China and Hong Kong \\
+JPN & Japan \\
+KOR & South Korea \\
+IND & India \\
+CAN & Canada \\
+USA & United States of America \\
+MEX & Mexico \\
+BRA & Brazil \\
+GBR & Great Britain \\
+RUS & Russian Federation \\
+ZAF & South Africa \\
+OPEC & 14 countries comprising OPEC \\
+EUR & 27 European Union members \\
+SAM & South American Countries except Brazil Ecuador and Venezuela \\
+ROW & Rest of the World \\
+[0.5ex]
+\hline\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $mur_{nco2,nco2src,val,g,r}$ &  Process-related premium for non-co2 abatement. \\
+         $\beta_{nco2,nco2src,val,g,r}$ & Abatement fraction at each cost for each source. \\
+         $a^{PNCO2}_{nco2,nco2src,g,r}$ & Non-CO2 emission coefficient.\\
+         $a^{CO2}_{i,g,r}$ & CO2 emission coefficient.\\
+         $a^{FNCO2}_{i,g,r}$ & Non-CO2 emission coefficient for fuel.\\
+         $\theta^{M}_{gr}$ & Cost share of material composite.\\
+         $\theta^{RES}_{igr}$ & Cost share of exhaustible energy resources.\\
+         $\theta^{M}_{isr}$ & Cost share of exports in import composite.\\
+         $\theta^{A}_{ir}$ & Cost share of dom. output in the Armington (1969) composite.\\
+         $\theta^{Q}_{ir}$ & Cost share of exhaust. e resources in exhaust. fossil production.\\
+         $\theta^{fe}_{igr}$ & Cost share of fossil fuel in the e composite.\\
+         $\theta^{ele}_{igr}$ & Cost share of electricity in the e composite.\\
+         $\theta^{MN}_{igr}$ & Cost share of material in the material composite.\\
+         $\theta^{E}_{gr}$ & Cost share of e composite.\\
+         $\theta^{K}_{gr}$ & Cost share of capital.\\
+         $\theta^{L}_{gr}$ & Cost share of labour.\\
+         $\theta^{A}_{ir}$ & Cost share of Armington (1969) domestic production.\\
+         $\sigma_{gr}^{KLEM}$ & Sub. elasticity between KLE inputs and material composite.\\
+         $\sigma_{gr}^{M}$ & Sub. elasticity between materials in e comp.\\
+         $\sigma_{gr}^{KLE}$ & Sub. elasticity between KL inputs and e comp.\\
+         $\sigma_{gr}^{KL}$ & Sub. elasticity between KL inputs.\\
+         $\sigma_{gr}^{E}$ & Sub. elasticity between e inputs within the energy comp.\\
+         $\sigma_{gr}^{Q}$ & Sub. elasticity between RES and input comp. in exhaust. e prod.\\
+         $\sigma_{ir}^{IM}$ & Sub. elasticity between imports from r with the import comp.\\
+         $\sigma_{ir}^{A}$ & Sub. elasticity between imported and dom. inputs to Arm. prod.\\[0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Parameters}
+    \label{tab:MSMR Parameters}
+\end{table}
+\begin{table}[!htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{l r l}
+    \hline\hline
+         Region & Initial Market Share ($\psi_r$) & Reference\\
+         \hline\hline
+         CAN & 0.1874 & \citep{statscan_2022}\\
+         USA & 0.119 & \citep{usda_nass_2023}\\
+         EUR & 0.21 & \citep{fiocco_2023}\\
+         BRA & 0.27 & \citep{fiocco_2023}\\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{Initial Market Share of PA technologies by specific region.}
+    \label{tab:Market Share}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Canadian CCS MAC by Sector (USD/t)}
+\label{tab:ccs}
+\begin{tabularx}{\columnwidth}{l r r r l}
+\hline\hline
+Sector & Labour & Capital & KL Share & Source \\
+\hline\hline
+col & 4.60 & 41.40 & 0.90 & \citep{wiley_assessment_2011}\\
+crp & 1.75 & 15.72 & 0.90 & \citep{moch_2022} \\
+ele & 4.79 & 43.09 & 0.90 & \citep{eccc_2024_LTS} \\
+gas & 1.85 & 16.67 & 0.90 & \citep{iea_2021} \\
+ins & 7.32 & 65.85 & 0.90 & \citep{wiley_assessment_2011} \\
+oil & 8.70 & 78.30 & 0.90 & \citep{leeson_techno-economic_2017} \\
+ppp & 5.90 & 53.10 & 0.90 & \citep{leeson_techno-economic_2017} \\
+prm & 7.32 & 65.85 & 0.90 & \citep{wiley_assessment_2011} \\
+\hline\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{Markov.drawio.png}
+    \caption{Five-state trinomial lattice Markov chain on linear grid of agricultural TFP.}
+    \label{fig:Markov}
+\end{figure}
+
+% \input{Set Definitions/g_tec_et.tex}
+
+% \section{Appendix D: Figures}
+% \FloatBarrier
+% \subsection{Figures}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\columnwidth]{Hydrolysis versus pyrolysis.jpg}
+%     \caption{Emissions Intensity of Hydrolysis versus Pyrolysis by Process \citep{thompson_comparison_2021}.}
+%     \label{fig:Hydrolysis versus pyrolysis}
+% \end{figure}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{pie.png}
+    \caption{Canadian End-Use Emissions by Sector 2021 \citep{NRCan_2024}.}
+    \label{fig:Emissions_pie}
+\end{figure}
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\columnwidth]{Land Consumption by biofuel type.png}
+%     \caption{Land Use Requirements by Biodiesel Feedstock \citep{christi_2007}}
+%     \label{fig:Land Consumption by biofuel type}
+% \end{figure}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{Biofuel Production.png}
+    \caption{The biofuel production process \citep{usda_2024}.}
+    \label{fig:Biofuel Production}
+\end{figure}
+\begin{figure}[t]
+        \centering
+        \includegraphics[width=\columnwidth]{Biofuel Emissions.png}
+        \caption{Life-Cycle Emissions Reductions \citep{wang_well--wheels_2012}}
+        \label{fig:Biofuel Emissions}
+\end{figure}
+\begin{figure}[t]
+        \centering
+        \includegraphics[width=\columnwidth]{Time Series breakdown of ag emissions.png}
+        \caption{2000-2018 percentage of global Agricultural non-\ac{$CO_2$} Emissions by Aggregate Source \citep{fao_2020}.}
+        \label{fig:Time Series breakdown of ag emissions}
+\end{figure}
+\begin{figure}[t]
+        \centering
+        \includegraphics[width=\columnwidth]{Agricultural Emissions in Canada by subsector.png}
+        \caption{Canadian Agricultural Emissions by Source 1990-2022 \citep{eccc_2024_GHG}}
+        \label{fig:Agricultural Emissions in Canada by subsector}
+\end{figure}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{MG Adoption.png}
+    \caption{Guidance System Adoption in the US \citep{mcfadden_2023}.}
+    \label{fig:MG Adoption}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{VRT Adoption.png}
+    \caption{Variable Rate Technology (VRT) Adoption in the US \citep{mcfadden_2023}.}
+    \label{fig:VRT Adoption}
+\end{figure*}
+\begin{figure*}[t]
+        \centering
+        \includegraphics[width=\textwidth]{bar.png}
+        \caption{VRT and MG Adoption Rates in Canada (CoA) 2021 (StatsCan, 2022)}
+        \label{fig:Precag Adoption Rates Canada}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{MSMR output activities.png}
+\caption{CES nesting structure of commodity-producing sectors in EC-MSMR. Source: \citep{zhu_revenue_2018}.}
+\label{fig:MSMR output activities}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{backstop techs.jpeg}
+    \caption{Backstop fuel and technology substitution in EC-MSMR. Source: \citep{porporino_2024}.}
+    \label{fig:Backstop fuel and technology substitution in EC-MSMR}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{MSMR GHGs.png}
+\caption{Nesting structure of process-related non-$CO_2$ emissions in EC-MSMR \citep{zhu_revenue_2018}.}
+\label{fig:Non-CO2 emissions nesting}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{trade.png}
+\caption{Nesting structure of Armington Goods in EC-MSMR \citep{zhu_revenue_2018}.}
+\label{fig:Armington Trade nesting}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{PR.png}
+\caption{LBD Algorithm progress rate trajectory over $T = 25$ and $\lambda = 0.95$.}
+\label{fig:LBD_OG}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{LR_PA.png}
+    \caption{PA technology growth upper bound with initial market shares (\% of total agricultural output).}
+    \label{fig:LR_PA}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\caption{Macroeconomic impacts by scenario relative to the counterfactual without PA (\% difference).}
+\label{tab:macro_pa_deviations_all}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{l
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]
+S[table-format=4.2]}
+\hline\hline
+Variable & {2025} & {2030} & {2035} & {2040} & {2045} & {2050} \\
+\hline\hline
+
+Base / Consumption & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 & 0.01 \\
+Base / Consumption (SE) & 0.00 & 0.08 & 0.00 & 0.01 & 0.01 & 0.01 \\
+Base / PGHG & 0.00 & 0.00 & -0.01 & 0.00 & -0.06 & -0.01 \\
+Base / PGHG (SE) & 0.00 & 1.06 & 0.19 & 0.07 & 0.60 & 1.08 \\
+Base / RealGDP & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Base / RealGDP (SE) & 0.00 & 0.05 & 0.00 & 0.01 & 0.01 & 0.01 \\
+Base / Rental & -0.00 & -0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Base / Rental (SE) & 0.00 & 0.01 & 0.01 & 0.00 & 0.02 & 0.03 \\
+Base / Wage & -0.00 & 0.00 & 0.00 & 0.00 & 0.01 & 0.01 \\
+Base / Wage (SE) & 0.00 & 0.04 & 0.00 & 0.01 & 0.00 & 0.00 \\
+Base / ch4 & -0.00 & -0.00 & 0.01 & 0.01 & 0.02 & 0.02 \\
+Base / ch4 (SE) & 0.00 & 0.03 & 0.03 & 0.05 & 0.02 & 0.11 \\
+Base / co2 & 0.00 & -0.00 & -0.01 & -0.02 & -0.04 & -0.13 \\
+Base / co2 (SE) & 0.00 & 0.01 & 0.03 & 0.09 & 0.14 & 0.43 \\
+Base / n2o & -0.00 & -0.10 & -0.24 & -0.23 & -0.22 & -0.19 \\
+Base / n2o (SE) & 0.00 & 0.20 & 0.36 & 0.66 & 0.85 & 0.85 \\
+Base / ntexport & 0.00 & 0.00 & -0.17 & -0.19 & -0.18 & -0.18 \\
+Base / ntexport (SE) & 0.00 & 2.24 & 0.19 & 0.31 & 0.33 & 0.29 \\
+CLIM / Consumption & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 & -0.49 \\
+CLIM / Consumption (SE) & 0.00 & 0.05 & 0.03 & 0.01 & 0.01 & 0.48 \\
+CLIM / PGHG & 0.00 & -0.00 & 0.05 & 0.00 & 0.10 & 33.89 \\
+CLIM / PGHG (SE) & 0.00 & 0.44 & 0.10 & 0.03 & 1.75 & 33.77 \\
+CLIM / RealGDP & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & -0.30 \\
+CLIM / RealGDP (SE) & 0.00 & 0.03 & 0.02 & 0.01 & 0.01 & 0.30 \\
+CLIM / Rental & -0.00 & -0.00 & -0.00 & 0.00 & -0.00 & -0.93 \\
+CLIM / Rental (SE) & 0.00 & 0.08 & 0.03 & 0.03 & 0.09 & 0.91 \\
+CLIM / Wage & -0.00 & 0.00 & 0.00 & 0.00 & 0.00 & -0.89 \\
+CLIM / Wage (SE) & 0.00 & 0.01 & 0.01 & 0.00 & 0.05 & 0.89 \\
+CLIM / ch4 & -0.00 & -0.00 & 0.00 & 0.01 & -0.00 & -5.87 \\
+CLIM / ch4 (SE) & 0.00 & 0.05 & 0.11 & 0.05 & 0.30 & 5.77 \\
+CLIM / co2 & 0.00 & -0.00 & -0.01 & -0.02 & -0.02 & 11.53 \\
+CLIM / co2 (SE) & 0.00 & 0.02 & 0.05 & 0.06 & 0.16 & 11.62 \\
+CLIM / n2o & -0.00 & -0.10 & -0.27 & -0.25 & -0.26 & -9.33 \\
+CLIM / n2o (SE) & 0.00 & 0.20 & 0.47 & 0.53 & 0.44 & 9.35 \\
+CLIM / ntexport & 0.00 & 0.00 & -0.26 & -0.34 & -0.29 & -10.52 \\
+CLIM / ntexport (SE) & 0.00 & 0.80 & 1.17 & 0.45 & 0.60 & 10.29 \\
+CLIM EV / Consumption & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 & 0.01 \\
+CLIM EV / PGHG & 0.00 & 0.00 & 0.05 & -0.01 & -0.05 & 0.09 \\
+CLIM EV / RealGDP & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+CLIM EV / Rental & 0.00 & -0.00 & -0.00 & 0.00 & 0.00 & -0.00 \\
+CLIM EV / Wage & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 & 0.01 \\
+CLIM EV / ch4 & 0.00 & -0.00 & 0.00 & 0.03 & 0.02 & 0.00 \\
+CLIM EV / co2 & 0.00 & -0.00 & -0.01 & -0.02 & -0.04 & -0.08 \\
+CLIM EV / n2o & 0.00 & -0.10 & -0.27 & -0.25 & -0.25 & -0.25 \\
+CLIM EV / ntexport & 0.00 & 0.00 & -0.25 & -0.33 & -0.27 & -0.28 \\
+EV / Consumption & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 & 0.01 \\
+EV / PGHG & 0.00 & 0.00 & -0.01 & 0.04 & 0.00 & 0.14 \\
+EV / RealGDP & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+EV / Rental & 0.00 & -0.00 & 0.00 & 0.00 & -0.00 & -0.00 \\
+EV / Wage & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 \\
+EV / ch4 & 0.00 & -0.00 & 0.01 & 0.01 & -0.01 & -0.01 \\
+EV / co2 & 0.00 & -0.00 & -0.01 & -0.02 & -0.02 & -0.09 \\
+EV / n2o & 0.00 & -0.10 & -0.24 & -0.25 & -0.26 & -0.24 \\
+EV / ntexport & 0.00 & 0.00 & -0.16 & -0.19 & -0.17 & -0.19 \\
+Land / Consumption & 0.00 & 0.00 & 0.00 & -0.01 & -0.01 & 0.31 \\
+Land / PGHG & 0.00 & 0.01 & -0.08 & 0.78 & 0.57 & 2.37 \\
+Land / RealGDP & 0.00 & 0.00 & 0.00 & -0.01 & -0.01 & 0.19 \\
+Land / Rental & 0.00 & -0.00 & 0.01 & 0.06 & 0.15 & 0.59 \\
+Land / Wage & 0.00 & 0.00 & 0.01 & 0.18 & 0.37 & 1.17 \\
+Land / ch4 & 0.00 & 0.04 & 0.16 & 2.61 & 6.39 & 24.01 \\
+Land / co2 & 0.00 & -0.00 & -0.01 & -0.42 & -1.45 & -13.09 \\
+Land / n2o & 0.00 & 0.01 & 0.13 & 3.23 & 6.61 & 18.52 \\
+Land / ntexport & 0.00 & -0.00 & -0.17 & -0.30 & -0.29 & 2.16 \\
+PA ADVT vs No PA Base / Consumption & -0.00 & -0.10 & -0.11 & -0.38 & -0.34 & 0.10 \\
+PA ADVT vs No PA Base / PGHG & -0.18 & -18.80 & -24.50 & -3.77 & -2.63 & -56.70 \\
+PA ADVT vs No PA Base / RealGDP & -0.00 & -0.06 & -0.07 & -0.24 & -0.21 & 0.06 \\
+PA ADVT vs No PA Base / Rental & 0.00 & 0.76 & 1.35 & 0.79 & 0.48 & 2.03 \\
+PA ADVT vs No PA Base / Wage & 0.00 & 0.15 & 0.36 & -0.33 & -0.24 & 1.12 \\
+PA ADVT vs No PA Base / ch4 & 0.01 & 2.27 & 3.96 & 0.67 & 1.08 & 16.20 \\
+PA ADVT vs No PA Base / co2 & -0.00 & -0.48 & -0.96 & 0.09 & 0.04 & -27.26 \\
+PA ADVT vs No PA Base / n2o & 0.01 & 1.85 & 2.93 & -2.52 & -2.66 & 9.19 \\
+PA ADVT vs No PA Base / ntexport & -0.00 & -1.34 & -0.17 & -4.20 & -6.15 & -2.16 \\
+PA CLIM ADVT vs No PA CLIM / Consumption & 0.00 & -0.10 & -0.10 & -0.40 & -0.30 & 1.06 \\
+PA CLIM ADVT vs No PA CLIM / PGHG & 0.00 & -19.16 & -19.80 & -1.74 & -20.57 & -62.23 \\
+PA CLIM ADVT vs No PA CLIM / RealGDP & 0.00 & -0.07 & -0.06 & -0.25 & -0.18 & 0.65 \\
+PA CLIM ADVT vs No PA CLIM / Rental & -0.00 & 0.74 & 1.06 & 0.70 & 1.05 & 2.50 \\
+PA CLIM ADVT vs No PA CLIM / Wage & -0.00 & 0.15 & 0.23 & -0.38 & 0.20 & 1.61 \\
+PA CLIM ADVT vs No PA CLIM / ch4 & -0.00 & 2.28 & 3.16 & 0.34 & 4.12 & 18.60 \\
+PA CLIM ADVT vs No PA CLIM / co2 & 0.00 & -0.48 & -0.71 & 0.15 & -1.46 & -22.26 \\
+PA CLIM ADVT vs No PA CLIM / n2o & -0.00 & 1.82 & 1.60 & -2.54 & 0.34 & 9.46 \\
+PA CLIM ADVT vs No PA CLIM / ntexport & 0.00 & -2.20 & -1.44 & -6.97 & -6.85 & 16.69 \\
+
+\hline\hline
+\end{tabular}
+}
+\end{table}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{stochastic_5year_crop_agriculture_output.png}
+  \caption{Agricultural Output by scenario and volatility (2017 BUSD).}
+  \label{fig:agr_output_by_scen_stoch}
+\end{figure}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{transportation_biofuel_stochastic.png}
+    \caption{Biofuel volatility (PJ) by scenario and stochastic sensitivity.}
+    \label{fig:trn_bf_use_by_scen_stoch}
+\end{figure}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{n2o_aggregate_intensity_final.png}
+    \caption{Canadian Agricultural $N_2O$ emissions intensity ($\frac{MtCO_2eq}{2017 BUSD}$)}
+    \label{fig:N2O_agr_PA_v_noPA}
+\end{figure}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{co2_transportation_levels_final.png}
+    \caption{$CO_2$ emissions ($MtCO_2$) in road transportation by scenario.}
+    \label{fig:CO2_trn_PA_v_noPA}
+\end{figure}
+\begin{figure*}[t]
+    \centering
+    \begin{subfigure}{\columnwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{stochastic_5year_oilseeds_price.png}
+        \caption{Oilseed prices by scenario and stochastic sensitivity (Growth rel. to 2017).}
+        \label{fig:osd_price_vol}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{\columnwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{stochastic_5year_grain_price.png}
+        \caption{Grain prices by scenario and stochastic sensitivity (Growth rel. to 2017).}
+        \label{fig:gro_price_vol}
+    \end{subfigure}
+    \caption{Crop prices by scenario and stochastic sensitivity (Growth rel. to 2017).}
+    \label{fig:crop_price_volatility}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.75\textwidth]{stochastic_5year_food_product_price.png}
+    \caption{Food product prices by scenario and stochastic sensitivity (Growth rel. to 2017).}
+    \label{fig:fpr_price_vol}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{agriculture_output_levels_final.png}
+    \caption{Total agricultural Output by scenario and crop (2017 BUSD).}
+    \label{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{agriculture_import_levels_final.png}
+    \caption{Agricultural imports by scenario and crop (2017 BUSD).}
+    \label{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{agriculture_export_levels_final.png}
+    \caption{Agricultural exports by scenario and crop (2017 BUSD).}
+    \label{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{transportation_share_final.png}
+    \caption{Road Transportation energy use by scenario by year (\% of energy mix).}
+    \label{fig:biobar_flagship}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{agriculture_levels_final.png}
+    \caption{Total crop agricultural energy use by scenario and fuel (PJ).}
+    \label{fig:agr_energy_CAA}
+\end{figure*}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{transportation_levels_final.png}
+    \caption{Total Road Transportation energy use by scenario and fuel (PJ).}
+    \label{fig:trn_energy_CAA}
+\end{figure*}
+\clearpage
+\label{LastPage}
+\end{document}
+

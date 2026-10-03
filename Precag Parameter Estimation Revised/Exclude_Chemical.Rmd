@@ -1,0 +1,168 @@
+---
+title: "Precag Parameter Estimation - Exclude Chemical Input"
+author: "Carl Swanson"
+date: "2026-10-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(stargazer)
+source("data_prep.R")
+```
+
+## Specification
+This sensitivity re-estimates the crop production equations after excluding Chemical as a
+separate input: both its logged cost level (`lnchemex`) and its PA interaction
+(`lnchemexlnPA`) are removed. Fertiliser and its PA interaction remain in the model. All
+other input terms, crop-specific controls, and state fixed effects follow the shared
+specification in `data_prep.R`. OLS interaction estimates remain the reported point
+estimates; the incumbent HCCME-3 wild-bootstrap procedure supplies their standard errors
+and two-sided significance tests.
+
+```{r Fit crop models, include=FALSE}
+set.seed(123)
+B <- 999
+
+retained_inputs <- c("Labour", "Fuel", "Seed", "Fertiliser", "Capital")
+retained_interactions <- vafm_pa_vars[vafm_pa_vars != "lnchemexlnPA"]
+retained_input_vars <- vafm_vars[vafm_vars != "lnchemex"]
+
+models <- vector("list", length(msmragsectors))
+names(models) <- msmragsectors
+rho <- matrix(NA_real_, nrow = length(retained_interactions), ncol = length(msmragsectors),
+              dimnames = list(retained_interactions, msmragsectors))
+baseline_rho <- rho
+boot_se <- rho
+boot_p <- rho
+
+for (crop in msmragsectors) {
+  full_formula <- crop_formula(crop)
+  baseline_fit <- lm(full_formula, data = precag)
+  common_data <- precag[rownames(baseline_fit$model), , drop = FALSE]
+
+  rhs_terms <- strsplit(crop_rhs[[crop]], "\\s*\\+\\s*")[[1]]
+  rhs_terms <- rhs_terms[!rhs_terms %in% c("lnchemex", "lnchemexlnPA")]
+  formula <- as.formula(paste(crop_depvar[[crop]], "~ lnPA +", paste(rhs_terms, collapse = " + ")))
+  fit <- lm(formula, data = common_data)
+  models[[crop]] <- fit
+  baseline_rho[, crop] <- coef(baseline_fit)[retained_interactions]
+
+  X <- model.matrix(fit)
+  beta_hat <- coef(fit)
+  keep_cols <- !is.na(beta_hat)
+  X <- X[, keep_cols, drop = FALSE]
+  beta_hat <- beta_hat[keep_cols]
+  interaction_cols <- match(retained_interactions, colnames(X))
+  rho[, crop] <- beta_hat[retained_interactions]
+
+  n <- nrow(X)
+  h <- pmin(hatvalues(fit), 1 - 1e-4)
+  hc3_residuals <- residuals(fit) / (1 - h)
+  boot_draws <- matrix(NA_real_, nrow = B, ncol = length(retained_interactions))
+
+  for (b in seq_len(B)) {
+    y_star <- as.numeric(X %*% beta_hat) + rnorm(n) * hc3_residuals
+    boot_draws[b, ] <- coef(lm.fit(X, y_star))[interaction_cols]
+  }
+
+  boot_se[, crop] <- apply(boot_draws, 2, sd)
+  boot_p[, crop] <- pmin(
+    2 * pmin(colMeans(boot_draws <= 0), colMeans(boot_draws >= 0)),
+    1
+  )
+}
+```
+
+```{r Save CSV outputs, include=FALSE}
+rownames(rho) <- retained_inputs
+colnames(rho) <- msmragsectors_display
+rownames(boot_se) <- retained_inputs
+colnames(boot_se) <- msmragsectors_display
+rownames(boot_p) <- retained_inputs
+colnames(boot_p) <- msmragsectors_display
+
+write.csv(rho, "exclude_chemical_parameters.csv")
+write.csv(1 + rho, "exclude_chemical_coefficients.csv")
+write.csv(boot_se, "exclude_chemical_bootstrap_se.csv")
+write.csv(boot_p, "exclude_chemical_bootstrap_p_values.csv")
+
+comparison <- data.frame(
+  Crop = rep(msmragsectors_display, each = length(retained_inputs)),
+  Input = rep(retained_inputs, times = length(msmragsectors)),
+  Baseline_OLS = as.vector(baseline_rho),
+  Exclude_Chemical_OLS = as.vector(rho)
+)
+comparison$Change <- comparison$Exclude_Chemical_OLS - comparison$Baseline_OLS
+write.csv(comparison, "exclude_chemical_comparison.csv", row.names = FALSE)
+```
+
+```{r Write LaTeX table, include=FALSE}
+significance_stars <- function(p) {
+  ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", "")))
+}
+
+header <- paste0(" & ", paste(msmragsectors_display, collapse = " & "), " \\\\")
+table_rows <- character()
+for (i in seq_along(retained_inputs)) {
+  estimates <- sprintf("%.3f%s", rho[i, ], significance_stars(boot_p[i, ]))
+  standard_errors <- sprintf("(%.3f)", boot_se[i, ])
+  table_rows <- c(
+    table_rows,
+    paste0(retained_inputs[i], " & ", paste(estimates, collapse = " & "), " \\\\") ,
+    paste0(" & ", paste(standard_errors, collapse = " & "), " \\\\")
+  )
+}
+observations <- format(vapply(models, nobs, numeric(1)), big.mark = ",", scientific = FALSE)
+r_squared <- sprintf("%.3f", vapply(models, function(fit) summary(fit)$r.squared, numeric(1)))
+table_rows <- c(
+  table_rows,
+  "\\hline",
+  paste0("Observations & ", paste(observations, collapse = " & "), " \\\\") ,
+  paste0("R$^{2}$ & ", paste(r_squared, collapse = " & "), " \\\\")
+)
+
+writeLines(c(
+  "\\begin{table*}[!htbp]",
+  "\\centering",
+  "\\caption{PA Parameter Estimates Excluding Chemical as a Separate Input}",
+  "\\label{tab:Precag Coefficients Exclude Chemical}",
+  "\\scriptsize",
+  "\\setlength{\\tabcolsep}{3pt}",
+  "\\begin{threeparttable}",
+  "\\resizebox{\\textwidth}{!}{%",
+  "\\begin{tabular}{lccccccccc}",
+  "\\hline\\hline",
+  header,
+  "\\hline",
+  table_rows,
+  "\\hline\\hline",
+  "\\end{tabular}",
+  "}%",
+  "\\begin{tablenotes}",
+  "\\footnotesize",
+  "\\item OLS interaction coefficients; wild-bootstrap standard errors in parentheses.",
+  "\\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$",
+  "\\end{tablenotes}",
+  "\\end{threeparttable}",
+  "\\end{table*}"
+), "Exclude_Chemical_Table.tex")
+```
+
+```{r Report estimates, include=TRUE, results='asis', echo=FALSE}
+coef_display <- rho
+rownames(coef_display) <- retained_inputs
+colnames(coef_display) <- msmragsectors_display
+stargazer(coef_display, summary = FALSE)
+
+se_display <- boot_se
+rownames(se_display) <- retained_inputs
+colnames(se_display) <- msmragsectors_display
+stargazer(se_display, summary = FALSE)
+
+p_display <- boot_p
+rownames(p_display) <- retained_inputs
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

@@ -1,0 +1,117 @@
+---
+title: "Precag Parameter Estimation - Covariate PCA + AIC/BIC Rank Selection"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(sandwich)
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+The previous specifications (ridge, SUR/adding-up, hierarchical, PCA-on-costs, bagging) all
+target instability *within* the six PA-interaction coefficients themselves, and each moves
+which input "wins" without resolving the underlying identification problem -- because they
+all still carry the same large, largely nuisance covariate block (farm income, operator
+experience/age, sex/race shares, acreage, and ~50 `factor(State)` dummies), which is itself
+collinear and can absorb/reallocate identifying variation away from the interaction terms in
+an unstable way. This specification instead leaves `lnPA`, the six input-cost levels, and the
+six PA-interactions completely untouched, and only compresses the *continuous* nuisance
+covariates (not `factor(State)`, which is categorical and not meaningfully reducible via PCA)
+into orthogonal principal components. For each crop, the number of components retained is
+chosen by minimizing AIC and BIC separately over nested candidate models, rather than fixed
+in advance -- i.e. covariate dimensionality is itself estimated, not assumed.
+
+```{r Covariate blocks, include=FALSE}
+continuous_covariates <- c(
+  "lnavfarminc", "Average Experience of Producer", "Average Age of Producer",
+  "Farms with Female Producers", "Farms with Male Producers", "White Producers",
+  "Farms with Hispanic Producers", "Black Producers", "Owned Land Acres"
+)
+acres_var <- c(
+  AGR = "AcresAGR", pdr = "Acrespdr", c_b = "Acresc_b", v_f = "Acresv_f",
+  osd = "Acresosd", ocr = "Acresocr", pfb = "Acrespfb", gro = "Acresgro", wht = "Acreswht"
+)
+```
+
+```{r Per-crop PCA + AIC-BIC selection, include=FALSE}
+rho_sel <- matrix(NA, nrow = 6, ncol = length(msmragsectors), dimnames = list(vafm_pa_vars, msmragsectors))
+p_sel <- rho_sel
+rank_choice <- data.frame(crop = msmragsectors, m_aic = NA_integer_, m_bic = NA_integer_, n_covariates = NA_integer_)
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+
+  Z <- data.frame(precag[, continuous_covariates], CropAcres = log1p(precag[[acres_var[[crop]]]]))
+  Z <- as.matrix(Z)
+  complete <- complete.cases(Z) & is.finite(rowSums(Z))
+  pca_fit <- prcomp(Z[complete, , drop = FALSE], center = TRUE, scale. = TRUE)
+  pc_scores <- scale(Z, center = pca_fit$center, scale = pca_fit$scale) %*% pca_fit$rotation
+  n_pc <- ncol(pc_scores)
+
+  df <- data.frame(
+    y = precag[[crop_depvar[[crop]]]], lnPA = precag$lnPA, precag[, c(vafm_vars, vafm_pa_vars)],
+    State = precag$State, pc_scores
+  )
+
+  aic_vals <- numeric(n_pc)
+  bic_vals <- numeric(n_pc)
+  for (m in seq_len(n_pc)) {
+    form <- as.formula(paste0(
+      "y ~ lnPA + ", paste(vafm_vars, collapse = " + "), " + ", paste(vafm_pa_vars, collapse = " + "),
+      " + factor(State) + ", paste0("PC", seq_len(m), collapse = " + ")
+    ))
+    fit <- lm(form, data = df)
+    aic_vals[m] <- AIC(fit)
+    bic_vals[m] <- BIC(fit)
+  }
+  m_aic <- which.min(aic_vals)
+  m_bic <- which.min(bic_vals)
+  rank_choice[j, c("m_aic", "m_bic", "n_covariates")] <- c(m_aic, m_bic, n_pc)
+
+  ## BIC's heavier parsimony penalty is preferred here since the goal is a
+  ## stable, minimal-overfitting covariate block rather than pure fit.
+  form_bic <- as.formula(paste0(
+    "y ~ lnPA + ", paste(vafm_vars, collapse = " + "), " + ", paste(vafm_pa_vars, collapse = " + "),
+    " + factor(State) + ", paste0("PC", seq_len(m_bic), collapse = " + ")
+  ))
+  fit_bic <- lm(form_bic, data = df)
+
+  rho_sel[, j] <- coef(fit_bic)[vafm_pa_vars]
+  se_hc1 <- sqrt(diag(vcovHC(fit_bic, type = "HC1")))[vafm_pa_vars] # HC1 avoids the leverage blow-ups HC3 hits on thin state cells
+  p_sel[, j] <- 2 * pt(-abs(rho_sel[, j] / se_hc1), df = fit_bic$df.residual)
+}
+```
+
+```{r Save outputs, include=FALSE}
+write_precag_csvs(rho_sel, "covariate_pca_selection")
+write.csv(`colnames<-`(`rownames<-`(p_sel, input_labels), msmragsectors_display), "covariate_pca_selection_p_values.csv")
+write.csv(rank_choice, "covariate_pca_selection_ranks.csv", row.names = FALSE)
+
+write_precag_tex_table(
+  rho_sel, p_sel,
+  caption = "Covariate-PCA (AIC/BIC-Selected Rank) Precision Agriculture Parameter Estimation",
+  label = "tab:Precag Coefficients CovariatePCA",
+  filename = "Covariate_PCA_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+cat("Retained principal components of the continuous covariates, by crop (AIC- vs BIC-optimal rank out of n_covariates candidates):\n")
+print(rank_choice)
+
+rho_display <- rho_sel
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_sel
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

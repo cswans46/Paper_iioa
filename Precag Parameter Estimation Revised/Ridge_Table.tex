@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Ridge-Penalized Precision Agriculture Parameter Estimation (interaction block only)}
+\label{tab:Precag Coefficients Ridge}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & -0.000 & 0.000 & -0.000* & -0.000 & 0.000 & 0.054 & -0.000** & 0.000* & 0.000** \\
+Fuel & -0.000** & 0.000 & -0.000 & -0.000** & 0.000 & -0.005 & -0.000*** & -0.000 & 0.000 \\
+Chemical & 0.000 & 0.000 & 0.000 & -0.000* & 0.000 & -0.112*** & -0.000*** & -0.000 & -0.000 \\
+Seed & 0.000 & 0.000 & 0.000*** & -0.000* & 0.000 & -0.019 & -0.000*** & -0.000 & 0.000 \\
+Fertiliser & 0.000 & 0.000 & 0.000 & -0.000* & 0.000 & -0.035 & -0.000*** & -0.000 & -0.000 \\
+Capital & -0.000 & 0.000 & 0.000 & -0.000* & 0.000 & 0.007 & -0.000*** & -0.000 & 0.000 \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,31 @@
+# exclude all files and subfolders by default
+*
+!*/
+
+# track this file
+
+!.gitignore
+
+# whitelist by filetype
+
+!*.ipynb
+!*.png
+!*.tex
+!*.bbl
+!*.md
+!*.Rmd
+!*.rmd
+.history/*
+!*.R
+!*.r
+!*.csv
+
+# exclude csv files in the graphing folders (multi-GB, over GitHub's file size limit)
+Graphing*/**/*.csv
+# !*.bat
+# !*.GMS
+# !*.gms
+# !*.MD
+# !*.md
+# !*.LST
+# !*.lst

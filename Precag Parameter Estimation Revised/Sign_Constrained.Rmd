@@ -1,0 +1,96 @@
+---
+title: "Precag Parameter Estimation - Sign-Constrained (All Inputs Cost-Reducing)"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(limSolve)
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+Every specification tried so far still lets the six PA-interaction coefficients take either
+sign, and across specifications the sign keeps moving between inputs (e.g. when Seed turns
+negative, Chemical turns positive) -- i.e. the *direction* of the effect is not well
+identified by the data on its own, only some combination of the six. If the maintained
+economic assumption is that PA lowers the value-added cost of the variable/operating inputs
+(fuel, chemicals, seed, fertiliser) but is allowed to raise or lower the more fixed inputs
+(labour, capital) without restriction, that assumption should be imposed directly as a
+constraint, rather than hoped for from an unconstrained fit. This specification solves, for
+each crop, ordinary least squares subject to $\hat\rho_{k,c} \le 0$ for fuel, chemicals,
+seed, and fertiliser (inequality-constrained least squares, `limSolve::lsei`), leaving
+labour, capital, and every other coefficient (levels, covariates, state fixed effects)
+unconstrained. Because coefficients that hit the zero boundary do not have a standard
+asymptotic distribution, significance is assessed with a case (nonparametric) bootstrap of
+the constrained fit itself, which correctly reflects boundary piling at zero.
+
+```{r Sign-constrained fit, include=FALSE}
+set.seed(123)
+B <- 999
+
+## Only these four inputs are constrained non-positive; Labour and Capital are left free.
+constrained_vars <- setdiff(vafm_pa_vars, c("lnlabexlnPA", "lncapexlnPA"))
+
+rho_pos <- matrix(NA, nrow = 6, ncol = length(msmragsectors), dimnames = list(vafm_pa_vars, msmragsectors))
+p_pos <- rho_pos
+
+fit_constrained <- function(X, y, cols) {
+  k <- ncol(X)
+  G <- matrix(0, nrow = length(cols), ncol = k)
+  for (i in seq_along(cols)) G[i, cols[i]] <- -1 # -beta_k >= 0  <=>  beta_k <= 0
+  H <- rep(0, length(cols))
+  sol <- lsei(A = X, B = y, G = G, H = H, type = 2)
+  sol$X
+}
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+  form <- crop_formula(crop)
+  fit <- lm(form, data = precag) # only used to build a clean, complete-case model matrix
+  X <- model.matrix(fit)
+  y <- model.response(model.frame(fit))
+  cols <- match(constrained_vars, colnames(X))
+  all_cols <- match(vafm_pa_vars, colnames(X))
+
+  beta_hat <- fit_constrained(X, y, cols)
+  rho_pos[, j] <- beta_hat[all_cols]
+
+  n <- nrow(X)
+  boot_draws <- matrix(NA, nrow = B, ncol = 6)
+  for (b in seq_len(B)) {
+    idx <- sample.int(n, n, replace = TRUE)
+    boot_beta <- tryCatch(fit_constrained(X[idx, , drop = FALSE], y[idx], cols), error = function(e) rep(NA, length(beta_hat)))
+    boot_draws[b, ] <- boot_beta[all_cols]
+  }
+  p_pos[, j] <- apply(boot_draws, 2, function(x) boot_p_value(x[!is.na(x)]))
+}
+```
+
+```{r Save outputs, include=FALSE}
+write_precag_csvs(rho_pos, "sign_constrained")
+write.csv(`colnames<-`(`rownames<-`(p_pos, input_labels), msmragsectors_display), "sign_constrained_p_values.csv")
+
+write_precag_tex_table(
+  rho_pos, p_pos,
+  caption = "Sign-Constrained ($\\hat\\rho_{ik,c}\\le 0$) Precision Agriculture Parameter Estimation",
+  label = "tab:Precag Coefficients SignConstrained",
+  filename = "Sign_Constrained_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+rho_display <- rho_pos
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_pos
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

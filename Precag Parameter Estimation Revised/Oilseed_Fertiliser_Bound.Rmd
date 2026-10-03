@@ -1,0 +1,92 @@
+---
+title: "Precag Parameter Estimation - Oilseed Fertiliser Bounded at Grains"
+author: "Carl Swanson"
+date: "2026-10-03"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(limSolve)
+library(sandwich)
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+The unconstrained oilseed PA-fertiliser interaction is positive, which is not credible given
+the grains estimate. Every crop is estimated by OLS as in `Parameter Estimation.Rmd`, except
+oilseeds, where the fertiliser interaction is constrained to be no larger than the grains
+(`gro`) OLS fertiliser interaction (inequality-constrained least squares, `limSolve::lsei`).
+All other oilseed coefficients are left free. The oilseed p-values come from a case bootstrap of
+the constrained fit with the grains bound held fixed; other crops use HC3 p-values.
+
+```{r Fit, include=FALSE}
+set.seed(123)
+B <- 999
+msmragsectors_display <- c("AGR", "pdr", "cb", "vf", "osd", "ocr", "pfb", "gro", "wht")
+fert_var <- "lnfertexlnPA"
+
+rho <- matrix(NA, nrow = 6, ncol = length(msmragsectors), dimnames = list(vafm_pa_vars, msmragsectors))
+pvals <- rho
+
+for (crop in msmragsectors) {
+  fit <- lm(crop_formula(crop), data = precag)
+  b <- coef(fit)[!is.na(coef(fit))]
+  X <- model.matrix(fit)[, names(b), drop = FALSE]
+  h <- pmin(hatvalues(fit), 1 - 1e-4) # leverage of exactly 1 (singleton state effects) makes HC3 NaN
+  XtXi <- solve(crossprod(X))
+  V <- XtXi %*% crossprod(X * (residuals(fit) / (1 - h))) %*% XtXi
+  se <- sqrt(diag(V))
+  names(se) <- names(b)
+  rho[, crop] <- b[vafm_pa_vars]
+  pvals[, crop] <- 2 * pt(-abs(b[vafm_pa_vars] / se[vafm_pa_vars]), df = fit$df.residual)
+}
+
+fert_bound <- rho[fert_var, "gro"]
+
+fit_bounded <- function(X, y, col, bound) {
+  G <- matrix(0, nrow = 1, ncol = ncol(X))
+  G[1, col] <- -1 # -beta >= -bound  <=>  beta <= bound
+  lsei(A = X, B = y, G = G, H = -bound, type = 2)$X
+}
+
+fit_osd <- lm(crop_formula("osd"), data = precag)
+X <- model.matrix(fit_osd)
+y <- model.response(model.frame(fit_osd))
+fert_col <- match(fert_var, colnames(X))
+all_cols <- match(vafm_pa_vars, colnames(X))
+
+beta_osd <- fit_bounded(X, y, fert_col, fert_bound)
+rho[, "osd"] <- beta_osd[all_cols]
+
+n <- nrow(X)
+boot_draws <- matrix(NA, nrow = B, ncol = 6)
+for (b in seq_len(B)) {
+  idx <- sample.int(n, n, replace = TRUE)
+  bb <- tryCatch(fit_bounded(X[idx, , drop = FALSE], y[idx], fert_col, fert_bound),
+                 error = function(e) rep(NA, ncol(X)))
+  boot_draws[b, ] <- bb[all_cols]
+}
+pvals[, "osd"] <- apply(boot_draws, 2, function(x) boot_p_value(x[!is.na(x)]))
+```
+
+```{r Save outputs, include=FALSE}
+write_precag_csvs(rho, "oilseed_fert_bound")
+write.csv(`colnames<-`(`rownames<-`(pvals, input_labels), msmragsectors_display), "oilseed_fert_bound_p_values.csv")
+
+write_precag_tex_table(
+  rho, pvals,
+  caption = "Precision Agriculture Parameter Estimation with Oilseed Fertiliser Bounded at Grains",
+  label = "tab:Precag Coefficients OilseedFertBound",
+  filename = "Oilseed_Fertiliser_Bound_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+cat("Grains fertiliser bound applied to oilseeds:", round(fert_bound, 4), "\n\n")
+rho_display <- rho
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+```

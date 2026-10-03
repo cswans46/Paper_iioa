@@ -1,0 +1,175 @@
+---
+title: "PA Effects on Fuel and Fertiliser Expenditure Intensity"
+author: "Carl Swanson"
+date: "2026-10-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(stargazer)
+source("data_prep.R")
+```
+
+## Specification
+This test changes the dependent variable: instead of inferring input-cost changes from
+interactions in the production equation, it regresses county Fuel or Fertiliser expenditure
+directly on PA adoption. It compares two acreage treatments: (1) log expenditure per crop
+acre, and (2) log total expenditure with log crop acreage included as an estimated
+regressor. The second specification does not force acreage to have a unit elasticity.
+Both models retain the crop-specific demographic/income controls and state fixed effects
+from the shared formulas. Reported PA coefficients are OLS estimates; standard errors and
+p-values use the HCCME-3 wild bootstrap used in `Parameter Estimation.Rmd`.
+
+The source data contain county-level aggregate expenditure rather than crop-specific fuel
+or fertiliser use. Thus, the per-crop-acre outcome is an exploratory normalization of the
+same county total by each crop's acreage, not a measured crop-specific application rate.
+The across-crop comparison should be interpreted cautiously; crop-level input quantities or
+costs would be needed for crop-specific causal effects.
+
+```{r Crop acreages, include=FALSE}
+crop_acres <- list(
+  AGR = precag[["Acres Harvested"]],
+  pdr = precag[["Rice Acres"]],
+  c_b = precag[["Sugarbeets"]],
+  v_f = precag[["Vegetables Acres"]] + precag[["Fruits (Orchards) Acres"]] + precag[["Peanuts Acres"]],
+  osd = precag[["Acres Harvested"]],
+  ocr = precag[["Crops nec Acres"]] + precag[["Sunflower Acres"]],
+  pfb = precag[["Cotton Acres"]],
+  gro = precag[["Corn Acres"]] + precag[["Soybeans Acres"]] + precag[["Sorghum Acres"]] + precag[["Oats Acres"]] + precag[["Barley Acres"]],
+  wht = precag[["Wheat Acres"]]
+)
+
+input_outcomes <- c(Fuel = "Oil & Gas", Fertiliser = "Fertiliser Expenses")
+acreage_terms <- c("Acres Harvested", "Rice Acres", "Sugarbeets", "Vegetables Acres",
+                   "Fruits (Orchards) Acres", "Peanuts Acres", "Crops nec Acres",
+                   "Sunflower Acres", "Cotton Acres", "Corn Acres", "Soybeans Acres",
+                   "Sorghum Acres", "Oats Acres", "Barley Acres", "Wheat Acres")
+input_terms <- c(vafm_vars, vafm_pa_vars)
+
+pa_estimates <- array(NA_real_, dim = c(2, length(msmragsectors), 2),
+                      dimnames = list(names(input_outcomes), msmragsectors,
+                                      c("Per crop acre", "Area as regressor")))
+pa_boot_se <- pa_estimates
+pa_boot_p <- pa_estimates
+n_observations <- matrix(NA_integer_, nrow = 2, ncol = length(msmragsectors),
+                         dimnames = list(names(input_outcomes), msmragsectors))
+```
+
+```{r Fit direct input-intensity models, include=FALSE}
+set.seed(123)
+B <- 999
+
+wild_bootstrap_pa <- function(fit, B) {
+  X <- model.matrix(fit)
+  beta_hat <- coef(fit)
+  keep_cols <- !is.na(beta_hat)
+  X <- X[, keep_cols, drop = FALSE]
+  beta_hat <- beta_hat[keep_cols]
+  pa_col <- match("lnPA", colnames(X))
+  n <- nrow(X)
+  h <- pmin(hatvalues(fit), 1 - 1e-4)
+  hc3_residuals <- residuals(fit) / (1 - h)
+  draws <- rep(NA_real_, B)
+
+  for (b in seq_len(B)) {
+    y_star <- as.numeric(X %*% beta_hat) + rnorm(n) * hc3_residuals
+    draws[b] <- coef(lm.fit(X, y_star))[pa_col]
+  }
+
+  p_value <- min(2 * min(mean(draws <= 0), mean(draws >= 0)), 1)
+  c(se = sd(draws), p = p_value)
+}
+
+for (crop in msmragsectors) {
+  rhs_terms <- strsplit(crop_rhs[[crop]], "\\s*\\+\\s*")[[1]]
+  rhs_terms <- rhs_terms[!rhs_terms %in% input_terms]
+  rhs_terms <- rhs_terms[!grepl("Acres|Sugarbeets", rhs_terms)]
+  controls <- paste(rhs_terms, collapse = " + ")
+
+  for (input_name in names(input_outcomes)) {
+    cost <- precag[[input_outcomes[[input_name]]]]
+    acres <- crop_acres[[crop]]
+    valid <- is.finite(cost) & cost > 0 & is.finite(acres) & acres > 0 &
+      is.finite(precag$lnPA)
+    model_data <- precag[valid, , drop = FALSE]
+    model_data$ln_cost <- log(cost[valid])
+    model_data$ln_cost_per_acre <- log(cost[valid]) - log(acres[valid])
+    model_data$ln_crop_acres <- log(acres[valid])
+
+    formulas <- list(
+      `Per crop acre` = as.formula(paste("ln_cost_per_acre ~ lnPA +", controls)),
+      `Area as regressor` = as.formula(paste("ln_cost ~ lnPA + ln_crop_acres +", controls))
+    )
+
+    for (specification in names(formulas)) {
+      fit <- lm(formulas[[specification]], data = model_data)
+      inference <- wild_bootstrap_pa(fit, B)
+      pa_estimates[input_name, crop, specification] <- coef(fit)["lnPA"]
+      pa_boot_se[input_name, crop, specification] <- inference[["se"]]
+      pa_boot_p[input_name, crop, specification] <- inference[["p"]]
+      n_observations[input_name, crop] <- nobs(fit)
+    }
+  }
+}
+```
+
+```{r Save outputs, include=FALSE}
+output_long <- expand.grid(
+  Input = names(input_outcomes),
+  Crop = msmragsectors,
+  Specification = dimnames(pa_estimates)[[3]],
+  KEEP.OUT.ATTRS = FALSE,
+  stringsAsFactors = FALSE
+)
+output_long$PA_coefficient <- mapply(function(input, crop, spec) pa_estimates[input, crop, spec],
+                                     output_long$Input, output_long$Crop, output_long$Specification)
+output_long$Wild_bootstrap_SE <- mapply(function(input, crop, spec) pa_boot_se[input, crop, spec],
+                                        output_long$Input, output_long$Crop, output_long$Specification)
+output_long$Wild_bootstrap_p <- mapply(function(input, crop, spec) pa_boot_p[input, crop, spec],
+                                       output_long$Input, output_long$Crop, output_long$Specification)
+output_long$Observations <- mapply(function(input, crop) n_observations[input, crop],
+                                   output_long$Input, output_long$Crop)
+write.csv(output_long, "input_intensity_by_crop_results.csv", row.names = FALSE)
+
+for (input_name in names(input_outcomes)) {
+  for (specification in dimnames(pa_estimates)[[3]]) {
+    file_stub <- if (specification == "Per crop acre") "per_acre" else "area_regressor"
+    coefficient_table <- pa_estimates[input_name, , specification, drop = TRUE]
+    standard_error_table <- pa_boot_se[input_name, , specification, drop = TRUE]
+    p_value_table <- pa_boot_p[input_name, , specification, drop = TRUE]
+    names(coefficient_table) <- names(standard_error_table) <- names(p_value_table) <- msmragsectors_display
+
+    stars <- ifelse(p_value_table < 0.01, "***", ifelse(p_value_table < 0.05, "**", ifelse(p_value_table < 0.10, "*", "")))
+    cells <- sprintf("%.3f%s & (%.3f)", coefficient_table, stars, standard_error_table)
+    table_rows <- paste0(msmragsectors_display, " & ", cells, " \\\\")
+    table_lines <- c(
+      "\\begin{table*}[!htbp]", "\\centering",
+      paste0("\\caption{PA Effect on ", input_name, " Expenditure: ", specification, "}"),
+      paste0("\\label{tab:PA Input Intensity ", input_name, " ", file_stub, "}"),
+      "\\scriptsize", "\\setlength{\\tabcolsep}{4pt}",
+      "\\begin{threeparttable}", "\\resizebox{\\textwidth}{!}{%",
+      "\\begin{tabular}{lccccccccc}", "\\hline\\hline",
+      paste0("Crop & ", paste(msmragsectors_display, collapse = " & "), " \\\\") ,
+      "\\hline",
+      paste0("PA coefficient & ", paste(sprintf("%.3f%s", coefficient_table, stars), collapse = " & "), " \\\\") ,
+      paste0("Wild-bootstrap SE & ", paste(sprintf("(%.3f)", standard_error_table), collapse = " & "), " \\\\") ,
+      paste0("Observations & ", paste(format(n_observations[input_name, ], big.mark = ","), collapse = " & "), " \\\\") ,
+      "\\hline\\hline", "\\end{tabular}", "}%",
+      "\\begin{tablenotes}", "\\footnotesize",
+      "\\item Coefficients are elasticities with respect to logged PA adoption; standard errors and p-values use the HCCME-3 wild bootstrap.",
+      "\\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$",
+      "\\end{tablenotes}", "\\end{threeparttable}", "\\end{table*}"
+    )
+    writeLines(table_lines, paste0("Input_Intensity_", input_name, "_", file_stub, ".tex"))
+  }
+}
+```
+
+```{r Report target crops, include=TRUE, results='asis', echo=FALSE}
+target_results <- subset(output_long, Crop %in% c("gro", "osd"))
+target_results$Crop <- factor(target_results$Crop, levels = c("gro", "osd"), labels = c("Grains", "Oilseeds"))
+knitr::kable(target_results, digits = 3,
+             caption = "Fuel and fertiliser expenditure-intensity estimates for grains and oilseeds")
+```

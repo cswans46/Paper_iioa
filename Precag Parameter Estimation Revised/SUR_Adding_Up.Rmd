@@ -1,0 +1,98 @@
+---
+title: "Precag Parameter Estimation - Adding-Up-Constrained Restricted OLS"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+Zero economic profit implies that a change in value added attributed to one input given PA
+adoption must be offset, at the revenue level, by changes in the value added of other
+inputs -- $\sum_k s_{k,c}\hat\rho_{k,c} \approx 0$ for baseline expenditure shares $s_{k,c}$.
+The independent per-crop OLS regressions in `Parameter Estimation.Rmd` do not impose this,
+so sampling noise alone can push several $\hat\rho_{k,c}$ positive at once (e.g. grains'
+seed coefficient). Each crop equation is refit here as a **restricted least squares**
+problem with that single linear restriction imposed (Greene, *Econometric Analysis*).
+A joint SUR system across all nine crops was attempted first (via `systemfit`, both
+`"SUR"` and restricted `"OLS"`) but its cross-equation solve is numerically singular here --
+`gro` and `c_b` both define their dependent variable from Corn and Soybeans production and
+are therefore near-perfectly correlated, and several of the six PA-interaction regressors
+are themselves highly collinear within an equation (the instability this specification is
+meant to fix). Restricting each equation on its own is numerically robust and still
+directly imposes the adding-up condition; it forgoes only the cross-equation efficiency
+gain of a true SUR system, which is infeasible for this data.
+
+```{r Restricted least squares helper, include=FALSE}
+## beta_r = beta_ols - (X'X)^-1 R' [R (X'X)^-1 R']^-1 (R beta_ols - r), with r = 0.
+## Standard errors follow the classical restricted-least-squares variance formula.
+restricted_ols <- function(formula, data, restrict_vars, shares) {
+  fit <- lm(formula, data = data)
+  X <- model.matrix(fit)
+  y <- model.response(model.frame(fit))
+  beta <- coef(fit)
+  n <- nrow(X)
+  k <- ncol(X)
+
+  XtX_inv <- solve(crossprod(X))
+  R <- matrix(0, nrow = 1, ncol = k, dimnames = list(NULL, names(beta)))
+  R[1, restrict_vars] <- shares
+
+  RXtXR_inv <- solve(R %*% XtX_inv %*% t(R))
+  lambda <- RXtXR_inv %*% (R %*% beta)
+  beta_r <- as.numeric(beta - XtX_inv %*% t(R) %*% lambda)
+  names(beta_r) <- names(beta)
+
+  resid_r <- y - X %*% beta_r
+  sigma2_r <- sum(resid_r^2) / (n - k)
+  vcov_r <- sigma2_r * (XtX_inv - XtX_inv %*% t(R) %*% RXtXR_inv %*% R %*% XtX_inv)
+  se_r <- sqrt(diag(vcov_r))
+  names(se_r) <- names(beta)
+
+  p_r <- 2 * pt(-abs(beta_r / se_r), df = n - k)
+  list(beta = beta_r, se = se_r, p = p_r)
+}
+```
+
+```{r Fit restricted equations, include=FALSE}
+rho_sur <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+p_sur <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+  shares <- crop_input_shares(crop)
+  res <- restricted_ols(crop_formula(crop), precag, vafm_pa_vars, shares)
+  rho_sur[, j] <- res$beta[vafm_pa_vars]
+  p_sur[, j] <- res$p[vafm_pa_vars]
+}
+```
+
+```{r Save outputs, include=FALSE}
+write_precag_csvs(rho_sur, "sur_addingup")
+write.csv(`colnames<-`(`rownames<-`(p_sur, input_labels), msmragsectors_display), "sur_addingup_p_values.csv")
+
+write_precag_tex_table(
+  rho_sur, p_sur,
+  caption = "Adding-Up-Constrained Restricted OLS Precision Agriculture Parameter Estimation",
+  label = "tab:Precag Coefficients SUR",
+  filename = "SUR_AddingUp_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+rho_display <- rho_sur
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_sur
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

@@ -1,0 +1,1363 @@
+\begin{thebibliography}{138}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Misc
+\bibitem[{{Agriculture \& Agri-Food Canada (AAFC)}(2023)}]{aafc_2023_GHG}
+\bibinfo{author}{{Agriculture \& Agri-Food Canada (AAFC)}},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Greenhouse gas emissions and agriculture}}.
+\newblock
+  \bibinfo{howpublished}{https://agriculture.canada.ca/en/environment/greenhouse-gases}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Article
+\bibitem[{Aguiar et~al.(2023)Aguiar, Chepeliev, Corong and van~der
+  Mensbrugghe}]{aguiar_2023}
+\bibinfo{author}{Aguiar, A.}, \bibinfo{author}{Chepeliev, M.},
+  \bibinfo{author}{Corong, E.}, \bibinfo{author}{van~der Mensbrugghe, D.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{The global trade analysis project (gtap) data base:
+  Version 11}.
+\newblock \bibinfo{journal}{Journal of Global Economic Analysis}
+  \bibinfo{volume}{7}.
+\newblock \URLprefix
+  \url{https://www.jgea.org/ojs/index.php/jgea/article/view/181},
+  \DOIprefix\doi{10.21642/JGEA.070201AF}.
+%Type = Article
+\bibitem[{Ajanovic(2011)}]{ajanovic_biofuels_2011}
+\bibinfo{author}{Ajanovic, A.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Biofuels versus food production: {Does} biofuels
+  production increase food prices?}
+\newblock \bibinfo{journal}{Energy} \bibinfo{volume}{36},
+  \bibinfo{pages}{2070--2076}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0360544210002896},
+  \DOIprefix\doi{10.1016/j.energy.2010.05.019}.
+%Type = Article
+\bibitem[{Armington(1969)}]{armington_theory_1969}
+\bibinfo{author}{Armington, P.S.}, \bibinfo{year}{1969}.
+\newblock \bibinfo{title}{A {Theory} of {Demand} for {Products} {Distinguished}
+  by {Place} of {Production} ({Une} theorie de la demande de produits
+  differencies d'apres leur origine) ({Una} teoria de la demanda de productos
+  distinguiendolos segun el lugar de produccion)}.
+\newblock \bibinfo{journal}{Staff Pap. Int. Monet. Fund} \bibinfo{volume}{16},
+  \bibinfo{pages}{159}.
+\newblock \bibinfo{note}{Publisher: Springer Science and Business Media LLC}.
+%Type = Article
+\bibitem[{Arrow and Debreu(1954)}]{arrow_existence_1954}
+\bibinfo{author}{Arrow, K.J.}, \bibinfo{author}{Debreu, G.},
+  \bibinfo{year}{1954}.
+\newblock \bibinfo{title}{Existence of an equilibrium for a competitive
+  economy}.
+\newblock \bibinfo{journal}{Econometrica} \bibinfo{volume}{22},
+  \bibinfo{pages}{265}.
+\newblock \bibinfo{note}{Publisher: JSTOR}.
+%Type = Article
+\bibitem[{Azhaganathan and Bragadeshwaran(2022)}]{azhaganathan_critical_2022}
+\bibinfo{author}{Azhaganathan, G.}, \bibinfo{author}{Bragadeshwaran, A.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Critical review on recent progress of ethanol fuelled
+  flex‐fuel engine characteristics}.
+\newblock \bibinfo{journal}{Int. J. Energy Res.} \bibinfo{volume}{46},
+  \bibinfo{pages}{5646--5677}.
+\newblock \bibinfo{note}{Publisher: Hindawi Limited}.
+%Type = Article
+\bibitem[{Balafoutis et~al.(2017)Balafoutis, Beck, Fountas, Vangeyte, Wal,
+  Soto, Gómez-Barbero, Barnes and Eory}]{balafoutis_precision_2017}
+\bibinfo{author}{Balafoutis, A.}, \bibinfo{author}{Beck, B.},
+  \bibinfo{author}{Fountas, S.}, \bibinfo{author}{Vangeyte, J.},
+  \bibinfo{author}{Wal, T.V.d.}, \bibinfo{author}{Soto, I.},
+  \bibinfo{author}{Gómez-Barbero, M.}, \bibinfo{author}{Barnes, A.},
+  \bibinfo{author}{Eory, V.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Precision {Agriculture} {Technologies} {Positively}
+  {Contributing} to {GHG} {Emissions} {Mitigation}, {Farm} {Productivity} and
+  {Economics}}.
+\newblock \bibinfo{journal}{Sustainability} \bibinfo{volume}{9},
+  \bibinfo{pages}{1339}.
+\newblock \URLprefix \url{https://www.mdpi.com/2071-1050/9/8/1339},
+  \DOIprefix\doi{10.3390/su9081339}. \bibinfo{note}{number: 8 Publisher:
+  Multidisciplinary Digital Publishing Institute}.
+%Type = Techreport
+\bibitem[{Baldos and Corong(2025)}]{lantzbaldos2025development}
+\bibinfo{author}{Baldos, U.L.}, \bibinfo{author}{Corong, E.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Development of GTAP version 11 Land Use and Land
+  Cover database for years 2004, 2007, 2011, 2014 and 2017}.
+\newblock \bibinfo{type}{GTAP Research Memorandum} \bibinfo{number}{39}. Global
+  Trade Analysis Project (GTAP). \bibinfo{address}{Department of Agricultural
+  Economics, Purdue University, West Lafayette, IN}.
+\newblock \URLprefix \url{https://doi.org/10.21642/GTAP.RM39}.
+%Type = Article
+\bibitem[{Banse et~al.(2014)Banse, Junker, Prins, Stehfest, Tabeau, Woltjer and
+  Meijl}]{banse_global_2014}
+\bibinfo{author}{Banse, M.}, \bibinfo{author}{Junker, F.},
+  \bibinfo{author}{Prins, A.G.}, \bibinfo{author}{Stehfest, E.},
+  \bibinfo{author}{Tabeau, A.}, \bibinfo{author}{Woltjer, G.},
+  \bibinfo{author}{Meijl, H.V.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Global impact of multinational biofuel mandates on
+  land use, feedstock prices, international trade and land-use greenhouse gas
+  emissions}.
+\newblock \bibinfo{journal}{Landbauforschung : wissenschaftliche Mitteilungen
+  der Forschungsanstalt für Landwirtschaft Völkenrode} \bibinfo{volume}{64},
+  \bibinfo{pages}{59--72}.
+\newblock \URLprefix
+  \url{https://research.wur.nl/en/publications/global-impact-of-multinational-biofuel-mandates-on-land-use-feeds},
+  \DOIprefix\doi{10.3220/LBF-2014-59-72}. \bibinfo{note}{publisher:
+  Bundesforschungsanstalt Fuer Landwirtschaft Braunschweig Voelkenrode}.
+%Type = Article
+\bibitem[{Batte and Ehsani(2006)}]{batte_economics_2006}
+\bibinfo{author}{Batte, M.T.}, \bibinfo{author}{Ehsani, M.R.},
+  \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{The economics of precision guidance with auto-boom
+  control for farmer-owned agricultural sprayers}.
+\newblock \bibinfo{journal}{Computers and Electronics in Agriculture}
+  \bibinfo{volume}{53}, \bibinfo{pages}{28--44}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0168169906000366},
+  \DOIprefix\doi{10.1016/j.compag.2006.03.004}.
+%Type = Article
+\bibitem[{Beckman et~al.(2018)Beckman, Gooch, Gopinath and
+  Landes}]{beckman_market_2018}
+\bibinfo{author}{Beckman, J.}, \bibinfo{author}{Gooch, E.},
+  \bibinfo{author}{Gopinath, M.}, \bibinfo{author}{Landes, M.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Market impacts of {China} and {India} meeting biofuel
+  targets using traditional feedstocks}.
+\newblock \bibinfo{journal}{Biomass Bioenergy} \bibinfo{volume}{108},
+  \bibinfo{pages}{258--264}.
+\newblock \bibinfo{note}{Publisher: Elsevier BV}.
+%Type = Misc
+\bibitem[{{Berkeley Earth}(2024)}]{berkeley_2024}
+\bibinfo{author}{{Berkeley Earth}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Temperature by Region}}.
+\newblock
+  \bibinfo{howpublished}{https://berkeleyearth.org/temperature-country-list/}.
+\newblock \bibinfo{note}{Accessed data on: October 16, 2024}.
+%Type = Article
+\bibitem[{Bhagea et~al.(2019)Bhagea, Bhoyroo and
+  Puchooa}]{bhagea_microalgae_2019}
+\bibinfo{author}{Bhagea, R.}, \bibinfo{author}{Bhoyroo, V.},
+  \bibinfo{author}{Puchooa, D.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Microalgae: {The} {Next} {Best} {Alternative} to
+  {Fossil} {Fuels} after {Biomass}. {A} {Review}}.
+\newblock \bibinfo{journal}{Microbiology Research} \bibinfo{volume}{10},
+  \bibinfo{pages}{7936}.
+\newblock \URLprefix \url{https://www.mdpi.com/2036-7481/10/1/7936},
+  \DOIprefix\doi{10.4081/mr.2019.7936}. \bibinfo{note}{number: 1 Publisher:
+  Multidisciplinary Digital Publishing Institute}.
+%Type = Misc
+\bibitem[{Bhutada(2022)}]{Bhutada2022KeyMineralsEVBattery}
+\bibinfo{author}{Bhutada, G.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Visualizing the key minerals in an ev battery}.
+\newblock \URLprefix
+  \url{https://elements.visualcapitalist.com/the-key-minerals-in-an-ev-battery/}.
+  \bibinfo{note}{infographic data sourced from the European Federation for
+  Transport and Environment}.
+%Type = Techreport
+\bibitem[{Bilal and K\"{a}nzig(2024)}]{bilal_kanzig_2024}
+\bibinfo{author}{Bilal, A.}, \bibinfo{author}{K\"{a}nzig, D.R.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{The Macroeconomic Impact of Climate Change: Global
+  vs. Local Temperature}.
+\newblock \bibinfo{type}{NBER Working Papers} \bibinfo{number}{32450}. National
+  Bureau of Economic Research, Inc.
+\newblock \URLprefix \url{https://ideas.repec.org/p/nbr/nberwo/32450.html},
+  \DOIprefix\doi{None}.
+%Type = Techreport
+\bibitem[{{BloombergNEF}(2026)}]{bnef2026electric}
+\bibinfo{author}{{BloombergNEF}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Electric Vehicle Outlook 2026}.
+\newblock \bibinfo{type}{Technical Report}. BloombergNEF.
+  \bibinfo{address}{London}.
+\newblock \URLprefix
+  \url{https://about.bnef.com/insights/clean-transport/electric-vehicle-outlook/}.
+%Type = Article
+\bibitem[{Bora et~al.(2012)Bora, Nowatzki and Roberts}]{bora_energy_2012}
+\bibinfo{author}{Bora, G.C.}, \bibinfo{author}{Nowatzki, J.F.},
+  \bibinfo{author}{Roberts, D.C.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Energy savings by adopting precision agriculture in
+  rural {USA}}.
+\newblock \bibinfo{journal}{Energy, Sustainability and Society}
+  \bibinfo{volume}{2}, \bibinfo{pages}{22}.
+\newblock \URLprefix \url{https://doi.org/10.1186/2192-0567-2-22},
+  \DOIprefix\doi{10.1186/2192-0567-2-22}.
+%Type = Techreport
+\bibitem[{Bouët et~al.(2022)Bouët, Laborde~Debucquet and
+  Traoré}]{Bouet2022MIRAGRODEP}
+\bibinfo{author}{Bouët, A.}, \bibinfo{author}{Laborde~Debucquet, D.},
+  \bibinfo{author}{Traoré, F.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{MIRAGRODEP-AEZ 1.0: Documentation}}.
+\newblock \bibinfo{type}{Technical Report} \bibinfo{number}{TN-24}.
+  International Food Policy Research Institute (IFPRI).
+  \bibinfo{address}{Washington, DC}.
+\newblock \URLprefix \url{https://doi.org/10.2499/p15738coll2.135911},
+  \DOIprefix\doi{10.2499/p15738coll2.135911}.
+%Type = Inproceedings
+\bibitem[{Brentrup and Pallière(2008)}]{brentrup_2008}
+\bibinfo{author}{Brentrup, F.}, \bibinfo{author}{Pallière, C.},
+  \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Ghg emissions and energy efficiency in european
+  nitrogen fertiliser production and use}.
+%Type = Techreport
+\bibitem[{Brown and Tao(2023)}]{brown_biofuel_2023}
+\bibinfo{author}{Brown, C.}, \bibinfo{author}{Tao, L.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Biofuel production and greenhouse gas reduction
+  potential}.
+\newblock \bibinfo{type}{Technical Report}. Office of Scientific and Technical
+  Information (OSTI).
+%Type = Article
+\bibitem[{Böhringer and Rutherford(2010)}]{bohringer_costs_2010}
+\bibinfo{author}{Böhringer, C.}, \bibinfo{author}{Rutherford, T.F.},
+  \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{The costs of compliance: a {CGE} assessment of
+  {Canada}'s policy options under the {Kyoto} protocol}.
+\newblock \bibinfo{journal}{World Economy} \bibinfo{volume}{33},
+  \bibinfo{pages}{177--211}.
+%Type = Misc
+\bibitem[{{Canadian Automobile Association}(2026)}]{CAANationalNDGasPrices}
+\bibinfo{author}{{Canadian Automobile Association}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Gas prices}.
+\newblock \URLprefix \url{https://www.caa.ca/gas-prices/}. \bibinfo{note}{daily
+  national average gasoline prices in Canada; data provided by GasBuddy}.
+%Type = Article
+\bibitem[{Casey et~al.(2024)Casey, Fried and Gibson}]{casey_understanding_2024}
+\bibinfo{author}{Casey, G.}, \bibinfo{author}{Fried, S.},
+  \bibinfo{author}{Gibson, M.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Understanding climate damages: {Consumption} versus
+  investment}.
+\newblock \bibinfo{journal}{Eur. Econ. Rev.} \bibinfo{volume}{167},
+  \bibinfo{pages}{104799}.
+\newblock \bibinfo{note}{Publisher: Elsevier BV}.
+%Type = Article
+\bibitem[{Castle et~al.(2016)Castle, Lubben and Luck}]{castle_factors_2016}
+\bibinfo{author}{Castle, M.H.}, \bibinfo{author}{Lubben, B.D.},
+  \bibinfo{author}{Luck, J.D.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{Factors Influencing the Adoption of Precision
+  Agriculture Technologies by Nebraska Producers}}.
+\newblock \bibinfo{journal}{Presentations, Working Papers, and Gray Literature:
+  Agricultural Economics} \bibinfo{volume}{49}.
+%Type = Article
+\bibitem[{Chisti(2007)}]{christi_2007}
+\bibinfo{author}{Chisti, Y.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Biodiesel from microalgae}.
+\newblock \bibinfo{journal}{Biotechnology Advances} \bibinfo{volume}{25},
+  \bibinfo{pages}{294--306}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0734975007000262},
+  \DOIprefix\doi{https://doi.org/10.1016/j.biotechadv.2007.02.001}.
+%Type = Techreport
+\bibitem[{Cilento(2022)}]{cilento_2022}
+\bibinfo{author}{Cilento, C.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Unlocking Precision Agriculture’s Climate
+  Potential}}.
+\newblock \bibinfo{type}{Technical Report}. Center for Climate and Energy
+  Solutions (C2ES).
+\newblock \bibinfo{note}{{Available at:
+  https://www.c2es.org/wp-content/uploads/2022/12/unlocking-precision-agricultures-climate-potential.pdf}}.
+%Type = Article
+\bibitem[{Costinot(2009)}]{costinot_2009}
+\bibinfo{author}{Costinot, A.}, \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{An elementary theory of comparative advantage}.
+\newblock \bibinfo{journal}{Econometrica} \bibinfo{volume}{77},
+  \bibinfo{pages}{1165--1192}.
+\newblock \URLprefix \url{http://www.jstor.org/stable/40263857}.
+%Type = Book
+\bibitem[{Davidson and Mackinnon(2021)}]{davidson_textiteconometric_2021}
+\bibinfo{author}{Davidson, R.}, \bibinfo{author}{Mackinnon, J.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Econometric} {Theory} and {Methods}}.
+\newblock \bibinfo{publisher}{Oxford University Press}, \bibinfo{address}{New
+  York}.
+%Type = Inproceedings
+\bibitem[{Dudu and Smeets~Kristkova(2017)}]{DuduSmeetsKristkova2017}
+\bibinfo{author}{Dudu, H.}, \bibinfo{author}{Smeets~Kristkova, Z.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Impact of {CAP} pillar {II} payments on agricultural
+  productivity}, in: \bibinfo{booktitle}{Proceedings of the XV EAAE Congress:
+  Towards Sustainable Agri-food Systems: Balancing Between Markets and
+  Society}, \bibinfo{publisher}{European Association of Agricultural
+  Economists}, \bibinfo{address}{Parma, Italy}.
+\newblock \URLprefix \url{https://ageconsearch.umn.edu/record/261171},
+  \DOIprefix\doi{10.22004/ag.econ.261171}.
+%Type = Misc
+\bibitem[{{ECCC}(2020)}]{eccc_2020}
+\bibinfo{author}{{ECCC}}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{What are the Clean Fuel Regulations?}}
+\newblock
+  \bibinfo{howpublished}{https://www.canada.ca/en/environment-climate-change/services/managing-pollution/energy-production/fuel-regulations/clean-fuel-regulations/about.html}.
+\newblock \bibinfo{note}{Accessed on: November 08, 2024}.
+%Type = Techreport
+\bibitem[{{ECCC}(2024)}]{eccc_2024_LTS}
+\bibinfo{author}{{ECCC}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Exploring Approaches for Canada’s Transition to
+  Net-Zero Emissions}}.
+\newblock \bibinfo{type}{Technical Report}. UNFCCC.
+\newblock \bibinfo{note}{Accessed at:
+  https://unfccc.int/sites/default/files/resource/LTS\%20Full-\%20Draft\_Final\%20version\_oct31.pdf}.
+%Type = Misc
+\bibitem[{of~Energy' Vehicle
+  Technologies~Office()}]{us_department_of_energy_vehicle_technologies_office_alternative_nodate}
+\bibinfo{author}{of~Energy' Vehicle Technologies~Office, U.D.}, .
+\newblock \bibinfo{title}{Alternative {Fuels} {Data} {Center}: {E85} ({Flex}
+  {Fuel})}.
+\newblock \URLprefix \url{https://afdc.energy.gov/fuels/ethanol-e85}.
+%Type = Misc
+\bibitem[{{European Court of Auditors (ECA)}(2023)}]{eca_2023}
+\bibinfo{author}{{European Court of Auditors (ECA)}}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Special report 29/2023: The EU’s support for
+  sustainable biofuels in transport}}.
+\newblock
+  \bibinfo{howpublished}{http://www.eca.europa.eu/en/publications/sr-2023-29}.
+\newblock \bibinfo{note}{Accessed on: March 12, 2025}.
+%Type = Misc
+\bibitem[{{EV Database}(2026)}]{EVDatabaseNDEnergyConsumption}
+\bibinfo{author}{{EV Database}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Energy consumption of full electric vehicles
+  cheatsheet}.
+\newblock \URLprefix
+  \url{https://ev-database.org/cheatsheet/energy-consumption-electric-car}.
+  \bibinfo{note}{real-world energy consumption data for full electric
+  vehicles}.
+%Type = Misc
+\bibitem[{{FAO}(2009)}]{fao_2009}
+\bibinfo{author}{{FAO}}, \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{{How} to {Feed} the {World} in 2050}.
+\newblock
+  \bibinfo{howpublished}{https://www.fao.org/fileadmin/templates/wsfs/docs/expert\_paper-/How\_to\_Feed\_the\_World\_in\_2050.pdf}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Misc
+\bibitem[{{FAO}(2020)}]{fao_2020}
+\bibinfo{author}{{FAO}}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Emissions due to agriculture. Global, regional and
+  country trends 2000–2018}}.
+\newblock \bibinfo{howpublished}{https://www.fao.org/3/cb3808en/cb3808en.pdf}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Misc
+\bibitem[{{FAO}(2024a)}]{fao_2024_RL}
+\bibinfo{author}{{FAO}}, \bibinfo{year}{2024}a.
+\newblock \bibinfo{title}{Crop and livestock products}.
+\newblock \bibinfo{howpublished}{https://www.fao.org/faostat/en/\#data/RL.}
+\newblock \bibinfo{note}{Accessed data on November 02, 2024}.
+%Type = Misc
+\bibitem[{{FAO}(2024b)}]{fao_2024_QCL}
+\bibinfo{author}{{FAO}}, \bibinfo{year}{2024}b.
+\newblock \bibinfo{title}{Crop and livestock products}.
+\newblock \bibinfo{howpublished}{https://www.fao.org/faostat/en/\#data/QCL}.
+\newblock \bibinfo{note}{Accessed data on October 16, 2024}.
+%Type = Book
+\bibitem[{Farmer(2024)}]{doyne_2024}
+\bibinfo{author}{Farmer, D.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Making Sense of Chaos: An Economics for a Better
+  World}}.
+\newblock \bibinfo{publisher}{{Yale University Press}}.
+%Type = Article
+\bibitem[{Farmer and Lafond(2016)}]{Farmer_2016}
+\bibinfo{author}{Farmer, J.D.}, \bibinfo{author}{Lafond, F.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{How predictable is technological progress?}
+\newblock \bibinfo{journal}{Research Policy} \bibinfo{volume}{45},
+  \bibinfo{pages}{647--665}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0048733315001699},
+  \DOIprefix\doi{https://doi.org/10.1016/j.respol.2015.11.001}.
+%Type = Article
+\bibitem[{Feenstra et~al.(2015)Feenstra, Inklaar and Timmer}]{feenstra_2015}
+\bibinfo{author}{Feenstra, R.C.}, \bibinfo{author}{Inklaar, R.},
+  \bibinfo{author}{Timmer, M.P.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{The next generation of the penn world table}.
+\newblock \bibinfo{journal}{The American Economic Review}
+  \bibinfo{volume}{105}, \bibinfo{pages}{3150--3182}.
+\newblock \URLprefix \url{http://www.jstor.org/stable/43821370}.
+%Type = Article
+\bibitem[{Gauto et~al.(2023)Gauto, Carazzolle, Rodrigues, de~Abreu, Pereira and
+  Pereira}]{gauto_hybrid_2023}
+\bibinfo{author}{Gauto, M.A.}, \bibinfo{author}{Carazzolle, M.F.},
+  \bibinfo{author}{Rodrigues, M.E.P.}, \bibinfo{author}{de~Abreu, R.S.},
+  \bibinfo{author}{Pereira, T.C.}, \bibinfo{author}{Pereira, G.A.G.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Hybrid vigor: {Why} hybrids with sustainable biofuels
+  are better than pure electric vehicles}.
+\newblock \bibinfo{journal}{Energy for Sustainable Development}
+  \bibinfo{volume}{76}, \bibinfo{pages}{101261}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0973082623001102},
+  \DOIprefix\doi{10.1016/j.esd.2023.101261}.
+%Type = Article
+\bibitem[{Ge et~al.(2014)Ge, Lei and Tokunaga}]{ge_non-grain_2014}
+\bibinfo{author}{Ge, J.}, \bibinfo{author}{Lei, Y.}, \bibinfo{author}{Tokunaga,
+  S.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Non-grain fuel ethanol expansion and its effects on
+  food security: {A} computable general equilibrium analysis for {China}}.
+\newblock \bibinfo{journal}{Energy} \bibinfo{volume}{65},
+  \bibinfo{pages}{346--356}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0360544213009602},
+  \DOIprefix\doi{10.1016/j.energy.2013.10.093}.
+%Type = Article
+\bibitem[{Ghosh et~al.(2012)Ghosh, Luo, Siddiqui and Zhu}]{ghosh_border_2012}
+\bibinfo{author}{Ghosh, M.}, \bibinfo{author}{Luo, D.},
+  \bibinfo{author}{Siddiqui, M.S.}, \bibinfo{author}{Zhu, Y.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Border tax adjustments in the climate policy context:
+  {CO2} versus broad-based {GHG} emission targeting}.
+\newblock \bibinfo{journal}{Energy Economics} \bibinfo{volume}{34},
+  \bibinfo{pages}{S154--S167}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0140988312002198},
+  \DOIprefix\doi{10.1016/j.eneco.2012.09.005}.
+%Type = Unpublished
+\bibitem[{Ghosh et~al.(2022)Ghosh, Stewart, Macaluso and Johnson}]{ghosh_2022}
+\bibinfo{author}{Ghosh, M.}, \bibinfo{author}{Stewart, E.},
+  \bibinfo{author}{Macaluso, N.}, \bibinfo{author}{Johnson, P.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Transformative technologies and emissions abatement
+  potential in hard-to-abate industrial sectors: an analysis using a CGE
+  model}}.
+\newblock \bibinfo{note}{{Available at SSRN: https://ssrn.com/abstract=4967190
+  or http://dx.doi.org/10.2139/ssrn.4967190}}.
+%Type = Techreport
+\bibitem[{Glauber and Hebebrand(2023)}]{glauber_2023}
+\bibinfo{author}{Glauber, J.}, \bibinfo{author}{Hebebrand, C.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Food versus Fuel v2.0: Biofuel policies and the
+  current food crisis}}.
+\newblock \bibinfo{type}{Technical Report}. International Food Policy Research
+  Institute (IFPRI).
+\newblock \bibinfo{note}{Available at:
+  https://www.ifpri.org/blog/food-versus-fuel-v20-biofuel-policies-and-current-food-crisis/}.
+%Type = Article
+\bibitem[{Glenn et~al.(2021)Glenn, Moulin, Roy and Wilson}]{glenn_soil_2021}
+\bibinfo{author}{Glenn, A.J.}, \bibinfo{author}{Moulin, A.P.},
+  \bibinfo{author}{Roy, A.K.}, \bibinfo{author}{Wilson, H.F.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Soil nitrous oxide emissions from no-till canola
+  production under variable rate nitrogen fertilizer management}.
+\newblock \bibinfo{journal}{Geoderma} \bibinfo{volume}{385},
+  \bibinfo{pages}{114857}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0016706120326124},
+  \DOIprefix\doi{10.1016/j.geoderma.2020.114857}.
+%Type = Misc
+\bibitem[{{GlobalPetrolPrices.com}(2025)}]{GlobalPetrolPrices2025CanadaElectricity}
+\bibinfo{author}{{GlobalPetrolPrices.com}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Canada electricity prices, december 2025}.
+\newblock \URLprefix
+  \url{https://www.globalpetrolprices.com/Canada/electricity_prices/}.
+  \bibinfo{note}{electricity prices collected in December 2025; includes power,
+  transmission and distribution costs, taxes, and fees}.
+%Type = Techreport
+\bibitem[{Grisso et~al.(2008)Grisso, Alley and Groover}]{grisso_2008}
+\bibinfo{author}{Grisso, R.}, \bibinfo{author}{Alley, M.},
+  \bibinfo{author}{Groover, G.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{{Precision Farming Tools: GPS Navigation}}.
+\newblock \bibinfo{type}{Technical Report}. Virginia Cooperative Extension.
+\newblock \bibinfo{note}{Available at:
+  https://vtechworks.lib.vt.edu/server/api/core/bitstreams/2c8de24f-5f70-42ab-b562-a070ac2ed0e7/content}.
+%Type = Inproceedings
+\bibitem[{Gurgel et~al.(2016)Gurgel, Chen, Paltsev and Reilly}]{Gurgel2016}
+\bibinfo{author}{Gurgel, A.}, \bibinfo{author}{Chen, Y.H.H.},
+  \bibinfo{author}{Paltsev, S.}, \bibinfo{author}{Reilly, J.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Linking natural resources to the {CGE} framework: The
+  case of land use changes in the {EPPA} model}, in: \bibinfo{booktitle}{19th
+  Annual Conference on Global Economic Analysis}, \bibinfo{publisher}{Center
+  for Global Trade Analysis, Purdue University}, \bibinfo{address}{Washington,
+  DC, USA}.
+\newblock \URLprefix
+  \url{https://ageconsearch.umn.edu/record/332705/files/7895.pdf}.
+%Type = Article
+\bibitem[{Gurgel et~al.(2021)Gurgel, Reilly and Blanc}]{GURGEL2021102772}
+\bibinfo{author}{Gurgel, A.C.}, \bibinfo{author}{Reilly, J.},
+  \bibinfo{author}{Blanc, E.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Agriculture and forest land use change in the
+  continental united states: Are there tipping points?}
+\newblock \bibinfo{journal}{iScience} \bibinfo{volume}{24},
+  \bibinfo{pages}{102772}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2589004221007409},
+  \DOIprefix\doi{https://doi.org/10.1016/j.isci.2021.102772}.
+%Type = Techreport
+\bibitem[{Hertel et~al.(2006)Hertel, Lee, Rose and
+  Sohngen}]{Hertel2006GlobalLandUse}
+\bibinfo{author}{Hertel, T.}, \bibinfo{author}{Lee, H.L.},
+  \bibinfo{author}{Rose, S.}, \bibinfo{author}{Sohngen, B.},
+  \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{The Role of Global Land Use in Determining Greenhouse
+  Gases Mitigation Costs}.
+\newblock \bibinfo{type}{Technical Report} \bibinfo{number}{34}. Center for
+  Global Trade Analysis, Purdue University.
+\newblock \URLprefix \url{https://docs.lib.purdue.edu/gtapwp/34},
+  \DOIprefix\doi{10.22004/ag.econ.14867}.
+%Type = Misc
+\bibitem[{{International Energy
+  Agency}(2025)}]{IEA2025WhatNextGlobalCarIndustry}
+\bibinfo{author}{{International Energy Agency}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{What next for the global car industry}.
+\newblock \URLprefix
+  \url{https://www.iea.org/reports/what-next-for-the-global-car-industry}.
+  \bibinfo{note}{licence: CC BY 4.0}.
+%Type = Misc
+\bibitem[{{International Energy Agency}(2026)}]{IEA2026GlobalEVOutlook}
+\bibinfo{author}{{International Energy Agency}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Global ev outlook 2026}.
+\newblock \URLprefix
+  \url{https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2026}.
+  \bibinfo{note}{licence: Terms of Use for Non-CC Material}.
+%Type = Misc
+\bibitem[{{International Food Policy Research Institute
+  (IFPRI)}(2008)}]{ifpri_2008}
+\bibinfo{author}{{International Food Policy Research Institute (IFPRI)}},
+  \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Biofuels and {Food} {Security}: {Balancing} needs for
+  food, feed, and fuel.}
+\newblock \bibinfo{howpublished}{https://hdl.handle.net/10568/161416}.
+%Type = Article
+\bibitem[{Jovarauskas et~al.(2021)Jovarauskas, Steponavičius, Kemzūraitė,
+  Zinkevičius and Venslauskas}]{jovarauskas_comparative_2021}
+\bibinfo{author}{Jovarauskas, D.}, \bibinfo{author}{Steponavičius, D.},
+  \bibinfo{author}{Kemzūraitė, A.}, \bibinfo{author}{Zinkevičius, R.},
+  \bibinfo{author}{Venslauskas, K.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Comparative analysis of the environmental impact of
+  conventional and precision spring wheat fertilization under various
+  meteorological conditions}.
+\newblock \bibinfo{journal}{Journal of Environmental Management}
+  \bibinfo{volume}{296}, \bibinfo{pages}{113150}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0301479721012123},
+  \DOIprefix\doi{10.1016/j.jenvman.2021.113150}.
+%Type = Incollection
+\bibitem[{Karpagam(2023)}]{karpagam_algae_2023}
+\bibinfo{author}{Karpagam, R.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Algae as a feedstock for biofuel production}, in:
+  \bibinfo{booktitle}{Environmental {Sustainability} of {Biofuels}}.
+  \bibinfo{publisher}{Elsevier}, pp. \bibinfo{pages}{201--217}.
+%Type = Article
+\bibitem[{Khan et~al.(2007)Khan, Mulvaney, Ellsworth and
+  Boast}]{khan_myth_2007}
+\bibinfo{author}{Khan, S.A.}, \bibinfo{author}{Mulvaney, R.L.},
+  \bibinfo{author}{Ellsworth, T.R.}, \bibinfo{author}{Boast, C.W.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{The myth of nitrogen fertilization for soil carbon
+  sequestration}.
+\newblock \bibinfo{journal}{J. Environ. Qual.} \bibinfo{volume}{36},
+  \bibinfo{pages}{1821--1832}.
+\newblock \bibinfo{note}{Publisher: Wiley}.
+%Type = Article
+\bibitem[{Koch et~al.(2004)Koch, Khosla, Frasier, Westfall and
+  Inman}]{koch_economic_2004}
+\bibinfo{author}{Koch, B.}, \bibinfo{author}{Khosla, R.},
+  \bibinfo{author}{Frasier, W.M.}, \bibinfo{author}{Westfall, D.G.},
+  \bibinfo{author}{Inman, D.}, \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{Economic {Feasibility} of {Variable}-{Rate}
+  {Nitrogen} {Application} {Utilizing} {Site}-{Specific} {Management} {Zones}}.
+\newblock \bibinfo{journal}{Agronomy Journal} \bibinfo{volume}{96},
+  \bibinfo{pages}{1572--1580}.
+\newblock \URLprefix
+  \url{https://onlinelibrary.wiley.com/doi/abs/10.2134/agronj2004.1572},
+  \DOIprefix\doi{10.2134/agronj2004.1572}. \bibinfo{note}{\_eprint:
+  https://onlinelibrary.wiley.com/doi/pdf/10.2134/agronj2004.1572}.
+%Type = Article
+\bibitem[{Kripfganz and Schneider(2023)}]{Kripfganzetal2023}
+\bibinfo{author}{Kripfganz, S.}, \bibinfo{author}{Schneider, D.C.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{ardl: Estimating autoregressive distributed lag and
+  equilibrium correction models}.
+\newblock \bibinfo{journal}{The Stata Journal} \bibinfo{volume}{23},
+  \bibinfo{pages}{983--1019}.
+\newblock \URLprefix \url{https://doi.org/10.1177/1536867X231212434},
+  \DOIprefix\doi{10.1177/1536867X231212434},
+  \href{http://arxiv.org/abs/https://doi.org/10.1177/1536867X231212434}{\tt
+  arXiv:https://doi.org/10.1177/1536867X231212434}.
+%Type = Incollection
+\bibitem[{Lafond(2026)}]{Lafond_2026}
+\bibinfo{author}{Lafond, F.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Forecasting technological progress}, in:
+  \bibinfo{booktitle}{The Economy as an Evolving Complex System {IV}}.
+  \bibinfo{publisher}{SFI Press}, pp. \bibinfo{pages}{336--398}.
+%Type = Article
+\bibitem[{Lafond et~al.(2018)Lafond, Bailey, Bakker, Rebois, Zadourian,
+  McSharry and Farmer}]{lafond_et_al_2018}
+\bibinfo{author}{Lafond, F.}, \bibinfo{author}{Bailey, A.G.},
+  \bibinfo{author}{Bakker, J.D.}, \bibinfo{author}{Rebois, D.},
+  \bibinfo{author}{Zadourian, R.}, \bibinfo{author}{McSharry, P.},
+  \bibinfo{author}{Farmer, J.D.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{How well do experience curves predict technological
+  progress? a method for making distributional forecasts}.
+\newblock \bibinfo{journal}{Technological Forecasting and Social Change}
+  \bibinfo{volume}{128}, \bibinfo{pages}{104--117}.
+\newblock \URLprefix
+  \url{https://ideas.repec.org/a/eee/tefoso/v128y2018icp104-117.html},
+  \DOIprefix\doi{10.1016/j.techfore.2017.11.001}.
+%Type = Inproceedings
+\bibitem[{Lee(2005)}]{lee2005}
+\bibinfo{author}{Lee, H.L.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{The gtap land use data base and the gtape-aez model:
+  Incorporating agro-ecologically zoned land use data and land-based greenhouse
+  gases emissions into the gtap framework}, in: \bibinfo{booktitle}{Presented
+  at the 8th Annual Conference on Global Economic Analysis, Lübeck, Germany},
+  \bibinfo{address}{Department of Agricultural Economics, Purdue University,
+  West Lafayette, IN}.
+\newblock \URLprefix
+  \url{https://www.gtap.agecon.purdue.edu/resources/res_display.asp?RecordID=1839}.
+%Type = Article
+\bibitem[{Leontief(1951)}]{leontief_1951}
+\bibinfo{author}{Leontief, W.W.}, \bibinfo{year}{1951}.
+\newblock \bibinfo{title}{Input-output economics}.
+\newblock \bibinfo{journal}{Scientific American} \bibinfo{volume}{185},
+  \bibinfo{pages}{15--21}.
+\newblock \URLprefix \url{http://www.jstor.org/stable/24945285}.
+%Type = Phdthesis
+\bibitem[{Lu(2011)}]{lu_2011}
+\bibinfo{author}{Lu, J.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Effects of Biofuel Policies on World Food Insecurity
+  -- A CGE Analysis}.
+\newblock Ph.D. thesis. {Texas A\&M University}.
+\newblock \bibinfo{note}{Accessed at:
+  https://oaktrust.library.tamu.edu/server/api/core/bitstreams/a49737b4-f627-48b7-ad97-551c1691f90a/content}.
+%Type = Article
+\bibitem[{Lynd et~al.(2024)Lynd, Kemanian, Smith, Richard, Arifi, Bozzetto,
+  Fabbri, Field, Pries, Kubis, Smith, Wang and Hoey}]{lynd_soil_2024}
+\bibinfo{author}{Lynd, L.}, \bibinfo{author}{Kemanian, A.R.},
+  \bibinfo{author}{Smith, J.}, \bibinfo{author}{Richard, T.L.},
+  \bibinfo{author}{Arifi, A.}, \bibinfo{author}{Bozzetto, S.},
+  \bibinfo{author}{Fabbri, C.}, \bibinfo{author}{Field, J.},
+  \bibinfo{author}{Pries, C.H.}, \bibinfo{author}{Kubis, M.},
+  \bibinfo{author}{Smith, P.}, \bibinfo{author}{Wang, M.},
+  \bibinfo{author}{Hoey, M.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Soil application of high-lignin fermentation
+  byproduct to increase the sustainability of liquid biofuel production from
+  crop residues}.
+\newblock \bibinfo{journal}{Environ. Res. Lett.} \bibinfo{volume}{19},
+  \bibinfo{pages}{083002}.
+\newblock \bibinfo{note}{Publisher: IOP Publishing}.
+%Type = Article
+\bibitem[{Lynd(2017)}]{lynd_grand_2017}
+\bibinfo{author}{Lynd, L.R.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{The grand challenge of cellulosic biofuels}.
+\newblock \bibinfo{journal}{Nature Biotechnology} \bibinfo{volume}{35},
+  \bibinfo{pages}{912--915}.
+\newblock \URLprefix \url{https://www.nature.com/articles/nbt.3976},
+  \DOIprefix\doi{10.1038/nbt.3976}. \bibinfo{note}{publisher: Nature Publishing
+  Group}.
+%Type = Article
+\bibitem[{Machado et~al.(2021)Machado, de~Melo and
+  Candido}]{machado_flex-fuel_2021}
+\bibinfo{author}{Machado, G.B.}, \bibinfo{author}{de~Melo, T.C.C.},
+  \bibinfo{author}{Candido, A.C.d.A.F.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Flex-fuel engine: {Influence} of ethanol content on
+  power and efficiencies}.
+\newblock \bibinfo{journal}{Int. J. Engine Res.} \bibinfo{volume}{22},
+  \bibinfo{pages}{273--283}.
+\newblock \bibinfo{note}{Publisher: SAGE Publications}.
+%Type = Book
+\bibitem[{Malthus(2000)}]{malthus_2000}
+\bibinfo{author}{Malthus, T.R.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{{Essay on the principle of population}}.
+\newblock \bibinfo{publisher}{{Electric Book Company}}.
+%Type = Techreport
+\bibitem[{McFadden et~al.(2023)McFadden, Njuki and Griffin}]{mcfadden_2023}
+\bibinfo{author}{McFadden, J.}, \bibinfo{author}{Njuki, E.},
+  \bibinfo{author}{Griffin, T.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Precision Agriculture in the Digital Era: Recent
+  Adoption on US Corn Farms}}.
+\newblock \bibinfo{type}{Economic Research Report}. USDA, Economic Research
+  Service (ERS).
+\newblock \URLprefix
+  \url{https://www.ers.usda.gov/publications/pub-details/?pubid=105893}.
+%Type = Article
+\bibitem[{Millar et~al.(2017)Millar, Nicholls, Friedlingstein and
+  Allen}]{Millar_et_al_2017}
+\bibinfo{author}{Millar, R.J.}, \bibinfo{author}{Nicholls, Z.R.},
+  \bibinfo{author}{Friedlingstein, P.}, \bibinfo{author}{Allen, M.R.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{A modified impulse-response representation of the
+  global near-surface air temperature and atmospheric concentration response to
+  carbon dioxide emissions}.
+\newblock \bibinfo{journal}{Atmospheric Chemistry and Physics}
+  \bibinfo{volume}{17}, \bibinfo{pages}{7213--7228}.
+\newblock \URLprefix \url{https://acp.copernicus.org/articles/17/7213/2017/},
+  \DOIprefix\doi{10.5194/acp-17-7213-2017}.
+%Type = Article
+\bibitem[{Moore(1965)}]{moore_1965}
+\bibinfo{author}{Moore, G.E.}, \bibinfo{year}{1965}.
+\newblock \bibinfo{title}{{Cramming More Components onto Integrated Circuits}}.
+\newblock \bibinfo{journal}{Electronics} , \bibinfo{pages}{114--117}.
+%Type = Article
+\bibitem[{Moreira et~al.(2020)Moreira, Seabra, Lynd, Arantes, Cunha and
+  Guilhoto}]{moreira_2020}
+\bibinfo{author}{Moreira, M.M.R.}, \bibinfo{author}{Seabra, J.E.A.},
+  \bibinfo{author}{Lynd, L.R.}, \bibinfo{author}{Arantes, S.M.},
+  \bibinfo{author}{Cunha, M.P.}, \bibinfo{author}{Guilhoto, J.J.M.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Socio-environmental and land-use impacts of
+  double-cropped maize ethanol in brazil}.
+\newblock \bibinfo{journal}{Nat. Sustain.} \bibinfo{volume}{3},
+  \bibinfo{pages}{209--216}.
+%Type = Article
+\bibitem[{Mukhopadhyay et~al.(2017)Mukhopadhyay, Chen and
+  and}]{mukhopadhyay_2017}
+\bibinfo{author}{Mukhopadhyay, K.}, \bibinfo{author}{Chen, X.},
+  \bibinfo{author}{and, P.T.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Economy wide impacts of ethanol and biodiesel policy
+  in canada: An input–output analysis}.
+\newblock \bibinfo{journal}{International Journal of Green Energy}
+  \bibinfo{volume}{14}, \bibinfo{pages}{400--415}.
+\newblock \URLprefix \url{https://doi.org/10.1080/15435075.2016.1261708},
+  \DOIprefix\doi{10.1080/15435075.2016.1261708},
+  \href{http://arxiv.org/abs/https://doi.org/10.1080/15435075.2016.1261708}{\tt
+  arXiv:https://doi.org/10.1080/15435075.2016.1261708}.
+%Type = Article
+\bibitem[{Mukhopadhyay et~al.(2018)Mukhopadhyay, Thomassin and
+  Zhang}]{mukhopadhyay_food_2018}
+\bibinfo{author}{Mukhopadhyay, K.}, \bibinfo{author}{Thomassin, P.J.},
+  \bibinfo{author}{Zhang, J.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Food security in {China} at 2050: {A} global {CGE}
+  exercise}.
+\newblock \bibinfo{journal}{Journal of Economic Structures}
+  \bibinfo{volume}{7}, \bibinfo{pages}{1--29}.
+\newblock \URLprefix \url{https://www.econstor.eu/handle/10419/194906},
+  \DOIprefix\doi{10.1186/s40008-017-0097-4}. \bibinfo{note}{publisher:
+  Heidelberg: Springer}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2025a)}]{NRCan2025AluminumFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2025}a.
+\newblock \bibinfo{title}{Aluminum facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/aluminum-facts}.
+  \bibinfo{note}{date modified: October 7, 2025}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2025b)}]{NRCan2025CobaltFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2025}b.
+\newblock \bibinfo{title}{Cobalt facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/cobalt-facts}.
+  \bibinfo{note}{date modified: October 7, 2025}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2025c)}]{NRCan2025CopperFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2025}c.
+\newblock \bibinfo{title}{Copper facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/copper-facts}.
+  \bibinfo{note}{date modified: October 7, 2025}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2026a)}]{NRCan2026IronOreFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2026}a.
+\newblock \bibinfo{title}{Iron ore facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/iron-ore-facts}.
+  \bibinfo{note}{date modified: February 27, 2026}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2026b)}]{NRCan2026LithiumFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2026}b.
+\newblock \bibinfo{title}{Lithium facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/lithium-facts}.
+  \bibinfo{note}{date modified: January 29, 2026}.
+%Type = Misc
+\bibitem[{{Natural Resources Canada}(2026c)}]{NRCan2026NickelFacts}
+\bibinfo{author}{{Natural Resources Canada}}, \bibinfo{year}{2026}c.
+\newblock \bibinfo{title}{Nickel facts}.
+\newblock \URLprefix
+  \url{https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/nickel-facts}.
+  \bibinfo{note}{date modified: January 5, 2026}.
+%Type = Techreport
+\bibitem[{{Navius Research}(2024)}]{navius_research}
+\bibinfo{author}{{Navius Research}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Biofuels} in {Canada} 2024 {Annual} {Report}}.
+\newblock \bibinfo{type}{Technical Report}. {Navius} {Research}.
+\newblock \bibinfo{note}{Available at:
+  https://www.naviusresearch.com/wp-content/uploads/2024/11/Biofuels-in-Canada-2024-2024-11-25.pdf}.
+%Type = Techreport
+\bibitem[{{OECD}(2022)}]{oecd2019}
+\bibinfo{author}{{OECD}}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Land Allocation Module of the METRO Model: User
+  Guide}.
+\newblock \bibinfo{type}{OECD Working Paper}. Organisation for Economic
+  Co-operation and Development.
+\newblock \URLprefix
+  \url{https://one.oecd.org/document/TAD/TC/CA/WP/RD(2019)5/FINAL/en/pdf}.
+%Type = Article
+\bibitem[{Oehlert(1992)}]{Oehlert01021992}
+\bibinfo{author}{Oehlert, G.W.}, \bibinfo{year}{1992}.
+\newblock \bibinfo{title}{A note on the delta method}.
+\newblock \bibinfo{journal}{The American Statistician} \bibinfo{volume}{46},
+  \bibinfo{pages}{27--29}.
+\newblock \URLprefix \url{https://doi.org/10.1080/00031305.1992.10475842},
+  \DOIprefix\doi{10.1080/00031305.1992.10475842},
+  \href{http://arxiv.org/abs/https://doi.org/10.1080/00031305.1992.10475842}{\tt
+  arXiv:https://doi.org/10.1080/00031305.1992.10475842}.
+%Type = Article
+\bibitem[{Oyetunde-Usman(2022)}]{oyetunde-usman_heterogenous_2022}
+\bibinfo{author}{Oyetunde-Usman, Z.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Heterogenous {Factors} of {Adoption} of
+  {Agricultural} {Technologies} in {West} and {East} {Africa} {Countries}: {A}
+  {Review}}.
+\newblock \bibinfo{journal}{Frontiers in Sustainable Food Systems}
+  \bibinfo{volume}{6}.
+\newblock \URLprefix
+  \url{https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.761498/full},
+  \DOIprefix\doi{10.3389/fsufs.2022.761498}. \bibinfo{note}{publisher:
+  Frontiers}.
+%Type = Masterthesis
+\bibitem[{Porporino(2024)}]{porporino_2024}
+\bibinfo{author}{Porporino, O.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Exploring the Potential Trade-Offs of Canada's
+  Participation in a Global Emissions Trading System Using A Multi-Sector,
+  Multi-Region CGE Model}}.
+\newblock Master's thesis. Concordia University.
+%Type = Article
+\bibitem[{Poudel et~al.(2012)Poudel, Paudel, Timilsina and
+  Zilberman}]{poudel_2012}
+\bibinfo{author}{Poudel, B.N.}, \bibinfo{author}{Paudel, K.P.},
+  \bibinfo{author}{Timilsina, G.}, \bibinfo{author}{Zilberman, D.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Providing numbers for a food versus fuel debate: An
+  analysis of a future biofuel production scenario}.
+\newblock \bibinfo{journal}{Applied Economic Perspectives and Policy}
+  \bibinfo{volume}{34}, \bibinfo{pages}{637--668}.
+\newblock \URLprefix \url{http://www.jstor.org/stable/23356435}.
+%Type = Article
+\bibitem[{{Preethi} et~al.(2021){Preethi}, M., Kumar, Karthikeyan, Varjani and
+  J.}]{preethi_lignocellulosic_2021}
+\bibinfo{author}{{Preethi}}, \bibinfo{author}{M., G.}, \bibinfo{author}{Kumar,
+  G.}, \bibinfo{author}{Karthikeyan, O.P.}, \bibinfo{author}{Varjani, S.},
+  \bibinfo{author}{J., R.B.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Lignocellulosic biomass as an optimistic feedstock
+  for the production of biofuels as valuable energy source: {Techno}-economic
+  analysis, {Environmental} {Impact} {Analysis}, {Breakthrough} and
+  {Perspectives}}.
+\newblock \bibinfo{journal}{Environmental Technology \& Innovation}
+  \bibinfo{volume}{24}, \bibinfo{pages}{102080}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2352186421007288},
+  \DOIprefix\doi{10.1016/j.eti.2021.102080}.
+%Type = Article
+\bibitem[{Puspitawati et~al.(2024)Puspitawati, Nurdianto, Pambudi, Alamsyah,
+  Pakerti and
+  Maharani}]{Puspitawati_Nurdianto_Pambudi_Alamsyah_Pakerti_Maharani_2024}
+\bibinfo{author}{Puspitawati, E.}, \bibinfo{author}{Nurdianto, N.R.},
+  \bibinfo{author}{Pambudi, A.}, \bibinfo{author}{Alamsyah, M.R.},
+  \bibinfo{author}{Pakerti, K.A.}, \bibinfo{author}{Maharani, N.D.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Economic effect of biodiesel downstream industry: An
+  analysis based on a dynamic cge model}.
+\newblock \bibinfo{journal}{International Journal of Energy Economics and
+  Policy} \bibinfo{volume}{15}, \bibinfo{pages}{437–446}.
+\newblock \URLprefix
+  \url{https://www.econjournals.com/index.php/ijeep/article/view/17428},
+  \DOIprefix\doi{10.32479/ijeep.17428}.
+%Type = Article
+\bibitem[{Ranganathan et~al.(2018)Ranganathan, Waite, Searchinger and
+  Hanson}]{ranganathan_how_2018}
+\bibinfo{author}{Ranganathan, J.}, \bibinfo{author}{Waite, R.},
+  \bibinfo{author}{Searchinger, T.}, \bibinfo{author}{Hanson, C.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{How to {Sustainably} {Feed} 10 {Billion} {People} by
+  2050, in 21 {Charts}} \URLprefix
+  \url{https://www.wri.org/insights/how-sustainably-feed-10-billion-people-2050-21-charts}.
+%Type = Article
+\bibitem[{Russo et~al.(2025)Russo, Cirillo, Pollaro, Terribile, Chiodini and
+  Maggio}]{Russo2025-lz}
+\bibinfo{author}{Russo, C.}, \bibinfo{author}{Cirillo, V.},
+  \bibinfo{author}{Pollaro, N.}, \bibinfo{author}{Terribile, F.},
+  \bibinfo{author}{Chiodini, A.}, \bibinfo{author}{Maggio, A.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{The global energy challenge: second-generation
+  feedstocks on marginal lands for a sustainable biofuel production}.
+\newblock \bibinfo{journal}{Chemical and Biological Technologies in
+  Agriculture} \bibinfo{volume}{12}, \bibinfo{pages}{10}.
+%Type = Misc
+\bibitem[{Rutherford(2002)}]{rutherford_2002}
+\bibinfo{author}{Rutherford, T.}, \bibinfo{year}{2002}.
+\newblock \bibinfo{title}{{Lecture Notes on Constant Elasticity Functions}}.
+\newblock
+  \bibinfo{howpublished}{https://windc.wisc.edu/downloads/summercourse\_2021/thursday/ces.pdf}.
+\newblock \bibinfo{note}{Accessed on April 07, 2025}.
+%Type = Article
+\bibitem[{Sadhukhan(2022)}]{SADHUKHAN2022960}
+\bibinfo{author}{Sadhukhan, J.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Net zero electricity systems in global economies by
+  life cycle assessment (lca) considering ecosystem, health, monetization, and
+  soil co2 sequestration impacts}.
+\newblock \bibinfo{journal}{Renewable Energy} \bibinfo{volume}{184},
+  \bibinfo{pages}{960--974}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0960148121017444},
+  \DOIprefix\doi{https://doi.org/10.1016/j.renene.2021.12.024}.
+%Type = Article
+\bibitem[{Sadhukhan et~al.(2019)Sadhukhan, Martinez-Hernandez, Amezcua-Allieri,
+  Aburto and {Honorato S}}]{SADHUKHAN2019100230}
+\bibinfo{author}{Sadhukhan, J.}, \bibinfo{author}{Martinez-Hernandez, E.},
+  \bibinfo{author}{Amezcua-Allieri, M.A.}, \bibinfo{author}{Aburto, J.},
+  \bibinfo{author}{{Honorato S}, J.A.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Economic and environmental impact evaluation of
+  various biomass feedstock for bioethanol production and correlations to
+  lignocellulosic composition}.
+\newblock \bibinfo{journal}{Bioresource Technology Reports}
+  \bibinfo{volume}{7}, \bibinfo{pages}{100230}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2589014X19301203},
+  \DOIprefix\doi{https://doi.org/10.1016/j.biteb.2019.100230}.
+%Type = Article
+\bibitem[{Savci(2012)}]{savci_investigation_2012}
+\bibinfo{author}{Savci, S.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Investigation of {Effect} of {Chemical} {Fertilizers}
+  on {Environment}}.
+\newblock \bibinfo{journal}{APCBEE Procedia} \bibinfo{volume}{1},
+  \bibinfo{pages}{287--292}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2212670812000486},
+  \DOIprefix\doi{10.1016/j.apcbee.2012.03.047}.
+%Type = Techreport
+\bibitem[{Schimmelpfennig(2016)}]{schimmelpfennig_2016}
+\bibinfo{author}{Schimmelpfennig, D.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{Farm Profits and Adoption of Precision
+  Agriculture}}.
+\newblock \bibinfo{type}{Economic Research Report} \bibinfo{number}{249773}.
+  United States Department of Agriculture, Economic Research Service.
+\newblock \URLprefix \url{https://ideas.repec.org/p/ags/uersrr/249773.html},
+  \DOIprefix\doi{10.22004/ag.econ.249773}.
+%Type = Article
+\bibitem[{Sehy et~al.(2003)Sehy, Ruser and Munch}]{sehy_nitrous_2003}
+\bibinfo{author}{Sehy, U.}, \bibinfo{author}{Ruser, R.},
+  \bibinfo{author}{Munch, J.C.}, \bibinfo{year}{2003}.
+\newblock \bibinfo{title}{Nitrous oxide fluxes from maize fields: relationship
+  to yield, site-specific fertilization, and soil conditions}.
+\newblock \bibinfo{journal}{Agriculture, Ecosystems \& Environment}
+  \bibinfo{volume}{99}, \bibinfo{pages}{97--111}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0167880903001397},
+  \DOIprefix\doi{10.1016/S0167-8809(03)00139-7}.
+%Type = Article
+\bibitem[{Sethi et~al.(2022)Sethi, Lin, Madhavan, Davis, Alexander, Eddleston
+  and Chang}]{sethi_impact_2022}
+\bibinfo{author}{Sethi, A.}, \bibinfo{author}{Lin, C.Y.},
+  \bibinfo{author}{Madhavan, I.}, \bibinfo{author}{Davis, M.},
+  \bibinfo{author}{Alexander, P.}, \bibinfo{author}{Eddleston, M.},
+  \bibinfo{author}{Chang, S.S.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Impact of regional bans of highly hazardous
+  pesticides on agricultural yields: the case of {Kerala}}.
+\newblock \bibinfo{journal}{Agriculture \& Food Security} \bibinfo{volume}{11},
+  \bibinfo{pages}{9}.
+\newblock \URLprefix \url{https://doi.org/10.1186/s40066-021-00348-z},
+  \DOIprefix\doi{10.1186/s40066-021-00348-z}.
+%Type = Article
+\bibitem[{Shockley et~al.(2012)Shockley, Dillon, Stombaugh and
+  Shearer}]{shockley_whole_2012}
+\bibinfo{author}{Shockley, J.}, \bibinfo{author}{Dillon, C.R.},
+  \bibinfo{author}{Stombaugh, T.}, \bibinfo{author}{Shearer, S.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Whole farm analysis of automatic section control for
+  agricultural machinery}.
+\newblock \bibinfo{journal}{Precision Agriculture} \bibinfo{volume}{13},
+  \bibinfo{pages}{411--420}.
+\newblock \URLprefix \url{https://doi.org/10.1007/s11119-011-9256-z},
+  \DOIprefix\doi{10.1007/s11119-011-9256-z}.
+%Type = Misc
+\bibitem[{{StatsCan}(2022)}]{statscan_2022}
+\bibinfo{author}{{StatsCan}}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Technologies used on the operation, Census of
+  Agriculture, 2021}}.
+\newblock
+  \bibinfo{howpublished}{https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210037901}.
+\newblock \bibinfo{note}{Accessed data on: October 16, 2024}.
+%Type = Misc
+\bibitem[{{StatsCan}(2023)}]{statscan_2023}
+\bibinfo{author}{{StatsCan}}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Supply and Use Tables}}.
+\newblock
+  \bibinfo{howpublished}{https://www150.statcan.gc.ca/n1/pub/15-602-x/15-602-x2017001-eng.htm}.
+\newblock \bibinfo{note}{Accessed data on: October 16, 2024}.
+%Type = Article
+\bibitem[{Struhs et~al.(2021)Struhs, Hansen, Mirkouei, Ramirez-Corredores,
+  Sharma, Spiers and Kalivas}]{struhs_ultrasonic-assisted_2021}
+\bibinfo{author}{Struhs, E.}, \bibinfo{author}{Hansen, S.},
+  \bibinfo{author}{Mirkouei, A.}, \bibinfo{author}{Ramirez-Corredores, M.M.},
+  \bibinfo{author}{Sharma, K.}, \bibinfo{author}{Spiers, R.},
+  \bibinfo{author}{Kalivas, J.H.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Ultrasonic-assisted catalytic transfer hydrogenation
+  for upgrading pyrolysis-oil}.
+\newblock \bibinfo{journal}{Ultrasonics Sonochemistry} \bibinfo{volume}{73},
+  \bibinfo{pages}{105502}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S1350417721000432},
+  \DOIprefix\doi{10.1016/j.ultsonch.2021.105502}.
+%Type = Article
+\bibitem[{Taheripour et~al.(2011)Taheripour, Hertel and Tyner}]{Taheripour2011}
+\bibinfo{author}{Taheripour, F.}, \bibinfo{author}{Hertel, T.W.},
+  \bibinfo{author}{Tyner, W.E.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Implications of biofuels production for land use and
+  greenhouse gas emissions}.
+\newblock \bibinfo{journal}{Annual Review of Resource Economics}
+  \bibinfo{volume}{3}, \bibinfo{pages}{49--68}.
+\newblock \DOIprefix\doi{10.1146/annurev-resource-083110-115928}.
+%Type = Techreport
+\bibitem[{Taheripour et~al.(2017)Taheripour, Pena-Levano and
+  Tyner}]{taheripour_2017}
+\bibinfo{author}{Taheripour, F.}, \bibinfo{author}{Pena-Levano, L.},
+  \bibinfo{author}{Tyner, W.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Introducing first and second generation biofuels into
+  GTAP 9 Data Base}.
+\newblock \bibinfo{type}{GTAP Research Memorandum} \bibinfo{number}{29}. Global
+  Trade Analysis Project (GTAP). \bibinfo{address}{Department of Agricultural
+  Economics, Purdue University, West Lafayette, IN}.
+\newblock \URLprefix \url{https://doi.org/10.21642/GTAP.RM29}.
+%Type = Article
+\bibitem[{Tanaka et~al.(2022)Tanaka, Guo, Hiyama and
+  Karapinar}]{tanaka_optimality_2022}
+\bibinfo{author}{Tanaka, T.}, \bibinfo{author}{Guo, J.},
+  \bibinfo{author}{Hiyama, N.}, \bibinfo{author}{Karapinar, B.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Optimality {Between} {Time} of {Estimation} and
+  {Reliability} of {Model} {Results} in the {Monte} {Carlo} {Method}: {A}
+  {Case} for a {CGE} {Model}}.
+\newblock \bibinfo{journal}{Computational Economics} \bibinfo{volume}{59},
+  \bibinfo{pages}{151--176}.
+\newblock \URLprefix \url{https://doi.org/10.1007/s10614-020-10080-8},
+  \DOIprefix\doi{10.1007/s10614-020-10080-8}.
+%Type = Inproceedings
+\bibitem[{Taormina et~al.(2025)Taormina, El~Meligi and Ferrari}]{Taormina2025}
+\bibinfo{author}{Taormina, V.}, \bibinfo{author}{El~Meligi, A.K.},
+  \bibinfo{author}{Ferrari, E.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Economic impacts of soil erosion at the regional
+  scale: A cge approach}, in: \bibinfo{booktitle}{32nd International
+  Input-Output Association Conference and 11th SHAIO Conference},
+  \bibinfo{address}{Seville, Spain}.
+%Type = Article
+\bibitem[{Tekin(2010)}]{tekin_2010}
+\bibinfo{author}{Tekin, A.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Variable rate fertilizer application in turkish wheat
+  agriculture: Economic assessment}.
+\newblock \bibinfo{journal}{African Journal of Agricultural Research}
+  \bibinfo{volume}{5}, \bibinfo{pages}{647--652}.
+%Type = Article
+\bibitem[{Thompson(2012a)}]{thompson_agricultural_2012a}
+\bibinfo{author}{Thompson, P.B.}, \bibinfo{year}{2012}a.
+\newblock \bibinfo{title}{The agricultural ethics of biofuels: climate ethics
+  and mitigation arguments}.
+\newblock \bibinfo{journal}{Poiesis \& Praxis: International Journal of Ethics
+  of Science and Technology Assessment} \bibinfo{volume}{8},
+  \bibinfo{pages}{169--189}.
+\newblock \DOIprefix\doi{10.1007/s10202-012-0105-6}.
+%Type = Article
+\bibitem[{Thompson(2012b)}]{thompson_agricultural_2012b}
+\bibinfo{author}{Thompson, P.B.}, \bibinfo{year}{2012}b.
+\newblock \bibinfo{title}{The {Agricultural} {Ethics} of {Biofuels}: {The}
+  {Food} vs. {Fuel} {Debate}}.
+\newblock \bibinfo{journal}{Agriculture} \bibinfo{volume}{2},
+  \bibinfo{pages}{339--358}.
+\newblock \URLprefix \url{https://www.mdpi.com/2077-0472/2/4/339},
+  \DOIprefix\doi{10.3390/agriculture2040339}. \bibinfo{note}{number: 4
+  Publisher: Multidisciplinary Digital Publishing Institute}.
+%Type = Article
+\bibitem[{Tomei and Helliwell(2016)}]{tomei_food_2016}
+\bibinfo{author}{Tomei, J.}, \bibinfo{author}{Helliwell, R.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Food versus fuel? {Going} beyond biofuels}.
+\newblock \bibinfo{journal}{Land Use Policy} \bibinfo{volume}{56},
+  \bibinfo{pages}{320--326}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0264837715003579},
+  \DOIprefix\doi{10.1016/j.landusepol.2015.11.015}.
+%Type = Inproceedings
+\bibitem[{Tran et~al.(2023)Tran, Nong, Verikios and
+  Martinez}]{tran2023development}
+\bibinfo{author}{Tran, T.}, \bibinfo{author}{Nong, D.},
+  \bibinfo{author}{Verikios, G.}, \bibinfo{author}{Martinez, R.M.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Development of a global economic-land use model
+  (gtem-aez) for analysis of climate change impact and agricultural
+  productivity}, in: \bibinfo{booktitle}{Presented during the 26th Annual
+  Conference on Global Economic Analysis (Bordeaux, France)},
+  \bibinfo{address}{Department of Agricultural Economics, Purdue University,
+  West Lafayette, IN}.
+\newblock \URLprefix
+  \url{https://www.gtap.agecon.purdue.edu/resources/res_display.asp?RecordID=6821}.
+%Type = Article
+\bibitem[{Tsigaris and Wood(2019)}]{tsigaris_potential_2019}
+\bibinfo{author}{Tsigaris, P.}, \bibinfo{author}{Wood, J.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{The potential impacts of climate change on capital in
+  the 21st century}.
+\newblock \bibinfo{journal}{Ecological Economics} \bibinfo{volume}{162},
+  \bibinfo{pages}{74--86}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S092180091831423X},
+  \DOIprefix\doi{https://doi.org/10.1016/j.ecolecon.2019.04.009}.
+%Type = Techreport
+\bibitem[{Tyner et~al.(2010)Tyner, Taheripour, Zhuang, Birur and
+  Baldos}]{Tyner2010GTAP}
+\bibinfo{author}{Tyner, W.E.}, \bibinfo{author}{Taheripour, F.},
+  \bibinfo{author}{Zhuang, Q.}, \bibinfo{author}{Birur, D.},
+  \bibinfo{author}{Baldos, U.L.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Land Use Changes and Consequent {CO2} Emissions Due
+  to {US} Corn Ethanol Production: A Comprehensive Analysis}.
+\newblock \bibinfo{type}{Technical Report}. Purdue University, Department of
+  Agricultural Economics. \bibinfo{address}{West Lafayette, Indiana}.
+\newblock \bibinfo{note}{GTAP Resource No. 3288}.
+%Type = Misc
+\bibitem[{UNFCCC(2015)}]{unfccc_2015}
+\bibinfo{author}{UNFCCC}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{{The} {Paris} {Agreement}}.
+\newblock
+  \bibinfo{howpublished}{https://unfccc.int/process-and-meetings/the-paris-agreement}.
+%Type = Misc
+\bibitem[{{United Nations}(2022)}]{un_2022}
+\bibinfo{author}{{United Nations}}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Assessing the State of the SEEA: 2022 Global
+  Assessment of Environmental-Economic Accounting}}.
+\newblock
+  \bibinfo{howpublished}{https://seea.un.org/news/assessing-state-seea-2022-global-assessment-environmental-economic-accounting\#:~:text=The\%20UN\%20Statistics\%20Division-\%20(UNSD,of\%20three\%20countries\%20from\%202021}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Misc
+\bibitem[{{United Nations}(2025a)}]{un_2025_sus_well_being}
+\bibinfo{author}{{United Nations}}, \bibinfo{year}{2025}a.
+\newblock \bibinfo{title}{{Measuring Sustainability of well-being. System of
+  National Accounts (SNA) 2025}}.
+\newblock
+  \bibinfo{howpublished}{https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/chapters.asp}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Misc
+\bibitem[{{United Nations}(2025b)}]{un_2025_nat_accounts_sus_well}
+\bibinfo{author}{{United Nations}}, \bibinfo{year}{2025}b.
+\newblock \bibinfo{title}{{National Accounts and Measures of well-being and
+  (environmental) sustainability. System of National Accounts (SNA) 2025 Final
+  Draft Chapter}}.
+\newblock
+  \bibinfo{howpublished}{https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/chapters.asp}.
+\newblock \bibinfo{note}{Accessed on: April 07, 2025}.
+%Type = Misc
+\bibitem[{{United States. Department of Transportation. Bureau of
+  Transportation
+  Statistics}(2019)}]{united_states_department_of_transportation_bureau_of_transportation_statistics_national_2019}
+\bibinfo{author}{{United States. Department of Transportation. Bureau of
+  Transportation Statistics}}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{National {Transportation} {Statistics} ({NTS})}.
+\newblock \URLprefix \url{https://tinyurl.com/rosapntlbtsNTS},
+  \DOIprefix\doi{10.21949/1503663}.
+%Type = Misc
+\bibitem[{{U.S. Bureau of Economic Analysis (BEA)}(2017)}]{bea_2017}
+\bibinfo{author}{{U.S. Bureau of Economic Analysis (BEA)}},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Use of commodities by industry - 402 industries}}.
+\newblock
+  \bibinfo{howpublished}{https://www.bea.gov/industry/input-output-accounts-data}.
+\newblock \bibinfo{note}{Accessed data on: April 01, 2024}.
+%Type = Misc
+\bibitem[{{US EIA}(2021)}]{eia_2021}
+\bibinfo{author}{{US EIA}}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{International Energy Outlook}}.
+\newblock
+  \bibinfo{howpublished}{https://www.eia.gov/outlooks/aeo/data/browser/\#/?id=1-IEO2021}.
+\newblock \bibinfo{note}{Accessed on October 16, 2024}.
+%Type = Misc
+\bibitem[{{US EIA}(2023)}]{eia_2023}
+\bibinfo{author}{{US EIA}}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Annual Energy Outlook 2023}}.
+\newblock
+  \bibinfo{howpublished}{https://www.eia.gov/outlooks/aeo/tables\_ref.php}.
+\newblock \bibinfo{note}{Accessed data on: October 16, 2024}.
+%Type = Misc
+\bibitem[{{US Environmental Protection Agency (US EPA)}(2024)}]{epa_2024}
+\bibinfo{author}{{US Environmental Protection Agency (US EPA)}},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Global Non-CO2 Greenhouse Gas Emission Projections
+  \& Mitigation Potential: 2015-2050}}.
+\newblock
+  \bibinfo{howpublished}{https://www.epa.gov/global-mitigation-non-co2-greenhouse-gases/global-non-co2-greenhouse-gas-emission-projections}.
+\newblock \bibinfo{note}{Accessed on: October 16th, 2024}.
+%Type = Misc
+\bibitem[{{USDA NASS}(2023)}]{usda_nass_2023}
+\bibinfo{author}{{USDA NASS}}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{2022 Census of Agriculture Volume 1, Chapter 2:
+  County Level}}.
+\newblock
+  \bibinfo{howpublished}{https://www.nass.usda.gov/Publications/AgCensus-/2022/Full\_Report/Volume\_1,\_Chapter\_2\_County\_Level/}.
+\newblock \bibinfo{note}{Accessed data on: October 16, 2024}.
+%Type = Techreport
+\bibitem[{{Van der Mensbrugghe}(2024)}]{vandermensbrugghe_2024}
+\bibinfo{author}{{Van der Mensbrugghe}, D.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{The Environmental Impact and Sustainability Applied
+  General Equilibrium (ENVISAGE) Model, Version 10.4}}.
+\newblock \bibinfo{type}{Technical Report}. {Global Trade Analysis Project
+  (GTAP) at Center for Global Trade Analysis, Purdue University}.
+\newblock \bibinfo{note}{Accessed at:
+  https://mygeohub.org/groups/gtap/envisage-docs}.
+%Type = Article
+\bibitem[{{Van Dijk} et~al.(2024){Van Dijk}, Goedegebure and
+  Nap}]{vandijk_2024}
+\bibinfo{author}{{Van Dijk}, M.}, \bibinfo{author}{Goedegebure, R.},
+  \bibinfo{author}{Nap, J.P.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Public acceptance of biomass for bioenergy: The need
+  for feedstock differentiation and communicating a waste utilization frame}.
+\newblock \bibinfo{journal}{Renewable and Sustainable Energy Reviews}
+  \bibinfo{volume}{202}, \bibinfo{pages}{114670}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S1364032124003964},
+  \DOIprefix\doi{https://doi.org/10.1016/j.rser.2024.114670}.
+%Type = Article
+\bibitem[{{Van Wyk} et~al.(2015){Van Wyk}, Saayman, Rossouw and
+  Saayman}]{SAJEMS593}
+\bibinfo{author}{{Van Wyk}, L.}, \bibinfo{author}{Saayman, M.},
+  \bibinfo{author}{Rossouw, R.}, \bibinfo{author}{Saayman, A.},
+  \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Regional economic impacts of events: A comparison of
+  methods}.
+\newblock \bibinfo{journal}{South African Journal of Economic and Management
+  Sciences} \bibinfo{volume}{18}, \bibinfo{pages}{155--176}.
+\newblock \URLprefix
+  \url{https://sajems.org/index.php/sajems/article/view/593},
+  \DOIprefix\doi{10.4102/sajems.v18i2.593}.
+%Type = Article
+\bibitem[{Viccaro et~al.(2022)Viccaro, Caniani, Masi, Romano and
+  Cozzi}]{viccaro_2022}
+\bibinfo{author}{Viccaro, M.}, \bibinfo{author}{Caniani, D.},
+  \bibinfo{author}{Masi, S.}, \bibinfo{author}{Romano, S.},
+  \bibinfo{author}{Cozzi, M.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Biofuels or not biofuels? The “Nexus Thinking”
+  in land suitability analysis for energy crops}}.
+\newblock \bibinfo{journal}{Renewable Energy} \bibinfo{volume}{187},
+  \bibinfo{pages}{1050--1064}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S0960148122001471},
+  \DOIprefix\doi{https://doi.org/10.1016/j.renene.2022.02.008}.
+%Type = Article
+\bibitem[{Villatoro~Flores et~al.(2016)Villatoro~Flores, Furubayashi and
+  Nakata}]{villatoro_flores_analysis_2016}
+\bibinfo{author}{Villatoro~Flores, H.F.}, \bibinfo{author}{Furubayashi, T.},
+  \bibinfo{author}{Nakata, T.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Analysis of {Trade}-offs {Between} {First}-generation
+  {Biofuels} and {Food} {Production} for {Japan} {Using} {CGE} {Modelling}}.
+\newblock \bibinfo{journal}{International Journal of Economic Policy Studies}
+  \bibinfo{volume}{11}, \bibinfo{pages}{1--24}.
+\newblock \URLprefix \url{https://doi.org/10.1007/BF03405763},
+  \DOIprefix\doi{10.1007/BF03405763}.
+%Type = Article
+\bibitem[{Villoria and Preckel(2017)}]{villoria_2017}
+\bibinfo{author}{Villoria, N.B.}, \bibinfo{author}{Preckel, P.V.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Gaussian Quadratures vs. Monte Carlo Experiments for
+  Systematic Sensitivity Analysis of Computable General Equilibrium Model
+  Results}}.
+\newblock \bibinfo{journal}{Economics Bulletin} \bibinfo{volume}{37},
+  \bibinfo{pages}{480--487}.
+\newblock \URLprefix
+  \url{https://ideas.repec.org/a/ebl/ecbull/eb-17-00008.html}.
+%Type = Article
+\bibitem[{Weersink(2018)}]{weersink_growing_2018}
+\bibinfo{author}{Weersink, A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{The {Growing} {Heterogeneity} in the {Farm} {Sector}
+  and {Its} {Implications}*}.
+\newblock \bibinfo{journal}{Canadian Journal of Agricultural Economics/Revue
+  canadienne d'agroeconomie} \bibinfo{volume}{66}, \bibinfo{pages}{27--41}.
+\newblock \URLprefix
+  \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/cjag.12163},
+  \DOIprefix\doi{10.1111/cjag.12163}. \bibinfo{note}{\_eprint:
+  https://onlinelibrary.wiley.com/doi/pdf/10.1111/cjag.12163}.
+%Type = Article
+\bibitem[{Winter and Kiehl(2022)}]{Winter_Kiehl_2022}
+\bibinfo{author}{Winter, D.}, \bibinfo{author}{Kiehl, M.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Estimating the economic impact of temperature
+  volatility} \URLprefix
+  \url{https://www.biee.org/wp-content/uploads/2023/09/92-Winter-D.pdf}.
+  \bibinfo{note}{oxford Economics}.
+%Type = Techreport
+\bibitem[{Woltjer et~al.(2014)Woltjer, Kuiper, Kavallari, van Meijl, Powell,
+  Rutten, Shutes and Tabeau}]{woltjer2014magnet}
+\bibinfo{author}{Woltjer, G.B.}, \bibinfo{author}{Kuiper, M.},
+  \bibinfo{author}{Kavallari, A.}, \bibinfo{author}{van Meijl, H.},
+  \bibinfo{author}{Powell, J.P.}, \bibinfo{author}{Rutten, M.M.},
+  \bibinfo{author}{Shutes, L.J.}, \bibinfo{author}{Tabeau, A.A.},
+  \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{The {MAGNET} Model: Module description}.
+\newblock \bibinfo{type}{Manual / LEI} \bibinfo{number}{14-57}. LEI Wageningen
+  UR. \bibinfo{address}{The Hague}.
+\newblock \URLprefix \url{https://edepot.wur.nl/310764}.
+%Type = Article
+\bibitem[{Wright(1936)}]{wright_1936}
+\bibinfo{author}{Wright, T.P.}, \bibinfo{year}{1936}.
+\newblock \bibinfo{title}{Factors affecting the cost of airplanes}.
+\newblock \bibinfo{journal}{Journal of the Aeronautical Sciences}
+  \bibinfo{volume}{3}, \bibinfo{pages}{122--128}.
+\newblock \URLprefix \url{https://doi.org/10.2514/8.155},
+  \DOIprefix\doi{10.2514/8.155},
+  \href{http://arxiv.org/abs/https://doi.org/10.2514/8.155}{\tt
+  arXiv:https://doi.org/10.2514/8.155}.
+%Type = Article
+\bibitem[{Young et~al.(2023)Young, McQueen, Charalambous, Foteinis, Hawrot,
+  Ojeda, Pilorgé, Andresen, Psarras, Renforth, Garcia and
+  Spek}]{young_cost_2023}
+\bibinfo{author}{Young, J.}, \bibinfo{author}{McQueen, N.},
+  \bibinfo{author}{Charalambous, C.}, \bibinfo{author}{Foteinis, S.},
+  \bibinfo{author}{Hawrot, O.}, \bibinfo{author}{Ojeda, M.},
+  \bibinfo{author}{Pilorgé, H.}, \bibinfo{author}{Andresen, J.},
+  \bibinfo{author}{Psarras, P.}, \bibinfo{author}{Renforth, P.},
+  \bibinfo{author}{Garcia, S.}, \bibinfo{author}{Spek, M.v.d.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{The cost of direct air capture and storage can be
+  reduced via strategic deployment but is unlikely to fall below stated cost
+  targets}.
+\newblock \bibinfo{journal}{One Earth} \bibinfo{volume}{6},
+  \bibinfo{pages}{899--917}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S2590332223003007},
+  \DOIprefix\doi{https://doi.org/10.1016/j.oneear.2023.06.004}.
+%Type = Article
+\bibitem[{Zhan et~al.(2021)Zhan, Shao, He and Shi}]{zhan_evolution_2021}
+\bibinfo{author}{Zhan, X.}, \bibinfo{author}{Shao, C.}, \bibinfo{author}{He,
+  R.}, \bibinfo{author}{Shi, R.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Evolution and {Efficiency} {Assessment} of
+  {Pesticide} and {Fertiliser} {Inputs} to {Cultivated} {Land} in {China}}.
+\newblock \bibinfo{journal}{International Journal of Environmental Research and
+  Public Health} \bibinfo{volume}{18}, \bibinfo{pages}{3771}.
+\newblock \URLprefix
+  \url{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8038477/},
+  \DOIprefix\doi{10.3390/ijerph18073771}.
+%Type = Article
+\bibitem[{Zhao et~al.(2020a)Zhao, Cai, Mischo and Ma}]{zhao_how_2020}
+\bibinfo{author}{Zhao, Q.}, \bibinfo{author}{Cai, X.}, \bibinfo{author}{Mischo,
+  W.}, \bibinfo{author}{Ma, L.}, \bibinfo{year}{2020}a.
+\newblock \bibinfo{title}{How do the research and public communities view
+  biofuel development?}
+\newblock \bibinfo{journal}{Renewable and Sustainable Energy Reviews}
+  \bibinfo{volume}{133}, \bibinfo{pages}{110265}.
+\newblock \URLprefix
+  \url{https://www.sciencedirect.com/science/article/pii/S1364032120305542},
+  \DOIprefix\doi{https://doi.org/10.1016/j.rser.2020.110265}.
+%Type = Article
+\bibitem[{Zhao et~al.(2020b)Zhao, van~der Mensbrugghe, Keeney and
+  Tyner}]{Zhao2020}
+\bibinfo{author}{Zhao, X.}, \bibinfo{author}{van~der Mensbrugghe, D.Y.},
+  \bibinfo{author}{Keeney, R.M.}, \bibinfo{author}{Tyner, W.E.},
+  \bibinfo{year}{2020}b.
+\newblock \bibinfo{title}{Improving the way land use change is handled in
+  economic models}.
+\newblock \bibinfo{journal}{Economic Modelling} \bibinfo{volume}{84},
+  \bibinfo{pages}{13--26}.
+\newblock \DOIprefix\doi{10.1016/j.econmod.2019.03.003}.
+%Type = Article
+\bibitem[{Zhu et~al.(2018)Zhu, Ghosh, Luo, Macaluso and
+  Rattray}]{zhu_revenue_2018}
+\bibinfo{author}{Zhu, Y.}, \bibinfo{author}{Ghosh, M.}, \bibinfo{author}{Luo,
+  D.}, \bibinfo{author}{Macaluso, N.}, \bibinfo{author}{Rattray, J.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Revenue recycling and cost effective ghg abatement:
+  an exploratory analysis using a global multi-sector multi-region cge model}.
+\newblock \bibinfo{journal}{Climate Change Economics} \bibinfo{volume}{09},
+  \bibinfo{pages}{1840009}.
+\newblock \URLprefix
+  \url{https://www.worldscientific.com/doi/abs/10.1142/S2010007818400092},
+  \DOIprefix\doi{10.1142/S2010007818400092}. \bibinfo{note}{publisher: World
+  Scientific Publishing Co.}
+
+\end{thebibliography}

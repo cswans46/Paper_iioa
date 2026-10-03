@@ -1,0 +1,479 @@
+---
+output:
+  latex_document: default
+  # pdf_document: default
+---
+
+```{r Library Install, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+# install.packages('waterfalls')
+# install.packages('ggalluvial')
+# install.packages('stargazer')
+# install.packages('ggplot2')
+# install.packages('readxl')
+# install.packages('dplyr')
+# install.packages('tidyr')
+# install.packages('tidyverse')
+# install.packages('RColorBrewer')
+# install.packages('reshape2')
+# install.packages("rmarkdown")
+# install.packages("tseries")
+```
+
+```{r Library Load, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+library(rmarkdown)
+library(ggplot2)
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+library(RColorBrewer)
+library(reshape2)
+library(waterfalls)
+library(ggalluvial)
+library(stargazer)
+library(tseries)
+```
+
+```{r Data Load, include=FALSE}
+rm(list = ls())
+getwd()
+setwd("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation")
+
+Data <- read_excel("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation/Master_climmod.xlsx", 
+                      sheet = "Master_trunc")
+Data[["Country"]] <- gsub(" ","",Data[["Country"]])
+
+Data <- na.omit(Data[,-12])
+Countries <- unique(Data[["Country"]])
+Years <- unique(Data[["Year"]])
+```
+
+```{r Capital Stock (Logged), include=FALSE}
+# ============================================================
+# Temperature response models
+#
+# Dependent variables:
+#   capitalstockmach
+#   capitalstocktrans
+#   capitalstockother
+#   labourproductivity
+#   etc.
+#
+# Specification:
+#
+#   log(Y_t) - log(Y_1)
+#       ~ temperature anomaly
+#       + temperature anomaly squared
+#       + time trend
+#       - 0
+#
+# No additional controls
+# No first differencing
+# ============================================================
+types <- c(
+  "capitalstockstruct",
+  "capitalstockmach",
+  "capitalstocktrans",
+  "capitalstockother",
+  "labourproductivity"
+)
+
+# ------------------------------------------------------------
+# Results storage
+# ------------------------------------------------------------
+
+Results <- list()
+
+
+# ------------------------------------------------------------
+# Loop over dependent-variable types
+# ------------------------------------------------------------
+
+for (type in types) {
+
+  # ----------------------------------------------------------
+  # Storage for this type
+  # ----------------------------------------------------------
+
+  type_models <- vector("list", length(Countries))
+
+  type_linear <- numeric(length(Countries))
+  type_quadratic <- numeric(length(Countries))
+
+  type_linear_se <- numeric(length(Countries))
+  type_quadratic_se <- numeric(length(Countries))
+
+  type_linear_p <- numeric(length(Countries))
+  type_quadratic_p <- numeric(length(Countries))
+
+
+  # ----------------------------------------------------------
+  # Loop over countries
+  # ----------------------------------------------------------
+
+  for (j in seq_along(Countries)) {
+
+    i <- Countries[j]
+
+    TempData <- subset(Data, Country == i)
+
+
+    # --------------------------------------------------------
+    # Construct temperature anomalies
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+
+      mutate(
+        ATminT0 =
+          averagetemp - averagetemp[1],
+
+        ATminT02 =
+          ATminT0^2
+      )
+
+
+    # --------------------------------------------------------
+    # Construct logged dependent-variable anomaly
+    #
+    # Example:
+    #
+    # type = "capitalstockmach"
+    #
+    # gives:
+    #
+    # log(capitalstockmach) -
+    # log(capitalstockmach[1])
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+
+      mutate(
+        ltype =
+          log(.data[[type]]) -
+          log(.data[[type]][1])
+      )
+
+
+    # --------------------------------------------------------
+    # Remove infinite observations
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      filter_all(all_vars(!is.infinite(.)))
+
+
+    # --------------------------------------------------------
+    # Construct time trend
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      mutate(
+        time_trend = Year - min(Year)
+      )
+
+
+    # --------------------------------------------------------
+    # Estimate model
+    #
+    # No controls.
+    # No first differencing.
+    #
+    # The time trend captures systematic changes in the
+    # dependent variable over time.
+    # --------------------------------------------------------
+
+    lmodel <- lm(
+      ltype ~
+        ATminT0 +
+        ATminT02 +
+        time_trend +
+        0,
+      data = TempData
+    )
+
+
+    # --------------------------------------------------------
+    # Store model
+    # --------------------------------------------------------
+
+    type_models[[j]] <- lmodel
+
+
+    # --------------------------------------------------------
+    # Extract coefficient table
+    # --------------------------------------------------------
+
+    coefs <- coef(summary(lmodel))
+
+
+    # --------------------------------------------------------
+    # Temperature coefficients
+    # --------------------------------------------------------
+
+    type_linear[j] <-
+      coefs["ATminT0", "Estimate"]
+
+    type_quadratic[j] <-
+      coefs["ATminT02", "Estimate"]
+
+
+    # --------------------------------------------------------
+    # Standard errors
+    # --------------------------------------------------------
+
+    type_linear_se[j] <-
+      coefs["ATminT0", "Std. Error"]
+
+    type_quadratic_se[j] <-
+      coefs["ATminT02", "Std. Error"]
+
+
+    # --------------------------------------------------------
+    # P-values
+    # --------------------------------------------------------
+
+    type_linear_p[j] <-
+      coefs["ATminT0", "Pr(>|t|)"]
+
+    type_quadratic_p[j] <-
+      coefs["ATminT02", "Pr(>|t|)"]
+  }
+
+
+  # ----------------------------------------------------------
+  # Store results for this dependent-variable type
+  # ----------------------------------------------------------
+
+  Results[[type]] <- list(
+
+    models = type_models,
+
+    LR_linear = type_linear,
+
+    LR_quadratic = type_quadratic,
+
+    LR_linear_se = type_linear_se,
+
+    LR_quadratic_se = type_quadratic_se,
+
+    LR_linear_p = type_linear_p,
+
+    LR_quadratic_p = type_quadratic_p
+  )
+}
+
+```
+
+```{r CSTablesOther1, results='asis', echo=FALSE}
+
+# ------------------------------------------------------------
+# Generate long-run coefficient tables
+# ------------------------------------------------------------
+
+for (modeltype in names(Results)) {
+
+  R <- Results[[modeltype]]
+
+  # ----------------------------------------------------------
+  # Helper function for significance stars
+  # ----------------------------------------------------------
+
+  stars <- function(p) {
+    ifelse(
+      is.na(p),
+      "",
+      ifelse(p < 0.01, "***",
+             ifelse(p < 0.05, "**",
+                    ifelse(p < 0.10, "*", "")))
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Helper function for formatting coefficients
+  # ----------------------------------------------------------
+
+  fmt_coef <- function(x, p) {
+    ifelse(
+      is.na(x),
+      "",
+      paste0(
+        sprintf("%.4f", x),
+        stars(p)
+      )
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Format standard errors
+  # ----------------------------------------------------------
+
+  fmt_se <- function(x) {
+    ifelse(
+      is.na(x),
+      "",
+      paste0("(", sprintf("%.4f", x), ")")
+    )
+  }
+
+
+  # ----------------------------------------------------------
+  # Begin LaTeX table
+  # ----------------------------------------------------------
+
+  cat("\\begin{table}[!htbp] \\centering\n")
+
+  cat(
+    paste0(
+      "\\caption{Long-Run ",
+      modeltype,
+      " Response to Temperature}\n"
+    )
+  )
+
+  cat(
+    paste0(
+      "\\begin{tabular}{l",
+      paste(rep("c", length(Countries)), collapse = ""),
+      "}\n"
+    )
+  )
+
+  cat("\\hline\n")
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Country names
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(Countries, collapse = " & "),
+      " \\\\\n"
+    )
+  )
+
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Linear coefficient
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "Temperature anomaly & ",
+      paste(
+        fmt_coef(
+          R$LR_linear,
+          R$LR_linear_p
+        ),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Linear standard errors
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(
+        fmt_se(R$LR_linear_se),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Quadratic coefficient
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "Temperature anomaly squared & ",
+      paste(
+        fmt_coef(
+          R$LR_quadratic,
+          R$LR_quadratic_p
+        ),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Quadratic standard errors
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      " & ",
+      paste(
+        fmt_se(R$LR_quadratic_se),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Observations
+  # ----------------------------------------------------------
+
+  cat("\\hline\n")
+
+  cat(
+    paste0(
+      "Observations & ",
+      paste(
+        sapply(R$models, nobs),
+        collapse = " & "
+      ),
+      " \\\\\n"
+    )
+  )
+
+  cat("\\hline\n")
+  cat("\\hline\n")
+
+
+  # ----------------------------------------------------------
+  # Table note
+  # ----------------------------------------------------------
+
+  cat(
+    paste0(
+      "\\multicolumn{",
+      length(Countries) + 1,
+      "}{l}{\\textit{Note:} Standard errors in parentheses. ",
+      "$^{*}$p$<$0.1; ",
+      "$^{**}$p$<$0.05; ",
+      "$^{***}$p$<$0.01.} \\\\\n"
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Close table
+  # ----------------------------------------------------------
+
+  cat("\\end{tabular}\n")
+  cat("\\end{table}\n\n")
+}
+```

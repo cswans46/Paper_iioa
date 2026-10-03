@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Hierarchical (Partial-Pooling) Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients Hierarchical}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & 0.196 & -0.005 & -0.441 & 0.279 & -0.086 & 0.135 & 0.019 & -0.001 & 0.019 \\
+Fuel & 0.004 & 0.044 & -0.458 & -0.210 & 0.181 & -0.064 & -0.056 & -0.068 & 0.099 \\
+Chemical & -0.064 & -0.002 & -0.044 & -0.127 & -0.062 & -0.042 & 0.081 & 0.036 & 0.071 \\
+Seed & -0.154 & -0.095 & 0.628 & -0.015 & 0.188 & -0.124 & -0.126 & -0.022 & -0.114 \\
+Fertiliser & -0.063 & 0.037 & 0.013 & 0.001 & 0.127 & -0.014 & -0.013 & -0.022 & -0.009 \\
+Capital & 0.119 & -0.024 & 0.318 & 0.010 & -0.351 & 0.062 & 0.040 & 0.101 & -0.071 \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

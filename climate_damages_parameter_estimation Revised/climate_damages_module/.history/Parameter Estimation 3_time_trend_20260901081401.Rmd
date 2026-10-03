@@ -1,0 +1,405 @@
+---
+output:
+  latex_document: default
+  # pdf_document: default
+---
+
+```{r Library Install, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+# install.packages('waterfalls')
+# install.packages('ggalluvial')
+# install.packages('stargazer')
+# install.packages('ggplot2')
+# install.packages('readxl')
+# install.packages('dplyr')
+# install.packages('tidyr')
+# install.packages('tidyverse')
+# install.packages('RColorBrewer')
+# install.packages('reshape2')
+# install.packages("rmarkdown")
+# install.packages("tseries")
+```
+
+```{r Library Load, include=FALSE}
+options(repos=c(CRAN="https://cran.r-project.org"))
+library(rmarkdown)
+library(ggplot2)
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+library(RColorBrewer)
+library(reshape2)
+library(waterfalls)
+library(ggalluvial)
+library(stargazer)
+library(tseries)
+```
+
+```{r Data Load, include=FALSE}
+rm(list = ls())
+getwd()
+setwd("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation")
+
+Data <- read_excel("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation/Master_climmod.xlsx", 
+                      sheet = "Master_trunc")
+Data[["Country"]] <- gsub(" ","",Data[["Country"]])
+
+Data <- na.omit(Data[,-12])
+Countries <- unique(Data[["Country"]])
+Years <- unique(Data[["Year"]])
+```
+
+```{r Capital Stock (Logged), include=FALSE}
+# ============================================================
+# Temperature response models
+#
+# Dependent variables:
+#   capitalstockmach
+#   capitalstocktrans
+#   capitalstockother
+#   labourproductivity
+#   etc.
+#
+# Specification:
+#
+#   log(Y_t) - log(Y_1)
+#       ~ temperature anomaly
+#       + temperature anomaly squared
+#       + time trend
+#       + lagged dependent variable (t-1)
+#       + lagged dependent variable (t-2)
+#       - 0
+#
+# No additional controls
+# No first differencing
+# ============================================================
+
+types <- c(
+  "capitalstockstruct",
+  "capitalstockmach",
+  "capitalstocktrans",
+  "capitalstockother",
+  "LabourProductivity"
+)
+
+
+# ------------------------------------------------------------
+# Results storage
+# ------------------------------------------------------------
+
+Results <- list()
+
+
+# ------------------------------------------------------------
+# Loop over dependent-variable types
+# ------------------------------------------------------------
+
+for (type in types) {
+
+  # ----------------------------------------------------------
+  # Storage for this type
+  # ----------------------------------------------------------
+
+  type_models <- vector("list", length(Countries))
+
+  type_linear <- numeric(length(Countries))
+  type_quadratic <- numeric(length(Countries))
+
+  type_linear_se <- numeric(length(Countries))
+  type_quadratic_se <- numeric(length(Countries))
+
+  type_linear_p <- numeric(length(Countries))
+  type_quadratic_p <- numeric(length(Countries))
+
+
+  # ----------------------------------------------------------
+  # Loop over countries
+  # ----------------------------------------------------------
+
+  for (j in seq_along(Countries)) {
+
+    i <- Countries[j]
+
+    TempData <- subset(Data, Country == i)
+
+
+    # --------------------------------------------------------
+    # Construct temperature anomalies
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+
+      mutate(
+        ATminT0 =
+          averagetemp - averagetemp[1],
+
+        ATminT02 =
+          ATminT0^2
+      )
+
+
+    # --------------------------------------------------------
+    # Construct logged dependent-variable anomaly
+    #
+    # Example:
+    #
+    # type = "capitalstockmach"
+    #
+    # gives:
+    #
+    # log(capitalstockmach) -
+    # log(capitalstockmach[1])
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+
+      mutate(
+        ltype =
+          log(.data[[type]]) -
+          log(.data[[type]][1])
+      )
+
+
+    # --------------------------------------------------------
+    # Remove infinite observations
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      filter_all(all_vars(!is.infinite(.)))
+
+
+    # --------------------------------------------------------
+    # Construct time trend
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      mutate(
+        time_trend = Year - min(Year)
+      )
+
+
+    # --------------------------------------------------------
+    # Construct two lagged dependent variables
+    #
+    # ltype_lag1 = ltype_(t-1)
+    # ltype_lag2 = ltype_(t-2)
+    # --------------------------------------------------------
+
+    TempData <- TempData %>%
+      arrange(Year) %>%
+      mutate(
+        ltype_lag1 = lag(ltype, 1),
+        ltype_lag2 = lag(ltype, 2)
+      )
+
+
+    # --------------------------------------------------------
+    # Estimate model
+    #
+    # No controls.
+    # No first differencing.
+    #
+    # Includes:
+    #   - temperature anomaly
+    #   - temperature anomaly squared
+    #   - time trend
+    #   - two lagged dependent variables
+    # --------------------------------------------------------
+
+    lmodel <- lm(
+      ltype ~
+        ATminT0 +
+        ATminT02 +
+        time_trend +
+        ltype_lag1 +
+        ltype_lag2 +
+        0,
+      data = TempData
+    )
+
+
+    # --------------------------------------------------------
+    # Store model
+    # --------------------------------------------------------
+
+    type_models[[j]] <- lmodel
+
+
+    # --------------------------------------------------------
+    # Extract coefficient table
+    # --------------------------------------------------------
+
+    coefs <- coef(summary(lmodel))
+
+
+    # --------------------------------------------------------
+    # Temperature coefficients
+    # --------------------------------------------------------
+
+    type_linear[j] <-
+      coefs["ATminT0", "Estimate"]
+
+    type_quadratic[j] <-
+      coefs["ATminT02", "Estimate"]
+
+
+    # --------------------------------------------------------
+    # Standard errors
+    # --------------------------------------------------------
+
+    type_linear_se[j] <-
+      coefs["ATminT0", "Std. Error"]
+
+    type_quadratic_se[j] <-
+      coefs["ATminT02", "Std. Error"]
+
+
+    # --------------------------------------------------------
+    # P-values
+    # --------------------------------------------------------
+
+    type_linear_p[j] <-
+      coefs["ATminT0", "Pr(>|t|)"]
+
+    type_quadratic_p[j] <-
+      coefs["ATminT02", "Pr(>|t|)"]
+  }
+
+
+  # ----------------------------------------------------------
+  # Store results for this dependent-variable type
+  # ----------------------------------------------------------
+
+    Results[[type]] <- list(
+    
+    models = type_models,
+
+    LR_linear = type_linear,
+    LR_quadratic = type_quadratic,
+
+    LR_linear_se = type_linear_se,
+    LR_quadratic_se = type_quadratic_se,
+
+    LR_linear_p = type_linear_p,
+    LR_quadratic_p = type_quadratic_p,
+
+    Lag1 = type_lag1,
+    Lag2 = type_lag2,
+
+    Time_Trend = type_time_trend
+  )
+}
+
+```
+
+```{r CSTablesOther1, results='asis', echo=FALSE}
+# ============================================================
+# Generate temperature-response tables
+# ============================================================
+
+for (type in names(Results)) {
+
+  R <- Results[[type]]
+
+
+  # ----------------------------------------------------------
+  # Construct coefficient, SE, and p-value lists
+  # ----------------------------------------------------------
+
+  LR_coef <- lapply(seq_along(R$models), function(j) {
+    c(
+      ATminT0  = R$LR_linear[j],
+      ATminT02 = R$LR_quadratic[j]
+    )
+  })
+
+
+  LR_se <- lapply(seq_along(R$models), function(j) {
+    c(
+      ATminT0  = R$LR_linear_se[j],
+      ATminT02 = R$LR_quadratic_se[j]
+    )
+  })
+
+
+  LR_p <- lapply(seq_along(R$models), function(j) {
+    c(
+      ATminT0  = R$LR_linear_p[j],
+      ATminT02 = R$LR_quadratic_p[j]
+    )
+  })
+
+
+  # ----------------------------------------------------------
+  # Generate stargazer table
+  # ----------------------------------------------------------
+
+  table_output <- capture.output(
+    stargazer(
+      R$models,
+
+      type = "latex",
+
+      title = paste(
+        "Response of",
+        type,
+        "to Temperature"
+      ),
+
+      column.labels = Countries,
+
+      # ------------------------------------------------------
+      # Keep ONLY the two temperature coefficients
+      # ------------------------------------------------------
+
+      keep = c(
+        "ATminT0",
+        "ATminT02"
+      ),
+
+      # ------------------------------------------------------
+      # Supply the temperature coefficients we calculated
+      # ------------------------------------------------------
+
+      coef = LR_coef,
+
+      se = LR_se,
+
+      p = LR_p,
+
+      omit.stat = c(
+        "f",
+        "ser",
+        "rsq",
+        "adj.rsq"
+      ),
+
+      dep.var.labels = paste(
+        "Logged",
+        type,
+        "anomaly"
+      ),
+
+      covariate.labels = c(
+        "Temperature anomaly",
+        "Temperature anomaly squared"
+      )
+    )
+  )
+
+
+  # ----------------------------------------------------------
+  # Print LaTeX
+  # ----------------------------------------------------------
+
+  cat(
+    paste(table_output, collapse = "\n"),
+    "\n\n"
+  )
+
+  cat(
+    "\\begin{center}\\end{center}\n\n"
+  )
+}
+```

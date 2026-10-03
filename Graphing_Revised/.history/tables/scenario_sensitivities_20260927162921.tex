@@ -1,0 +1,40 @@
+\begin{table}[!htbp]
+\centering
+\caption{Scenarios, sensitivities, and nomenclature used in results and discussion.}
+\label{tab:scen_sensitivities}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{tabularx}{\columnwidth}{X c c c l c c c}
+\hline\hline
+Name & Climate & Ag Disagg & Stoch & Tech & EV & Land & PA \\
+\hline\hline
+
+No PA Base & N & Y & Y & -- & N & N & N \\
+PA Base & N & Y & Y & -- & N & N & Y \\
+PA ADVT & N & Y & N & ADVT & N & N & Y \\
+
+No PA CLIM & Y & Y & Y & -- & N & N & N \\
+PA CLIM & Y & Y & Y & -- & N & N & Y \\
+PA CLIM ADVT & Y & Y & N & ADVT & N & N & Y \\
+
+No PA EV & N & Y & N & -- & Y & N & N \\
+PA EV & N & Y & N & -- & Y & N & Y \\
+No PA CLIM EV & Y & Y & N & -- & Y & N & N \\
+PA CLIM EV & Y & Y & N & -- & Y & N & Y \\
+
+No PA Land & N & Y & N & -- & N & Y & N \\
+PA Land & N & Y & N & -- & N & Y & Y \\
+
+\hline\hline
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize
+\textit{Notes:} Graph labels abbreviate CLIMDAM as CLIM, DAC CCS ADVT as ADVT, and EVs BB as EV. All scenarios use agricultural disaggregation (CAA). Five stochastic realizations are available for Base and CLIM, with and without PA; Stoch=Y indicates that realization bands are available. ADVT and CLIM ADVT occur only in PA runs; deviation tables compare them to the corresponding no-ADVT Base and CLIM baselines. Land labels refer to the NZ\_2050\_CAA\_stoch scenario family; this is the land sensitivity, not a stochastic-realization flag.
+\end{minipage}
+}
+\end{table}

@@ -1,0 +1,159 @@
+% !TeX root = ../main_article_sample.tex
+% \section{Appendix B: Set and Parameter Definitions}
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+         Sets & Description  \\
+         \hline\hline
+         g & Commodities and final goods \\
+         i & Commodity-producing sectors \\
+         (r,s) & Regions \\
+         e & Energy goods \\
+         et & Electricity Generating Technologies \\
+         fe & Fossil Energy including coal, oil, and gas\\
+         feoth & Fossil Energy and electricity, process, and CCS \\
+         ggas & GHG emissions including CO2, N2O, CH4, Fluorinated Gas, and GHG \\
+         nco2 & Non-CO2 gases \\
+         nco2src & Emitted source of nco2 gases \\
+         val & value of emissions costs\\
+         RES & Exhaustible energy resources: coal, crude oil, and gas\\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Sets}
+    \label{tab:MSMR Sets}
+\end{table}
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+        $Y_{gr}$ & Production of good g in region r. \\
+        $M_{gr}$ & Material composite for g in region r. \\
+        $IM_{ir}$ & Aggregate imports for commodity i in region r. \\
+        $KL_{gr}$ & Value-added composite for g in region r. \\
+        $AE_{gr}$ & Energy composite for g in region r. \\
+        $A_{ir}$ & Armington (1969) aggregate for i in region r. \\
+        $Z_{nco2,n co2src,val,g,r}$ & Process related non-CO2 emissions by gas, source, and cost for g in r. \\
+        [0.5ex]
+        \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Quantity Variables}
+    \label{tab:MSMR Variables}
+\end{table} 
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $\bar{L}_{r}$ & Aggregate endowment of labour in region r. \\
+         $\bar{K}_{r}$ & Aggregate endowment of capital in region r. \\
+         $\bar{I}_{r}$ & Aggregate endowment of capital investment in region r. \\
+         $\bar{G}_{r}$ & Aggregate endowment of government expenditure in region r. \\
+         $\bar{Q}_{gr}$ & Aggregate endowment of exhaustible fossil fuel resources ($g\in RES$) in region r. \\
+         $T_{r}$ & Net lump sum tax revenue in region r. \\
+         $\bar{B}_{r}$ & Initial balance of payments in region r. \\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Endowment Quantities}
+    \label{tab:MSMR Endowments}
+\end{table} 
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $p_{gr}$ & Price of composite item g in region r. \\
+         $p_{gr}^Y$ & Price of item g in region r. \\
+         $p_{gr}^Q$ & Rent to exhaustible fossil fuel resource ($g\in RES$) in r. \\
+         $p_{gr}^M$ & Price of material composite for g in r. \\
+         $p_{gr}^E$ & Price of energy composite for g in r. \\
+         $p_{gr}^K$ & Price of capital for g in r.\\
+         $p_{r}^L$ & Price of labour in region r.\\
+         $p_{gr}^KL$ & Price of value-added composite for g in region r.\\
+         $p_{ir}^IM$ & Price of import composite for i in region r.\\
+         $p_{ir}^A$ & Price of Armington composite good i in region r.\\
+         $p_{r}^CO_2$ & Price of carbon emissions in region r.\\
+         $p_{r}^NCO_2$ & Price of non-carbon emissions in region r.\\
+         $p_{r}^{GHG}$ & Value of GHG in r. \\
+         $pz_{nco2,nco2rc,g,r}$ & Process-related non-CO2 value for nco2, for nco2src, for g in r \\
+        [0.5ex]
+     \hline\hline
+        \end{tabularx}
+    \caption{EC-MSMR prices or complementarity (costate) variables}
+    \label{tab:MSMR complementarity vars}
+\end{table}
+
+\input{regions.tex}
+
+\begin{table}[!h]
+    \centering
+    \begin{tabularx}{\columnwidth}{l X}
+    \hline\hline
+        Parameters & Description  \\
+        \hline\hline
+         $mur_{nco2,nco2src,val,g,r}$ &  Process-related premium for non-co2 abatement. \\
+         $\beta_{nco2,nco2src,val,g,r}$ & Abatement fraction at each cost for each source. \\
+         $a^{PNCO2}_{nco2,nco2src,g,r}$ & Non-CO2 emission coefficient.\\
+         $a^{CO2}_{i,g,r}$ & CO2 emission coefficient.\\
+         $a^{FNCO2}_{i,g,r}$ & Non-CO2 emission coefficient for fuel.\\
+         $\theta^{M}_{gr}$ & Cost share of material composite.\\
+         $\theta^{RES}_{igr}$ & Cost share of exhaustible energy resources.\\
+         $\theta^{M}_{isr}$ & Cost share of exports in import composite.\\
+         $\theta^{A}_{ir}$ & Cost share of dom. output in the Armington (1969) composite.\\
+         $\theta^{Q}_{ir}$ & Cost share of exhaust. e resources in exhaust. fossil production.\\
+         $\theta^{fe}_{igr}$ & Cost share of fossil fuel in the e composite.\\
+         $\theta^{ele}_{igr}$ & Cost share of electricity in the e composite.\\
+         $\theta^{MN}_{igr}$ & Cost share of material in the material composite.\\
+         $\theta^{E}_{gr}$ & Cost share of e composite.\\
+         $\theta^{K}_{gr}$ & Cost share of capital.\\
+         $\theta^{L}_{gr}$ & Cost share of labour.\\
+         $\theta^{A}_{ir}$ & Cost share of Armington (1969) domestic production.\\
+         $\sigma_{gr}^{KLEM}$ & Sub. elasticity between KLE inputs and material composite.\\
+         $\sigma_{gr}^{M}$ & Sub. elasticity between materials in e comp.\\
+         $\sigma_{gr}^{KLE}$ & Sub. elasticity between KL inputs and e comp.\\
+         $\sigma_{gr}^{KL}$ & Sub. elasticity between KL inputs.\\
+         $\sigma_{gr}^{E}$ & Sub. elasticity between e inputs within the energy comp.\\
+         $\sigma_{gr}^{Q}$ & Sub. elasticity between RES and input comp. in exhaust. e prod.\\
+         $\sigma_{ir}^{IM}$ & Sub. elasticity between imports from r with the import comp.\\
+         $\sigma_{ir}^{A}$ & Sub. elasticity between imported and dom. inputs to Arm. prod.\\[0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{EC-MSMR Parameters}
+    \label{tab:MSMR Parameters}
+\end{table}
+\begin{table}[!htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{l r l}
+    \hline\hline
+         Region & Initial Market Share ($\psi_r$) & Reference\\
+         \hline\hline
+         CAN & 0.1874 & \citep{statscan_2022}\\
+         USA & 0.119 & \citep{usda_nass_2023}\\
+         EUR & 0.21 & \citep{fiocco_2023}\\
+         BRA & 0.27 & \citep{fiocco_2023}\\
+         [0.5ex]
+         \hline\hline
+    \end{tabularx}
+    \caption{Initial Market Share of PA technologies by specific region.}
+    \label{tab:Market Share}
+\end{table}
+\input{ccs.tex}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{Markov.drawio.png}
+    \caption{Five-state trinomial lattice Markov chain on linear grid of agricultural TFP.}
+    \label{fig:Markov}
+\end{figure}
+
+% \input{Set Definitions/g_tec_et.tex}
+
+

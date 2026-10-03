@@ -1,0 +1,294 @@
+---
+title: "Precag Parameter Estimation"
+author: "Carl Swanson"
+date: "2024-11-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos=c(CRAN="https://cran.r-project.org"))
+library(ggplot2)
+library(ggpubr)
+library(forecast)
+library(rmarkdown)
+library(readxl)
+library(dplyr)
+library(data.table)
+library(pracma)
+library(stats)
+library(EDISON)
+library(stargazer)
+library(knitr)
+library(sjPlot)
+library(sjmisc)
+library(margins)
+library(effects)
+library(utils)
+library(lfe)
+```
+
+```{r Data in, include=FALSE}
+precag <- read_excel("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/Master.xlsx", sheet="Sheet1")
+```
+
+```{r Data Visualisation, include=FALSE}
+## Aggregate production and expenses
+hist(precag$`Aggregate Production`)
+hist(precag$`Hired Farm Labour`)
+hist(precag$`Value of Machinery (1000$)`)
+hist(precag$`Chemical Expenses`)
+hist(precag$`Interest (1000$)`)
+hist(precag$`Depreciation (1000$)`)
+hist(precag$`Seeds`)
+hist(precag$`Oil & Gas`)
+hist(precag$`Fertiliser Expenses`)
+
+precag$lnagprod <- log(precag$`Aggregate Production`)
+precag$lnlabex <- log(precag$`Hired Farm Labour`)
+precag$lncapex <- log(precag$`Value of Machinery (1000$)`)
+precag$lndepex <- log(precag$`Depreciation (1000$)`)
+precag$lndepex[!is.finite(precag$lndepex)] <- 0 
+precag$lnintex <- log(precag$`Interest (1000$)`)
+precag$lnintex[!is.finite(precag$lnintex)] <- 0 
+precag$lnchemex <- log(precag$`Chemical Expenses`)
+precag$lnagrex <- log(precag$`Seeds`)
+precag$OGex <- log(precag$`Oil & Gas`)
+precag$lnPA <- log(precag$`PA usage`)
+precag$lnfertex <- log(precag$`Fertiliser Expenses`)
+precag$lnfertex[!is.finite(precag$lnfertex)] <- 0 
+hist(precag$lnagprod)
+hist(precag$lnlabex)
+hist(precag$lncapex)
+hist(precag$lnchemex)
+hist(precag$lnagrex)
+hist(precag$`PA usage`)
+hist(precag$OGex)
+hist(precag$lnfertex)
+
+## Grain production
+precag$groprod <- precag$`Grains, oilseeds, dry beans, dry peas` + precag$Corn + precag$Soybeans + precag$`Other grains, oilseeds, dry beans, production`
+hist(precag$groprod)
+
+precag$lngroprod <- log(precag$groprod)
+
+## Plant based fibres production
+precag$pfbprod <- precag$`Cotton and cottonseed production`
+hist(precag$pfbprod)
+precag$lnpfbprod <- log(precag$pfbprod)
+precag$lnpfbprod[!is.finite(precag$lnpfbprod)] <- 0 
+
+## Wheat Production
+precag$whtprod <- precag$Wheat
+hist(precag$whtprod)
+precag$lnwhtprod <- log(precag$whtprod)
+precag$lnwhtprod[!is.finite(precag$lnwhtprod)] <- 0 
+
+## Vegetables and Fruits Production
+precag$v_fprod <- precag$`Vegetables, melons, potatoes, and sweet potatotes production` + precag$`Fruits and Nuts production`
+hist(precag$v_fprod)
+precag$lnv_fprod <- log(precag$v_fprod)
+precag$lnv_fprod[!is.finite(precag$lnv_fprod)] <- 0 
+
+## Other Crop Production
+#+ precag$`Sunflower Production`
+precag$ocrprod <- precag$`Other Crops nec production`
+hist(precag$ocrprod)
+precag$lnocrprod <- log(precag$ocrprod)
+precag$lnocrprod[!is.finite(precag$lnocrprod)] <- 0 
+
+## Oilseed Production
+precag$osdprod <- precag$`Grains, oilseeds, dry beans, dry peas` + precag$`Other grains, oilseeds, dry beans, production`
+hist(precag$osdprod)
+
+precag$lnosdprod <- log(precag$osdprod)
+precag$lnosdprod[!is.finite(precag$lnosdprod)] <- 0 
+
+## Rice Production
+precag$pdrprod <- precag$`Rice production`
+hist(precag$osdprod)
+
+precag$lnpdrprod <- log(precag$pdrprod)
+precag$lnpdrprod[!is.finite(precag$lnpdrprod)] <- 0 
+
+## Sugarcrop production
+precag$c_bprod <- precag$Corn + precag$Soybeans
+hist(precag$osdprod)
+
+precag$lnc_bprod <- log(precag$c_bprod)
+precag$lnc_bprod[!is.finite(precag$lnc_bprod)] <- 0 
+
+precag$lnintex <- 0
+precag$lndepex <- 0
+precag$lncapex <- log(precag$`Value of Machinery (1000$)` + precag$`Depreciation (1000$)` + precag$`Interest (1000$)`)
+precag$lncapex[!is.finite(precag$lnlncapex)] <- 0 
+
+precag$lnlabexlnPA <- precag$lnPA *precag$lnlabex
+precag$lnOGexlnPA <- precag$lnPA *precag$OGex
+precag$lnfertexlnPA <- precag$lnPA*precag$lnfertex
+precag$lnchemexlnPA <- precag$lnPA *precag$lnchemex
+precag$lnagrexlnPA <- precag$lnPA *precag$lnagrex
+precag$lncapexlnPA <- precag$lnPA*precag$lncapex
+
+precag$lnavfarminc <- log(precag$`Average Farm income`)
+precag$lnriceacres <- log(precag$`Rice Acres`)
+precag$lnownedlandacres <- log(precag$`Owned Land Acres`)
+precag$lncornacres <- log(precag$`Corn Acres`)
+precag$lnsoyacres <- log(precag$`Soybeans Acres`)
+precag$lnsoracres <- log(precag$`Sorghum Acres`)
+precag$lnoatacres <- log(precag$`Oats Acres`)
+precag$lnwhtacres <- log(precag$`Wheat Acres`)
+precag$lnvegacres <- log(precag$`Vegetables Acres`)
+precag$lnfruitacres <- log(precag$`Fruits (Orchards) Acres` + precag$`Peanuts Acres`)
+precag$lncotacres <- log(precag$`Cotton Acres`)
+precag$lnsugaracres <- log(precag$`Sugarbeets` + precag$`Soybeans Acres`)
+precag$lnocracres <- log(precag$`Crops nec Acres` + precag$`Sunflower Acres`)
+precag$lnosdacres <- log(precag$`Acres Harvested`)
+precag$lnallacres <- log(precag$`Acres Harvested`)
+
+precag$lnavfarminc[!is.finite(precag$lnavfarminc)] <- 0 
+precag$lnriceacres[!is.finite(precag$lnriceacres)] <- 0 
+precag$lnownedlandacres[!is.finite(precag$lnownedlandacres)] <- 0 
+precag$lncornacres[!is.finite(precag$lncornacres)] <- 0 
+precag$lnsoyacres[!is.finite(precag$lnsoyacres)] <- 0 
+precag$lnsoracres[!is.finite(precag$lnsoracres)] <- 0 
+precag$lnoatacres[!is.finite(precag$lnoatacres)] <- 0 
+precag$lnwhtacres[!is.finite(precag$lnwhtacres)] <- 0 
+precag$lnvegacres[!is.finite(precag$lnvegacres)] <- 0 
+precag$lnfruitacres[!is.finite(precag$lnfruitacres)] <- 0 
+precag$lncotacres[!is.finite(precag$lncotacres)] <- 0 
+precag$lnsugaracres[!is.finite(precag$lnsugaracres)] <- 0 
+precag$lnocracres[!is.finite(precag$lnocracres)] <- 0 
+precag$lnosdacres[!is.finite(precag$lnosdacres)] <- 0 
+precag$lnallacres[!is.finite(precag$lnallacres)] <- 0 
+```
+
+## Aggregate Regression
+```{r Aggregate Regression, include=FALSE}
+lin.mod.no.covariates <- lm(precag$`Aggregate Production`
+~precag$`PA usage` + precag$`Hired Farm Labour` + precag$`Oil & Gas` + precag$`Fertiliser Expenses` + precag$`Chemical Expenses` + precag$`Seeds` + precag$`Value of Machinery (1000$)` + precag$`PA usage` *precag$`Hired Farm Labour` + precag$`PA usage` *precag$`Fertiliser Expenses` + precag$`PA usage` *precag$`Oil & Gas` + precag$`PA usage`*precag$`Chemical Expenses` + precag$`PA usage` *precag$`Seeds` + precag$`PA usage` *precag$`Value of Machinery (1000$)` + precag$`PA usage` *precag$`Interest (1000$)` + precag$`PA usage` *precag$`Depreciation (1000$)`)
+
+lin.mod.log.no.covariates <- lm(precag$lnagprod~precag$lnPA + precag$lnlabex + precag$OGex + precag$lnfertex + precag$lnchemex + precag$lnagrex + precag$lncapex + precag$lnPA *precag$lnlabex + precag$lnPA *precag$OGex + precag$lnPA *precag$lnchemex + precag$lnPA *precag$lnagrex + precag$lnPA *precag$lncapex + precag$lnPA *precag$lnfertex)
+
+lin.mod.log.levelPA.no.covariates <- lm(precag$lnagprod~precag$`PA usage` + precag$lnlabex + precag$OGex + precag$lnchemex + precag$lnfertex+ precag$lnagrex + precag$lncapex + precag$`PA usage` *precag$lnlabex + precag$`PA usage` *precag$OGex + precag$`PA usage`*precag$lnfertex + precag$`PA usage`*precag$lnchemex + precag$`PA usage` *precag$lnagrex + precag$`PA usage` *precag$lncapex)
+
+## Adding Covariates
+
+lin.mod.log <- lm(lnagprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + `Average Farm income` +  + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + + (precag$`Average Experience of Producer`)^2 + `Acres Harvested` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres`, data=precag)
+
+<!-- Include state fixed effects -->
+lin.mod.log.levelPA <- lm(precag$lnagprod~precag$`PA usage` + precag$lnlabex + precag$OGex + precag$lnchemex + precag$lnfertex + precag$lnagrex + precag$lncapex + precag$`PA usage` *precag$lnlabex + precag$`PA usage` *precag$OGex + precag$`PA usage` *precag$lnchemex + precag$`PA usage`*precag$lnfertex + precag$`PA usage`*precag$lnagrex + precag$`PA usage` *precag$lncapex + precag$`Average Farm income` + precag$`Acres Harvested` + precag$`Average Experience of Producer`  + precag$`Average Age of Producer` + precag$`Farms with Female Producers` + precag$`Farms with Male Producers` + precag$`White Producers` + precag$`Farms with Hispanic Producers` + precag$`Black Producers` + precag$`Owned Land Acres` + precag$`Owned Land Acres` + factor(precag$State))
+```
+
+```{r gro regression, include=FALSE}
+lin.mod.gro.log <- lm(lngroprod~lnPA + lnlabex + OGex + lnchemex + lnagrex 
+                      +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA 
+                      + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA 
+                      + lnavfarminc + `Corn Acres` + `Soybeans Acres` 
+                      + `Sorghum Acres` + `Oats Acres` + `Average Experience of Producer` 
+                      + (`Average Experience of Producer`)^2 + `Average Age of Producer`
+                      + `Farms with Female Producers` + `Farms with Male Producers` 
+                      + `White Producers` + `Farms with Hispanic Producers` 
+                      + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r pdr Regression, include=FALSE}
+lin.mod.pdr.log <- lm(lnpdrprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Rice Acres` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r wht Regression, include=FALSE}
+lin.mod.wht.log <- lm(lnwhtprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Wheat Acres` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r v_f Regression, include=FALSE}
+lin.mod.v_f.log <- lm(lnv_fprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Vegetables Acres` + `Fruits (Orchards) Acres` + `Peanuts Acres` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r ocr regression, include=FALSE}
+lin.mod.ocr.log <- lm(lnocrprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Crops nec Acres` + `Sunflower Acres` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r osd Regression, include=FALSE}
+lin.mod.osd.log <- lm(lnosdprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + precag$`Acres Harvested` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+```{r pfb Regression, include=FALSE}
+lin.mod.pfb.log <- lm(lnpfbprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Cotton Acres` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+
+```
+
+```{r c_b regression, include=FALSE}
+lin.mod.c_b.log <- lm(lnc_bprod~lnPA + lnlabex + OGex + lnchemex + lnagrex +lnfertex + lncapex + lnlabexlnPA + lnOGexlnPA + lnfertexlnPA + lnchemexlnPA + lnagrexlnPA + lncapexlnPA + lnavfarminc + `Sugarbeets` + `Average Experience of Producer` + (`Average Experience of Producer`)^2 + `Average Age of Producer` + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers` + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State), data=precag)
+```
+
+
+```{r Add Bootstrap, include=TRUE}
+p_values_c_b <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_c_b.csv")
+p_values_wht <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_wht.csv")
+p_values_gro <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_gro.csv")
+p_values_pfb <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_pfb.csv")
+p_values_pdr <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_pdr.csv")
+p_values_v_f <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_v_f.csv")
+p_values_osd <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_osd.csv")
+p_values_ocr <- read.csv("C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/p_value_ocr.csv")
+```
+
+```{r Aggregate Regression Tables, include=TRUE, results='asis', echo=FALSE}
+depvarlabels <- c("Labour", "Fuel", "Chemical", "Seed", "Fertiliser", "Capital")
+depvarlabels2 <- c("PA*Labour", "PA*Fuel", "PA*Chemical", "PA*Seed", "PA*Fertiliser", "PA*Capital")
+msmragsectors <- c("AGR","pdr", "cb","vf", "osd","ocr","pfb","gro","wht")
+
+models <- vector(mode="list")
+models[["AGR"]] <- lin.mod.log
+models[["pdr"]] <- lin.mod.pdr.log
+models[["c_b"]] <- lin.mod.c_b.log
+* [ ] models[["v_f"]] <- lin.mod.v_f.log
+models[["osd"]] <- lin.mod.osd.log
+models[["ocr"]] <- lin.mod.ocr.log
+models[["pfb"]] <- lin.mod.pfb.log
+models[["gro"]] <- lin.mod.gro.log
+models[["wht"]] <- lin.mod.wht.log
+
+* [ ] #Take in excel file with bootstrapped p_values. Throw the p_values beneath the
+#estimates with asymptotic p_values.
+p_values_boot = data.frame(p_values_pdr[["X"]],p_values_pdr[["p_value.wild.boot"]],p_values_c_b[["p_value.wild.boot"]],p_values_v_f[["p_value.wild.boot"]],p_values_osd[["p_value.wild.boot"]],p_values_ocr[["p_value.wild.boot"]],p_values_pfb[["p_value.wild.boot"]],p_values_gro[["p_value.wild.boot"]],p_values_wht[["p_value.wild.boot"]])
+
+p_values_asymp = data.frame(p_values_pdr[["X"]],p_values_pdr[["asymptotic"]],p_values_c_b[["asymptotic"]],p_values_v_f[["asymptotic"]],p_values_osd[["asymptotic"]],p_values_ocr[["asymptotic"]],p_values_pfb[["asymptotic"]],p_values_gro[["asymptotic"]],p_values_wht[["asymptotic"]])
+
+colnames(p_values_boot) = c("",msmragsectors[-1])
+colnames(p_values_asymp) = c("",msmragsectors[-1])
+
+# summary with cluster-robust SEs
+
+
+# create table in stargazer
+
+stargazer(models, se=list(cluster_se_agr,cluster_se_pdr,cluster_se_c_b,cluster_se_v_f,cluster_se_osd,cluster_se_ocr,cluster_se_pfb,cluster_se_gro,cluster_se_wht),type = "latex", align=TRUE, model.names=FALSE, dep.var.labels.include=FALSE, object.names=FALSE, keep=c("lnlabexlnPA", "OGexlnPA", "lnfertexlnPA", "lnchemexlnPA", "lnagrexlnPA", "lncapexlnPA"), out="C:/Users/SwansonC/OneDrive - EC-EC/Precag Parameter Estimation/Precag_Table.tex", column.labels=msmragsectors,column.sep.width = "-15pt", covariate.labels=c(depvarlabels, depvarlabels2), title="Precision Agriculture Parameter Estimation")
+
+stargazer(p_values_boot, summary=FALSE,rownames=FALSE)
+stargazer(p_values_asymp, summary=FALSE,rownames=FALSE)
+```
+
+```{r Save parameters, include=FALSE}
+params <- matrix(nrow = 6, ncol = length(msmragsectors))
+coeffs <- matrix(nrow = 6, ncol = length(msmragsectors))
+params[,1] = lin.mod.log$coefficients[9:14]
+params[,2] = lin.mod.pdr.log$coefficients[9:14]
+params[,3] = lin.mod.c_b.log$coefficients[9:14]
+params[,4] = lin.mod.v_f.log$coefficients[9:14]
+params[,5] = lin.mod.osd.log$coefficients[9:14]
+params[,6] = lin.mod.ocr.log$coefficients[9:14]
+params[,7] = lin.mod.pfb.log$coefficients[9:14]
+params[,8] = lin.mod.gro.log$coefficients[9:14]
+params[,9] = lin.mod.wht.log$coefficients[9:14]
+
+coeffs[,] = 1+params[,]
+
+colnames(params) <- msmragsectors
+rownames(params) <- c("Labour", "Fuel", "Chemical", "Seed", "Fertiliser", "Capital")
+colnames(coeffs) <- msmragsectors
+rownames(coeffs) <- c("Labour", "Fuel", "Chemical", "Seed", "Fertiliser", "Capital")
+
+write.csv(params, "precag_parameters.csv")
+write.csv(coeffs, "precag_coefficients.csv")
+```

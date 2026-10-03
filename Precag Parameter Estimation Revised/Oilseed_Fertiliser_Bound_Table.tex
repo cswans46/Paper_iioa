@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Precision Agriculture Parameter Estimation with Oilseed Fertiliser Bounded at Grains}
+\label{tab:Precag Coefficients OilseedFertBound}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & 0.027* & -0.001 & -0.338*** & 0.141 & 0.153* & 0.074 & 0.026 & 0.158*** & 0.159** \\
+Fuel & -0.159*** & 0.065 & -0.045 & -0.373* & -0.192 & -0.049 & 0.107 & -0.126 & 0.023 \\
+Chemical & 0.033 & 0.022 & -0.263** & 0.021 & 0.056 & -0.223** & -0.251*** & 0.117 & -0.045 \\
+Seed & -0.007 & -0.057 & 0.622*** & -0.044 & -0.072 & 0.050 & -0.037 & -0.177** & -0.021 \\
+Fertiliser & 0.043** & -0.006 & 0.051 & 0.004 & -0.040*** & -0.008 & 0.151** & -0.040 & -0.024 \\
+Capital & 0.015 & 0.018 & -0.154 & 0.147 & 0.144 & 0.076 & 0.005 & 0.069 & -0.039 \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,110 @@
+---
+title: "Precag Parameter Estimation - Principal-Components Interaction Model"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+The six logged input-cost regressors (labour, fuel, chemicals, seed, fertiliser, capital)
+are strongly correlated with farm scale and with each other, and each is separately
+interacted with PA in `Parameter Estimation.Rmd`. This collinearity is a leading cause of
+the unstable, sign-flipping $\hat\rho_{k,c}$ noted for grains' seed coefficient. Here a
+single principal-component rotation of the six (standardized) input costs is estimated
+once on the pooled data, the leading orthogonal components are interacted with PA in each
+crop's regression, and the resulting (now well-identified) component coefficients are
+mapped back onto the original six inputs via the loading matrix. Standard errors on the
+back-mapped $\hat\rho_{k,c}$ are obtained by the delta method from the component-level
+coefficient covariance matrix.
+
+```{r PCA rotation, include=FALSE}
+X_vafm <- as.matrix(precag[, vafm_vars])
+complete <- complete.cases(X_vafm) & is.finite(rowSums(X_vafm))
+pca_fit <- prcomp(X_vafm[complete, , drop = FALSE], center = TRUE, scale. = TRUE)
+
+var_explained <- cumsum(pca_fit$sdev^2) / sum(pca_fit$sdev^2)
+m <- min(which(var_explained >= 0.90)) # components needed for >=90% of input-cost variance
+m <- max(m, 2)
+
+pc_vars <- paste0("PC", seq_len(m))
+pc_pa_vars <- paste0(pc_vars, "_PA")
+
+## Apply the rotation fitted on complete cases to every row (rows with
+## missing/non-finite inputs get NA scores, which lm() drops downstream just
+## as it would have dropped them from the original per-crop regressions).
+pc_scores <- scale(X_vafm, center = pca_fit$center, scale = pca_fit$scale) %*% pca_fit$rotation[, seq_len(m), drop = FALSE]
+colnames(pc_scores) <- pc_vars
+precag[, pc_vars] <- pc_scores
+for (j in seq_len(m)) {
+  precag[[pc_pa_vars[j]]] <- precag$lnPA * precag[[pc_vars[j]]]
+}
+
+L <- pca_fit$rotation[, seq_len(m), drop = FALSE] # 6 x m loadings
+sd_k <- apply(X_vafm[complete, , drop = FALSE], 2, sd) # 6 x 1, matches order of vafm_vars/input_labels
+```
+
+```{r Per-crop PC regressions, include=FALSE}
+rho_pca <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+p_pca <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+
+  # Replace the six VAFM levels/interactions in the original covariate set with
+  # the m PCs and their PA interactions; keep all other covariates unchanged.
+  # (Split on top-level "+" rather than gsub, since e.g. "lnlabex" is a
+  # substring of "lnlabexlnPA" and would otherwise be partially stripped.)
+  terms <- strsplit(crop_rhs[[crop]], "\\s*\\+\\s*")[[1]]
+  terms <- terms[!(terms %in% c(vafm_vars, vafm_pa_vars))]
+  rhs <- paste(terms, collapse = " + ")
+
+  form <- as.formula(paste0(
+    crop_depvar[[crop]], " ~ lnPA + ", paste(pc_vars, collapse = " + "),
+    " + ", paste(pc_pa_vars, collapse = " + "), " + ", rhs
+  ))
+  fit <- lm(form, data = precag)
+
+  gamma <- coef(fit)[pc_pa_vars]
+  vcov_gamma <- vcov(fit)[pc_pa_vars, pc_pa_vars, drop = FALSE]
+
+  rho_k <- as.numeric(L %*% gamma) / sd_k
+  var_k <- diag(L %*% vcov_gamma %*% t(L)) / sd_k^2
+  se_k <- sqrt(var_k)
+
+  rho_pca[, j] <- rho_k
+  p_pca[, j] <- 2 * (1 - pnorm(abs(rho_k / se_k)))
+}
+```
+
+```{r Save PCA outputs, include=FALSE}
+write_precag_csvs(rho_pca, "pca")
+write.csv(`colnames<-`(`rownames<-`(p_pca, input_labels), msmragsectors_display), "pca_p_values.csv")
+
+write_precag_tex_table(
+  rho_pca, p_pca,
+  caption = paste0("Principal-Components (", m, " PCs) Precision Agriculture Parameter Estimation"),
+  label = "tab:Precag Coefficients PCA",
+  filename = "PCA_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+cat("Components retained:", m, "( >=90% of input-cost variance )\n")
+
+rho_display <- rho_pca
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_pca
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

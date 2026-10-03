@@ -1,0 +1,430 @@
+% !TeX root = ../main_article_sample.tex
+
+\section{Results and Discussion}
+In this section, results from the \ac{PA} input 
+cost coefficient estimation, simulations using 
+the estimated climate damage impulse functions, and 
+deterministic and stochastic sensitivities comparing a Canadian 
+net-zero scenario with and without \ac{PA} are reviewed. 
+\autoref{subsec:PAvnoPA} is structured such that
+variable groups supernest sensitivities. For example, 
+deterministic and stochastic macroeconomic and macroemissions
+results from the \ac{PA}-only case are reported in \autoref{sec:PA_only_macroeconomic}
+then deterministic results from the sensitivity where
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} are added are reported in \autoref{sec:PA_tech_macroeconomic} under the
+macroeconomic and macroemission results heading.
+\subsection{Precision Agriculture Input Coefficients}
+The estimated \ac{PA} interaction coefficient for \ac{PA} by input are listed in \autoref{tab:Precag Coefficients}. Labour and capital are more expensive relative to conventional production of most crops. Labour and capital costs for grain, vegetable and fruit, oilseed, and plant based fibre production increase by 16.2\% and 14.3\%, 18.8\% and 21.5\%, 16.2\% and 12.8\%, 16.5\% and 16.5\%, and 11.6\% and 12.9\%  per 100\% \ac{PA} adoption, respectively. However, the capital coefficients are asymptotically insignificant except for grains. This is contrary to the labour savings (26.5\%) and increase in capital costs (135\%) cited by \citet{schimmelpfennig_2016} who exclude technician wages and only consider the total incremental capital costs incurred by farmers employing \ac{MG}. In effect, their estimate excludes farm credit instruments that permit farmers to amortise these costs over time and reduce the initial upfront capital cost. Principal and interest payments on these instruments and depreciation costs are included in our estimates. Furthermore, \citet{schimmelpfennig_2016} only consider \ac{MG}, whereas the \ac{USDA}'s ``Precision Agriculture" conglomerate includes \ac{MG}, \ac{VRT}, soil mapping, drones, and other practices.
+\begin{table*}[t]
+\centering
+\caption{Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients}
+
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+
+\begin{threeparttable}
+
+\begin{tabular}{lccccccccc}
+
+\hline\hline
+
+& \multicolumn{9}{c}{Dependent variable} \\
+
+\cmidrule(lr){2-10}
+
+& AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+
+& (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) \\
+
+\midrule
+
+Labour
+& 0.013
+& 0.036
+& -0.366***
+& 0.188**
+& 0.162*
+& 0.166**
+& 0.116*
+& 0.162***
+& 0.276*** \\
+
+& (0.013)
+& (0.036)
+& (0.089)
+& (0.091)
+& (0.098)
+& (0.071)
+& (0.062)
+& (0.045)
+& (0.075) \\
+
+Fuel
+& -0.172***
+& -0.040
+& 0.050
+& -0.294
+& 0.041
+& 0.006
+& 0.129
+& -0.237**
+& 0.199 \\
+
+& (0.031)
+& (0.098)
+& (0.239)
+& (0.247)
+& (0.235)
+& (0.195)
+& (0.163)
+& (0.092)
+& (0.180) \\
+
+Chemical
+& 0.039**
+& -0.010
+& -0.011
+& 0.065
+& 0.051
+& -0.034
+& 0.037
+& -0.083*
+& -0.137 \\
+
+& (0.017)
+& (0.049)
+& (0.120)
+& (0.122)
+& (0.129)
+& (0.098)
+& (0.082)
+& (0.046)
+& (0.100) \\
+
+Seed
+& 0.005
+& 0.006
+& -0.497***
+& 0.092
+& -0.202
+& -0.218**
+& -0.259***
+& 0.153**
+& 0.074 \\
+
+& (0.018)
+& (0.052)
+& (0.126)
+& (0.131)
+& (0.140)
+& (0.102)
+& (0.089)
+& (0.062)
+& (0.109) \\
+
+Fertiliser
+& 0.030*
+& -0.066
+& 0.943***
+& -0.337**
+& -0.022
+& -0.072
+& -0.134
+& -0.184***
+& -0.229** \\
+
+& (0.018)
+& (0.052)
+& (0.128)
+& (0.133)
+& (0.136)
+& (0.103)
+& (0.087)
+& (0.065)
+& (0.109) \\
+
+Capital
+& 0.045*
+& 0.095
+& -0.558**
+& 0.215
+& 0.128
+& 0.165
+& 0.129
+& 0.143*
+& -0.362** \\
+
+& (0.026)
+& (0.095)
+& (0.232)
+& (0.238)
+& (0.202)
+& (0.187)
+& (0.150)
+& (0.079)
+& (0.158) \\
+
+\midrule
+
+Observations
+& 2530 & 1712 & 1710 & 1763 & 2537 & 1886 & 1940 & 496 & 2391 \\
+
+$R^2$
+& 0.834 & 0.612 & 0.631 & 0.284 & 0.256 & 0.180 & 0.550 & 0.868 & 0.384 \\
+
+Adj. $R^2$
+& 0.833 & 0.606 & 0.626 & 0.274 & 0.249 & 0.169 & 0.545 & 0.860 & 0.378 \\
+
+\hline\hline
+
+\end{tabular}
+
+\begin{tablenotes}
+\footnotesize
+\item Standard errors in parentheses.
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+
+\end{threeparttable}
+\end{table*}
+The intermediate input coefficients broadly reflect \citet{shockley_whole_2012}. While mostly insignificant, the fuel interaction coefficients range between -29.4\% for vegetables and fruits to 19.9\% for wheat \autoref{tab:Precag Coefficients}. The \ac{PA} fuel cost reduction for corn and grains (23.7\%) is significant and considerably higher than \citet{shockley_whole_2012} (10.4\%). Again, \citet{shockley_whole_2012} only study \ac{MG} so this may indicate that the fuel savings from other \ac{PA} practices may outweigh \ac{MG}. The chemical and fertiliser coefficients (-13.7\% to 6.5\% and -33.7\% to 94.3\%) vary in asymptotic significance across crops, but the grain coefficients (-8.3\% and -18.4\%) are significant and higher than \citet{shockley_whole_2012}. \citet{shockley_whole_2012} estimate a 5\% reduction in chemical and fertiliser costs whereas we estimate a 13.02\% reduction. The seed interaction coefficients range across crops between -49.7\% for sugarcrops to 15.3\% for grains, which is quite divergent from \citet{shockley_whole_2012} (2.35\% reduction). This could be driven by an interaction effect between grains and \ac{PA} technologies in animal agriculture driven by the use of grains as feed.
+
+These input coefficients equally stress the importance of estimating \ac{PA} input costs by technology, by crop. For robustness, we bootstrap our estimates to identify their significance levels relaxing the \ac{CLT}. This does not impact estimate significance largely, likely due to our large sample sizes \autoref{tab:Precag Coefficients}. We imposed the grain \ac{PA} input cost coefficients onto wheat and sugarcrops due to counter-intuitive results for fertiliser (94.3\%), labour (-55.8\%), and capital (-36.6\%). The grain and wheat coefficients are surprisingly different despite similar farming techniques. As wheat and other grains are often intercropped with legumes to increase soil nitrogen, the difference between grain, wheat, and sugarcrops is similarly puzzling. Additionally, the literature does not support such decreases in capital and fertiliser input costs \citet{schimmelpfennig_2016,shockley_whole_2012,balafoutis_precision_2017}.
+\subsection{Climate Damages}
+We first compare the economic impacts of climate damages. 
+The counterfactual is the identical scenario without climate damages. 
+The estimated climate damage coefficients on Canadian capital and labour stocks suggest a negative impact of rising temperatures on Canadian 
+capital and labour productivity. Note that these coefficients were not estimated on land productivity.
+Future climate damages could cause a 10.15\% reduction in Canadian consumption and a 6.3\% reduction in Real \ac{GDP} 
+despite achieving net-zero by 2050 (\autoref{tab:Macro_climate_v_noclimate}). 
+\input{macro_climdam.tex}
+Wages decrease while rental rates increase starting in 2025 regardless of the emissions policy, 
+but both partially reconvene at the end of the horizon. Wages reduce by 1.81\% and the rental 
+rate of capital increases by 7.77\% relative to the counterfactual by 2050 (\autoref{tab:Macro_climate_v_noclimate}). 
+As temperatures rise, exceeding 2\degree C by 2050, the value of the capital stock reduces, 
+increasing capital costs which reduces production across sectors leading to lower labour demand. 
+The decrease in labour demand is intensified by reduced labour productivity. Net exports reduce by 6.4\% by 2050 
+indicating Canada's weakened competitiveness due to climate damages,
+particularly in industry and agriculture. The shadow price is 8.14\% lower than the counterfactual since 
+demand for all in \ac{GHG} emissions reduces by 17.67\% as a result of reduced production potential.
+As a result, fossil energy costs are lower with climate damages which drives increased substitution 
+from capital and labour which increases \ac{$CO_2$} (primarily combustion) emissions by 13.88\%. Additionally, renewable
+blending is less feasible with climate damages because of the increased rental rate and reduced labour productivity. 
+Therefore, biofuel demand reduces by 21.9\% in freight and 
+9.07\% in passenger transportation by 2050. The reduction in biofuel demand is also driven by the 
+reduced production of oilseeds, sugar crops, and grains.
+
+Canadian industrial output suffers as a result of climate damages from higher capital costs and reduced labour productivity. 
+Chemicals, primary metals, nonmetallic minerals, refined oil production, other manufacturing, mining, 
+and iron and steel production are the hardest hit sectors. Food production and services reduce as prices increase, 
+particularly due to the higher crop prices. Climate damages even limit renewable electricity generation despite the lower emissions intensity of these generating types. 
+Temperatures take decades to adjust from lower production and emissions and 
+the regional \ac{RA}s are myopic, so climate damages do not induce faster growth of renewables in anticipation of foreseen higher future temperatures. 
+While this response is due to a modelling assumption, it is also realistic since climate damages are applied to capital and labour productivity irrespective of the sector. 
+
+In sum, climate damages induce higher capital and labour costs which inhibits production across sectors leading to lower competitiveness of renewable energy 
+against their conventional alternatives, particularly when the shadow price reduces leading to lower costs of 
+fossil fuels or generating types. Our results are in line with \citet{tsigaris_potential_2019} who cite a 7\% to 21.7\% in per capita income by 2100, assuming that the
+temperature anomaly reaches 4.1\degree C by then. Also, \citet{casey_understanding_2024} cite damages to welfare from reduced
+labour productivity at 4\%-23\% by 2100 within which our 10.15\% reduction in consumption also lies.
+While our temperature anomaly hits 2.16\degree C by 2050, the 6.3\% reduction in real GDP
+is reasonable on the global average given the discrepancy in temperature anomalies, particularly if Canada experiences negative productivity 
+damage as in \citet{Winter_Kiehl_2022}.
+\subsection{PA versus no PA}
+\label{subsec:PAvnoPA}
+In this section, macroeconomic, trade, crop production and price, renewable versus fossil energy use, and emissions impacts
+from the \ac{PA} versus no-\ac{PA} (counterfactual) simulation trials are analysed.
+\ac{DAC}, \ac{CCS}, and \ac{ADVT} sensitivities are compared to a \ac{PA}-only counterfactual. 
+The stochastic sensitivities are juxtaposed with comparable deterministic results.
+
+\subsubsection{Macroeconomic and Macroemission Impacts}
+\paragraph{PA versus no PA}
+\label{sec:PA_only_macroeconomic}
+\input{macro.tex}
+By 2050, \ac{PA} technologies permit higher consumption (1.34\%) and real \ac{GDP} (0.8\%) relative to the counterfactual (\autoref{tab:Macro_PA_v_noPA}). 
+Net Canadian exports are 3.2\% higher by 2050 (\autoref{tab:Macro_PA_v_noPA}). The wage and rental rate reach 1.26\% and 1.39\% higher than the counterfactual by 2050 (\autoref{tab:Macro_PA_v_noPA}). 
+The shadow price is consistently lower with \ac{PA} relative to the counterfactual reaching 27.15\% by 2040 and 1.59\% by 2050 (\autoref{tab:Macro_PA_v_noPA}) 
+driven by lower \ac{$CO_2$} emissions. Greater \ac{$N_2O$} and \ac{$CH_4$} emissions are driven by greater output in agriculture (\autoref{tab:Macro_PA_v_noPA}).
+Overall, \ac{PA} creates demand for labour and capital to suffice greater demand for agricultural output as efficiency in intermediate inputs improves
+which is well corroborated in \citet{mcfadden_2023} and \citet{schimmelpfennig_2016}.
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+\label{sec:PA_tech_macroeconomic}
+\input{macro_tech.tex}
+Aggregate consumption and real \ac{GDP} are 1.09\% and 0.65\% higher 
+relative to the counterfactual with \ac{PA} by 2050, 
+respectively. This is due to the lower emissions price propagating conventional fuel use.
+(\autoref{tab:Macro_PA_v_noPA_tech}). The rental rate of capital and wage are 5.98\% and 4.19\% higher 
+than the counterfactual, respectively, on account of increased demand from \ac{DAC}, \ac{CCS}, and \ac{ADVT}. Greater
+capital demand driven by \ac{DAC} and \ac{CCS} is corroborated by \citet{eccc_2024_LTS} (\autoref{tab:Macro_PA_v_noPA_tech}).
+Net-exports are 13.35\% higher with and without \ac{ADVT} by 2050 
+relative to the counterfactual (\autoref{tab:Macro_PA_v_noPA_tech}).
+The shadow price is 83.15\% lower than the \ac{PA}-only case, reaching 100$\frac{2017 USD}{t}$ in 2050
+due to \ac{CCS} and \ac{DAC} (\autoref{tab:Macro_PA_v_noPA_tech}). \ac{CCS} makes up most of the abatement early in the
+horizon whereas \ac{DAC} dominates by the end. Less \ac{DAC} is required due to increased abatement potential 
+of \ac{ADVT}. Canadian \ac{$CO_2$} emissions decrease by 42.14\% relative to the \ac{PA}-only case by 2050 with compensating increases of 
+23.74\% increase in \ac{$N_2O$} and 38.59\% increase in \ac{$CH_4$} process emissions. \ac{$CH_4$} emissions increase from enteric fermentation in animal agriculture 
+and process emissions (flaring and venting) from increased extraction of crude oil and natural gas. 
+\ac{$N_2O$} emissions increase with crop production (Leontief substitution elasticities) relative to the counterfactual.
+Taken together, these data suggest that there are macroeconomic benefits to \ac{PA} that are realised later 
+in the horizon once sufficient time is allocated for the technology to scale.
+
+\subsubsection{Sectoral Production and Trade Impacts}
+\paragraph{PA versus no PA}
+% \input{PA_v_noPA/Sector/agr_sect_output_by_sect_.tex}
+Total agricultural production increases with \ac{PA} by 32.04\% by 2050 
+(\autoref{fig:agr_output_by_scen_stoch}), 
+particularly grains, oilseeds, sugarcrops, and vegetables and fruits (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). 
+On aggregate, this is in line with \citet{koch_economic_2004}'s estimate of a 6-46\% yield benefit accruing to \ac{PA}. Since \citet{koch_economic_2004}'s
+results only accounted for improved nitrogen intensity and ignored efficiency gains in other inputs, this estimate may be conservative \citep{balafoutis_precision_2017}.
+However, this result must be cautioned as land conversion frictions and immobility may constrain such rapid production ramp up during the 2030s as warned by \cite{beckman_market_2018,mukhopadhyay_2017,mukhopadhyay_food_2018}. These frictions remain a limitation of the \ac{EC-MSMR} model. 
+
+The reduction in \ac{PA} output observed before 2030 (\autoref{fig:agr_output_by_scen_stoch} and \autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}) across crops primarily reflects the early stages of adoption with
+high fixed costs as cited in \citet{young_cost_2023}. Additionally, accounting for stochasticity in agricultural output, this early reduction becomes negligible (\autoref{fig:agr_output_by_scen_stoch}).
+
+Grain and oilseed prices reduce by 28.75\% and 16.33\% (sd: 3.34\%), respectively
+while sugarcrop prices increase by 0.65\% relative to the counterfactual by 2050, 
+respectively [\autoref{fig:gro_price_vol}, \autoref{fig:osd_price_vol}, \autoref{fig:cb_price_vol}].
+Sugarcrop prices increase as \ac{PA} never becomes cost effective in this sector as it is small in Canada.
+The deterministic prices of crops produced using \ac{PA} are the upper bound of their within-year stochastic price distribution
+following higher production potential across stochastic sensitivities (\autoref{fig:osd_price_vol} and \autoref{fig:agr_output_by_scen_stoch}).
+This suggests that competitiveness could be higher for Canadian oilseeds and grains if crop volatility is taken into consideration.
+Lower spot prices also lead to lower Canadian food product prices robust to output volatility by 1.63\% (sd: 0.24\%) 
+(\autoref{fig:fpr_price_vol}) and greater biofuel use in transportation by 2050 (\autoref{fig:agr_energy_CAA}).
+
+Increased efficiency in oilseed and grain production using \ac{PA} increases the competitiveness of biofuels versus petroleum in producing
+refined oil products which leads to lower domestic refined oil prices under the cap constraint throughout the horizon (\autoref{fig:oil_price_vol}).
+
+While imports of crops other than biofuel feedstocks remain comparable to the counterfactual (\autoref{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}), Canada becomes more efficient at producing
+biofuel feedstocks, so imports of grains and oilseeds reduce as Canada shifts to domestic production (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}).
+
+Sugarcrop imports increase slightly (\autoref{fig:agr_imports_CAA_precagclimatecap_nz_2050_EMH_caa}) since \ac{PA} never becomes cost effective in sugarcrop production, but most of the additional
+sugarcrop supply demanded in Canada is domestically produced to supplement grains and oilseeds in biofuel production and use. The greatest reductions in Canadian biofuel feedstock imports come from China (24.91\%), the USA (6.97\%), 
+and Mexico (17.29\%) by 2050.
+
+Canadian oilseed exports increase (253.56\%) and grains (14.85\%) by 2050 relative to the counterfactual resulting from increased competitiveness with \ac{PA} (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}). The increase in oilseed exports results from
+increased demand for biofuel feedstocks in Japan, China, the USA, Europe, and the ROW following reduced domestic prices of oilseeds in Canada. Oilseeds are exported more than grains for use
+in these regions because the import price relative to the domestic price of oilseeds is lower than grains. The result concerning China contradicts \citet{beckman_market_2018}'s results 
+who find that given the biofuel targets set by China to meet by 2020, China would first expand domestic production then 
+increase imports of ethanol to meet the \ac{E15} requirement by 2030. In our results, Canada, the USA, and Brazil export more oilseeds and grains to 
+China by 2050 while there is no change in Chinese domestic production of biofuel feedstocks. \citet{mukhopadhyay_food_2018} 
+and \citet{beckman_market_2018} comment that land is an issue and increased production of ethanol feedstocks in China could 
+lead to deforestation as marginal lands are scarce. Increased trade with Canada facilitated by \ac{PA} adoption could mitigate 
+Chinese land shortages constraining biofuel production and reduce food prices insignificantly. In Japan, 
+\citet{villatoro_flores_analysis_2016} study paddy rice inputs into biodiesel and conclude 
+that even given different elasticities of substitution for land, there is no marked change in food 
+prices given a shift in demand for paddy rice. Our results suggest that Japan 
+would grow more sugarcrops and increase imports of oilseeds from Canada to suffice 
+increased domestic biofuel demand.
+Japanese food prices also stay constant in our case as in \citet{villatoro_flores_analysis_2016}.
+
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+% \input{PA_v_noPA_tech/Sector/agr_sect_output_by_sect_.tex}
+% In the \ac{DAC} and \ac{CCS} scenario, grain and sugarcrop production decrease by 3.39\% and 16.99\% while oilseed production 
+% increases by 18.52\% by 2050 relative to the \ac{PA}-only case (\autoref{tab:agr_output_PA_v_noPA_tech_only_agr}). 
+When \ac{DAC}, \ac{CCS}, and \ac{ADVT} are adopted, oilseed production increases by 14.29\% in excess of the
+\ac{PA}-only case by 2050 (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). Greater production potential is accomplished primarily by \ac{CCS} in industrial
+sectors and \ac{DAC} abating emissions which reduce the shadow price. 
+Sugarcrop and grain production are 24.23\% and 8.38\% lower than the \ac{PA}-only case in 2050 resulting from a feedstock shift to oilseeds for biofuel
+production and use (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa} and \autoref{fig:biobar_flagship}). Oilseed, grain, and sugarcrop prices become more competitive when advanced technologies are added as gas (16.75\%), oil (3.07\%), and electricity (15.38\%) prices decrease 
+leading oilseed, grain, and sugarcrop prices to reduce by 11.86\%, 8.65\%, 5.69\% relative to the counterfactual, respectively.
+Exports of oilseeds, vegetables and fruits, grains, and wheat increase from 2045 to 2050 (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}) while domestic food production prices decrease by
+5.11\% relative to the counterfactual.
+Both results are permitted by increased agricultural output.
+Passenger and freight transportation prices are 3.22\% and 11.27\% lower, respectively, despite increased demand in freight and passenger 
+transportation due to increased refined oil usage relative to the counterfactual resulting from the lower shadow price (\autoref{tab:Macro_PA_v_noPA}).
+
+Outside of agriculture, crude oil production increases by 5.33\% to satisfy increased internal demand for refined oil and external demand from the USA 
+for bitumen refining. Natural gas production also increases three-fold relative to the
+counterfactual to satisfy increased demand from \ac{DAC} and gas-fired \ac{CCS}.
+Industrial sectors including non-metallic minerals, 
+iron and steel, oil refining, primary metals, and rubber and plastics increase output due to the reduction in fuel prices. Other manufacturing and lumber demand 
+and output fall driven by lower demand for electrical equipment as less electricity is produced. Electrical servicing activities decrease, which results in a
+reduction of service output. When \ac{ADVT} are active, electrochemical and electrified pulping become cost-effective to satisfy increased intermediate 
+demand in services and increased final demand in residential buildings in 2050.
+
+\subsubsection{Sectoral Energy Use Impacts}
+
+\paragraph{PA versus no PA}
+Canadian biofuel usage in transportation, air transportation, industry, and agriculture increases from 2035 through 2050 
+relative to the counterfactual as a result of \ac{PA}. The biofuel blend in the road transportation sectors increases by 14.75\% 
+driven freight transportation (23.5\%) by 2050 relative to the counterfactual (\autoref{fig:biobar_flagship} and \autoref{fig:trn_bf_use_by_scen_stoch}).
+
+Increased biofuel use in freight transportation is driven by increased biofuel competiveness versus petroleum and increased export demand
+from Canadian agriculture while subject to the net-zero constraint. 
+Hydrogen outpaces biofuels in passenger transportation with \ac{PA} in 2050 (\autoref{fig:trn_energy_CAA}), 
+causing biofuel use to plateau while still being cost effective at blends greater than 15\% (\autoref{fig:agr_output_CAA_precagclimatecap_nz_2050_EMH_caa}). 
+The deterministic solution of road transportation biofuel use is the lower bound of its within-year distribution, 
+and could reach 4.76-8.07\% greater than the deterministic solution (\autoref{fig:trn_bf_use_by_scen_stoch}). This results from the stochastic sensitivities
+demonstrating greater oilseed and grain production potential, lower prices than the deterministic, and therefore greater competitivness in Canadian biofuel production and use.
+Higher biofuel demand in Japanese and Chinese road transportation leads to lower refined oil exports and higher biofuel feedstock exports from Canada to these regions. 
+Greater internal biofuel demand to meet the emissions cap reduces these exports from 2045 to 2050 (\autoref{fig:agr_exports_CAA_precagclimatecap_nz_2050_EMH_caa}).
+
+While output losses in refined oil (9.47\%) and chemicals (6.35\%) were expected due to lower demand from crop agriculture as a result of \ac{PA} adoption, 
+other energy and industrial sectors also lose competitiveness.
+Industrial output losses result from higher input demand from agriculture, primarily transportation, service, 
+and factor input demand from \ac{PA} sectors which increases input costs in these sectors.
+The oilsands are negatively affected as oilseeds, grains, and sugarcrops replace crude oil as the primary feedstock in refined oil. This leads
+to lower natural gas production (13.35\%) as it is a primary input to crude oil extraction.
+This is intensified with \ac{PA} as biofuels are more competitive.
+Freight transportation output increases by 0.25\% by 2050 following increased export demand.
+Passenger transportation consumption also increases consistently across the horizon relative to the no-\ac{PA} case, 
+reaching 1.7\% higher by 2050 following greater refined oil use due to the lower emissions price relative to the counterfactual.
+Increased road transportation output indicates that despite enhanced biofuel blends,
+transportation sectors are positively impacted relative to the counterfactual without \ac{PA}.
+
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+In the \ac{DAC}, \ac{CCS}, and \ac{ADVT} sensitivity, much of the reduction in output across natural gas, crude and refined oil, and industrial sectors is reversed owing largely to a lower shadow price
+relative to the counterfactual and driven by \ac{DAC}, \ac{CCS}, and \ac{ADVT}. Crude and refined oil output increases to satisfy demand, particularly in passenger transportation. 
+Despite this, biofuel usage across road transportation sectors is 6.89\% higher with \ac{ADVT} relative to the \ac{PA}-only case in 2050 
+(\autoref{fig:trn_energy_CAA}) corresponding to greater domestic biofuel feedstock output. Biofuel replaces hydrogen as the leading renewable
+fuel in passenger transportation due to lower gas and oil prices making hydrogen less competitive. On the other hand,
+biofuel feedstock prices decrease relative to the counterfactual making biofuel fuel-switching more competitive than hydrogen. There is greater demand for natural gas from \ac{DAC} and industrial \ac{CCS} which leads to greater \ac{CCS} in natural gas production 
+(\autoref{fig:ccsbar}). Since \ac{CCS} and output have Leontief elasticities of transformation, greater natural gas output leads to proportionally greater natural gas demand to power the \ac{CCS} in the sector.
+Finally, fossil fuel prices are depressed because the reduction in the shadow price obtained by the increase in \ac{$CO_2$} captured by \ac{DAC} and \ac{CCS}. This is despite
+increased natural gas demand from \ac{DAC} and \ac{CCS} which indicates that the shadow price effect outweighs the energy penalty of gas-fired \ac{CCS}. Additionally,
+some of this increased demand is also supplemented by greater natural gas imports.
+
+\subsubsection{Sectoral Emission Impacts}
+\paragraph{PA versus no PA}
+\input{agr_n2o_emissions_by_sect_by_scen.tex}
+Agricultural \ac{$N_2O$} emissions intensity decreases by 14.41\% relative to the counterfactual, again driven by grains (10.16\%), 
+oilseeds (20.33\%), and vegetables and fruits (20.16\%) (\autoref{tab:N2O_Agr_PA_v_noPA}). This is a conservative estimate compared to 
+\citet{sehy_nitrous_2003} (34\%), \citet{cilento_2022} (36\%), \citet{brentrup_2008} (40\%), 
+and 10\%-21\% (ICF, 2013; as cited in \cite{balafoutis_precision_2017}) when normalised by output.
+\ac{$CO_2$} combustion emissions in transportation reduce by 16.85\% driven by biofuel usage in freight transportation
+(\autoref{fig:CO2_trn_PA_v_noPA}) due to greater biofuel substitution than the counterfactual. Passenger transportation emissions increase 
+due to higher refined oil use relative to the counterfactual. This is a response to the lower emissions 
+price permitted by \ac{PA}.
+
+Additionally, Canada offshores its emissions-intensive production, increasing emissions elsewhere as global emissions actually increase in
+all scenarios tested. This highlights the importance of global action to achieve \ac{UNFCCC} targets.
+
+\paragraph{PA versus no PA with Advanced Abatement Technologies}
+\input{agr_n2o_emissions_by_sect_by_scen_tech.tex}
+When \ac{DAC}, \ac{CCS}, and \ac{ADVT} are permitted, transportation emissions increase to facilitate increased export demand from \ac{ADVT} 
+and due to the lower shadow price (\autoref{fig:CO2_trn_PA_v_noPA}).
+Across agricultural sectors, \ac{$N_2O$} emissions intensity increases relative to the \ac{PA} only case [\autoref{fig:N2O_agr_PA_v_noPA}, \autoref{tab:N2O_Agr_PA_v_noPA}].
+This is driven by increased production of oilseeds increasing process emissions as they nest top level with Leontief substitution elasticity. Similarly,
+\ac{$CH_4$} emissions act in the same way. Because \ac{DAC} is permitted to abate emissions at the end of the horizon, 
+this allows sectoral combustion and process emissions to increase despite the binding cap.
+In crop agriculture, \ac{$N_2O$} and \ac{$CH_4$} emissions increase by 17.72\% and 20\%, respectively, driven by grains, vegetables and fruits, and oilseeds for which
+output increases most precipitously. This is also met by an 11\% increase in \ac{$N_2O$} 
+emissions intensity relative to the \ac{PA}-only case (\autoref{fig:N2O_agr_PA_v_noPA}).  
+In the net-zero case, correct market pricing of emissions permitted by the net-zero cap allows agriculture to become more competitive even in the \ac{ADVT} case.
+
+Animal agriculture increases \ac{$N_2O$} (41.1\%) and \ac{$CH_4$} (35.09\%) process emissions the most relative to the \ac{PA}-only case by 2050. Lower fuel costs relative to the \ac{PA}-only case increase the production potential of animal agriculture requiring 
+more process emissions including enteric fermentation. Other notable sectors include waste which emits 3.9\% and 30.3\% more \ac{$N_2O$} and \ac{$CH_4$} by 2050, respectively, and natural
+gas production which emits 3.98 \ac{$MtCO_2eq$} with \ac{DAC}, \ac{CCS}, and \ac{ADVT} versus 0.97 \ac{$MtCO_2eq$} in the \ac{PA}-only case by 2050. 
+This is driven by \ac{DAC} which increases demand for natural gas which requires increased output and flaring and venting methane emissions. 
+Finally, light oil mining releases 41.34\% more \ac{$CH_4$} relative to the \ac{PA}-only case also from flaring and venting.
+
+
+Total \ac{CCS} abatement reaches 21.9 \ac{$MtCO_2$} with \ac{ADVT} versus 9.82 in the reference case versus 2.7 in the \ac{PA}-only case in 2050 (\autoref{fig:ccsbar}). Meanwhile,
+\ac{DAC} reaches 162.9 \ac{$MtCO_2$} with \ac{ADVT}. \ac{CCS} in the natural gas production sector dominates, abating 14.54 
+\ac{$MtCO_2$} versus 1.21 \ac{$MtCO_2$} in the reference case and 0.32 \ac{$MtCO_2$} in the \ac{PA} only case by 2050. This is due to increased production resulting from
+higher demand from \ac{DAC} and other sectors. In the \ac{PA}-only case, \ac{CCS} is prohibited from abating more than the \ac{E2020} projection and less abatement occurs 
+than forecasted in \ac{E2020} because natural gas prices increase due to the cap.

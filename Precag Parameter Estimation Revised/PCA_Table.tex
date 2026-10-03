@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Principal-Components (3 PCs) Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients PCA}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & -0.016 & 0.016 & -0.248*** & 0.045 & 0.068 & 0.063 & 0.027 & 0.069** & 0.150*** \\
+Fuel & -0.025*** & 0.022 & -0.106*** & -0.013 & 0.037 & 0.016 & 0.030 & 0.038** & 0.047* \\
+Chemical & 0.018*** & -0.012 & 0.110*** & -0.015 & -0.017 & -0.066*** & -0.051*** & -0.037** & -0.029 \\
+Seed & 0.022*** & -0.014 & 0.111*** & -0.010 & -0.016 & -0.071** & -0.059*** & -0.039* & -0.022 \\
+Fertiliser & 0.016*** & -0.011 & 0.152*** & -0.030 & -0.026 & -0.079*** & -0.051** & -0.046** & -0.059** \\
+Capital & -0.065*** & 0.049 & -0.125 & -0.061 & 0.036 & 0.052 & 0.106 & 0.061 & -0.011 \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

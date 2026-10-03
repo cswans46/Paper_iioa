@@ -1,0 +1,97 @@
+
+% !TeX root = ../main_article_sample.tex
+\section{Methodology}
+This section overviews our methodology including a background on \ac{IO} and \ac{CGE} modelling and descriptions of \ac{EC-MSMR}, the climate damages module, stochastic \ac{CGE}s.
+\subsection{IO and CGE modelling}
+Wassily Leontief developed and won the 1973 Nobel prize for the first \ac{IO} model in 1949 that calibrated to the US \ac{SUT} comprising 500 sectors \citep{leontief_1951}. This was an open economy model in which the production vector equalled internal plus external demand. The price vector is obtained by assuming the economy is productive (Leontief inverse is strictly positive) such that prices are greater than zero. The general equilibrium solution assumes perfectly competitive markets and requires zero economic profit, commodity market balance, and income balance \citep{arrow_existence_1954}. The zero profit condition requires balanced values of inputs and outputs, commodity market balance requires equilibrium demand and supply, and income balance necessitates the \ac{RA} to expend all income in each period, including investment. A competitive general equilibrium includes quantities and prices relative to a numeraire based on these three assumptions. More detailed descriptions specific to \ac{EC-MSMR} are listed in \autoref{sec:Appendix A}.
+\subsection{EC-MSMR}
+\subsubsection{Assumptions}
+\ac{EC-MSMR} relies on the zero profit condition, commodity market balance, and income balance. The \ac{RA} is endowed with labour, capital, and resources. The \ac{RA} trades these factor input endowments for goods and services. \ac{EC-MSMR} assumes that each sector produces a homogeneous good (\ac{SUT} symmetry) while sectors with advanced technologies like industry have multiple production technologies to produce the same good. Full employment is assumed and final production is demanded by a myopic \ac{RA} \cite{zhu_revenue_2018,ghosh_2022}. \ac{EC-MSMR} is deterministic and production is characterised by nested \ac{CES} functions for each sector in each region. Thus, each input's elasticity of substitution is constant across the horizon. Capital depreciates at a constant rate of $\delta = 7\%$. New capital and labour services are mobile across sectors but immobile across regions \citep{zhu_revenue_2018}. Therefore, there is no capital investment across regions and no financial sector. Land is aggregated into capital, making it mobile across sectors. Regions are connected through \citet{armington_theory_1969} bilateral trade. Emissions from \ac{LULUCF} are assumed to be exogenous at 100 \ac{$MtCO_2eq$} by 2050 \citep{eccc_2024_LTS}.
+\subsubsection{Nested CES Production Technology}
+\paragraph{Commodity Production}
+\ac{EC-MSMR} minimises production costs represented by nested \ac{CES} production functions. 
+Sectoral output is produced using resources which substitute for \ac{KLEM} inputs at 
+the top-level substitution elasticity (excluding emissions). In a typically commodity production function, 
+there are the elasticiites of substitution of \ac{KLEM} for \ac{R},\ac{KLE} for \ac{M}, \ac{KL} for \ac{E}, \ac{K} for \ac{L}, 
+electricity for fossil fuels, and gas and oil for coal, respectively (\autoref{fig:MSMR output activities}).
+% $Y_{i,r}$ is the value added of the output of $i$ in $r$ and $R_{i,r}$, $M_{i,r}$, $E_{i,r}$, $K_{i,r}$, $L_{i,r}$, $ELE_{i,r}$, $C_{i,r}$, and $GO_{i,r}$ are the values added of each input to production of $i$ in $r$. $\theta_{(KLEM)R,i,r}$, $\theta_{(KLE)M,i,r}$, $\theta_{(KL)E,i,r}$, $\theta_{KL,i,r}$, $\theta_{(ELE)CGO,i,r}$, and $\theta_{(GO)C,i,r}$ represent input cost shares.
+% \begin{align}\label{eq:comm_prod_nest}
+%     Y_{i,r} =& \Biggl[\theta_{(KLEM)R,i,r} \biggl[\Bigl[\theta_{(KLE)M,i,r} \biggl[\Bigl[\theta_{(KL)E,i,r} \biggl[\Bigl[\theta_{KL,i,r} K_i^{\frac{\sigma_{KL,i,r}-1}{\sigma_{KL,i,r}}} \nonumber\\\nonumber &+ (1-\theta_{KL,i})L_{i,r}^{\frac{\sigma_{KL,i,r}-1}{\sigma_{KL,i,r}}}\Bigr]^{{\frac{\sigma_{KL,i,r}}{\sigma_{KL,i,r}-1}}}\biggr]^{\frac{\sigma_{(KL)E,i,r}-1}{\sigma_{(KL)E,i,r}}} \\\nonumber &+ (1-\theta_{(KL)E,i})\biggl[\Bigl[\theta_{(ELE)CGO,i,r} ELE_{i,r}^{\frac{\sigma_{(ELE)CGO,i,r}-1}{\sigma_{(ELE)CGO,i,r}}} \nonumber\\\nonumber &+ (1-\theta_{(ELE)CGO,i})\biggl[\Bigl[\theta_{(GO)C,i,r} GO_{i,r}^{\frac{\sigma_{(GO)C,i,r}-1}{\sigma_{(GO)C,i,r}}} \\\nonumber &+ (1-\theta_{(GO)C,i})C_{i,r}^{\frac{\sigma_{(GO)C,i,r}-1}{\sigma_{(GO)C,i,r}}}\Bigr]^{{\frac{\sigma_{(GO)C,i,r}}{\sigma_{(GO)C,i,r}-1}}}\biggr]^{\frac{\sigma_{(ELE)CGO,i,r}-1}{\sigma_{(ELE)CGO,i,r}}}\\\nonumber &\Bigr]^{{\frac{\sigma_{(ELE)CGO,i,r}}{\sigma_{(ELE)CGO,i,r}-1}}}\biggr]^{\frac{\sigma_{(KL)E,i,r}-1}{\sigma_{(KL)E,i,r}}}\Bigr]^{{\frac{\sigma_{(KL)E,i,r}}{\sigma_{(KL)E,i,r}-1}}}\biggr]^{\frac{\sigma_{(KLE)M,i,r}-1}{\sigma_{(KLE)M,i,r}}} \\\nonumber & + (1-\theta_{(KLE)M,i})M_{i,r}^{\frac{\sigma_{(KLE)M,i,r}-1}{\sigma_{(KLE)M,i,r}}}\Bigr]^{{\frac{\sigma_{(KLE)M,i,r}}{\sigma_{(KLE)M,i,r}-1}}}\biggr]^{\frac{\sigma_{(KLEM)R,i,r}-1}{\sigma_{(KLEM)R,i,r}}} \\ &+ (1-\theta_{(KLEM)R,i})R_{i,r}^{\frac{\sigma_{(KLEM)R,i,r}-1}{\sigma_{(KLEM)R,i,r}}}\Biggr]^{{\frac{\sigma_{(KLEM)R,i,r}}{\sigma_{(KLEM)R,i,r}-1}}}
+% \end{align}
+\paragraph{Backstop Technologies}
+The \ac{E} composite can alternatively be nested as in \autoref{fig:Backstop fuel and technology substitution in EC-MSMR}. 
+Backstop fuels or technologies include \ac{RNG}, green hydrogen, biofuels, and renewable electricity 
+(\autoref{fig:Backstop fuel and technology substitution in EC-MSMR}). 
+Backstop fuels and technologies substitute for fossil generation types when climate 
+policies increase their cost competitiveness with their conventional counterparts.
+
+\paragraph{Emissions}
+Process emissions are emissions directly emitted from production activities unrelated to the combustion of fossil fuels. \ac{$CO_2$} and non-\ac{$CO_2$}-related combustion emissions are linked to \ac{$CO_2$} and non-\ac{$CO_2$} emission coefficients related to the combusted fuel. non-\ac{$CO_2$} process emissions are treated as inputs with substitution elasticities (\autoref{fig:Non-CO2 emissions nesting}) \citep{zhu_revenue_2018}.
+
+
+\paragraph{Trade}
+\ac{EC-MSMR} assumes \citet{armington_theory_1969} bilateral trade which differentiates production of $i$ across regions creating Ricardian comparative advantages. Region $r$ substitutes imports of $i$ from region $s$ where $s\neq r$ for imports of $i$ from all other regions $n$ where $\{s,r\} \notin n$ (\autoref{fig:Armington Trade nesting}). \citet{armington_theory_1969} bilateral trade also permits relative factor endowments to dictate trade between regions \cite{costinot_2009,zhu_revenue_2018}, particularly pertinent for agriculture when considering regional land endowments.
+
+\paragraph{Utility}
+\ac{EC-MSMR} has a regional \ac{RA} whose utility function is a version of \citet{porporino_2024} and \citet{rutherford_2002} disaggregated into passenger transportation and residential buildings in Canada. All other regions follow \citet{porporino_2024} and \citet{rutherford_2002} identically. \autoref{eq:Carl_Justin_consumption} characterises the \ac{RA}'s constrained optimisation problem.
+{\small
+\begin{align}\label{eq:Carl_Justin_consumption}
+    & U(pas_r, rbd_r)  = \Biggl(\gamma\bigl(\sum_i \alpha_i\frac{pas_{i,r}}{\bar{pas}_{i,r}}\bigr)^\rho + (1-\gamma)\bigl(\sum_i \beta_i\frac{rbd_{i,r}}{\bar{rbd}_{i,r}}\bigr)^\rho\Biggr)^\frac{1}{\rho}\\
+    & \text{s.t. } 0 \leq \{\alpha,\beta\} \leq 1\text{, } \sum_i \alpha_i = 1\text{, } \sum_i \beta_i = 1\text{, } -\infty \leq \rho \leq 1 \text{, } 0\leq \gamma \leq 1 \nonumber\\\nonumber
+    & pas_{i,r} > 0\text{, } rbd_{i,r} > 0 \text{, }\bar{pas}_{i,r} > 0\text{, }\bar{rbd}_{i,r} > 0 \text{, }\forall (i,r)
+\end{align}
+}
+Where $\rho = \frac{\sigma_{rbd(pas)} - 1}{\sigma_{rbd(pas)}}$ is the elasticity of substitution parameter between residential buildings ($rbd$) and passenger transport ($pas$) consumption of input $i$ in region $r$. ($\bar{rbd}$) and ($\bar{pas}$) represent the benchmark input demands. This is set to 0.05 as it is assumed there is little substitution between residential building goods and passenger transport goods. $\gamma$ is the cost share of passenger transport versus residential buildings in the consumption bundle, and $\{\alpha_i,\beta_i\}$ differentiates inputs by the preferences of consumers in consuming passenger-transport-related inputs and residential-buildings-related inputs, respectively.
+\subsubsection{Advanced Technologies}
+\citet{ghosh_2022} implements \ac{ADVT} into \ac{EC-MSMR} and employs an \ac{LBD} algorithm for input cost decay. These authors calculate cost coefficients that assess the additional cost of electrification technologies relative to conventional fossil energy-intensive production from the StatsCan 2016 \ac{SUT}s and \ac{NRCan} electricity prices. 
+To apply the relative cost coefficients, the value added of 
+each input in the original \ac{IO} matrix is scaled by the coefficients 
+such that the original cost shares hold (prices must also be scaled by the inverse coefficient), 
+but the input mix for each advanced production technology differs from the conventional technology. 
+\citet{ghosh_2022} then decay \ac{ADVT} input costs using the \ac{LBD} algorithm in 
+(\autoref{eq:LBD2} and \autoref{fig:LBD_OG}).
+\begin{align}
+        PR_t = \lambda^{ln(exp_{t-1})}\label{eq:LBD1}\\
+        LR_t = 1 - PR_t\label{eq:LBD2}
+\end{align}
+
+The \ac{LBD} algorithm used in \citet{ghosh_2022} was developed by \citet{moore_1965} who posited that technology costs decay exponentially as a function of time. 
+Another related algorithm that could have been employed is Wright's Law \citep{wright_1936} which suggests that costs decay 
+exponentially as a function of cumulative production \cite{wright_1936,doyne_2024}.
+Learning rates and diffusion are continuously evolving fields \citep{Lafond_2026}. We use the conventional approach from \citet{moore_1965}
+and leave implementation of alternative approaches such as \citet{lafond_et_al_2018} and \citet{farmer_2016} to future research.  
+\subsection{Climate Damage Accounting}
+\subsubsection{Capital Stock and Labour Productivity}
+\citet{vandermensbrugghe_2024} account the damages that accrue to factor inputs 
+from rising temperatures by region and characterise their damage function as \autoref{eq:damage_function_1}. 
+This function then scales each input's endowment value by the coefficients $\beta_1$ and $\beta_2$ proportional to an 
+adaptation cost parameter $\chi_{r}$. The temperature increases in region r relative to a base year
+are represented by $T_{r,t} - T_{r,0}$.
+{\small
+\begin{align}\label{eq:damage_function_1}
+    I_{r,f} = 1 + \chi_{r}\left(\beta_{0,r,f} + \beta_{1,r,f}\left(T_{r,t}-T_{r,0}\right) + \beta_{2,r,f}\left(T_{r,t} - T_{r,0}\right)^2\right)
+\end{align}
+}
+Where $I_{r,k,f}$ is applied to the endowment of factor input $f$ in region $r$. 
+Temperatures are endogenously forecast using the \ac{FAIR} climate module described in 
+\citet{Millar_et_al_2017} and \citet{vandermensbrugghe_2024}.
+\subsection{Stochastic Modelling Framework}
+While \ac{EC-MSMR} controls for sectoral interactions, 
+intrasector noise from events exogenous to production and consumption are ignored. 
+\citet{tanaka_optimality_2022} estimate stochastic processes to model the variability of agricultural \ac{TFP} then apply them to a
+multi-sector, multi-region \ac{CGE}. They fit FAOSTAT yield data with \ac{ARIMA} models to 
+estimate the variance of the residual, $\hat{\sigma_u}^2$ and inform the \ac{TFP} parameter 
+$TFP_{j,r} \sim \mathcal{N}(1,\hat{\sigma_u}^2)$.
+\begin{align}\label{eq:Tanaka_stoch}
+    Z_{j,r} = TFP_{j,r}\min\left(\{\frac{X_{j,r}}{ax_{i,j,r}}\},\frac{Y_{i,j,r}}{ay_{j,r}}\right), \forall j,r
+\end{align}
+To resample the residual, low-order Gaussian quadrature for distributional approximation is 
+computationally inexpensive compared to Monte Carlo in \ac{CGE}s. However, Monte Carlo 
+simulations are preferred as the marginal distribution of the random variable is 
+restricted and computational complexity increases with higher-order approximations 
+\citep{villoria_2017}. Additionally, the optimal number of 
+Monte Carlo simulations to converge to normally distributed residuals while minimising 
+computational expense at 1000 \citep{tanaka_optimality_2022}.
+\citet{tanaka_optimality_2022} only account for autocorrelation and residual serial correlation when
+estimating their variance $\hat{\sigma_u}^2$, but assume that TFP is \ac{IID}.
+

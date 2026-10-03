@@ -1,0 +1,818 @@
+---
+output:
+  latex_document: default
+  # pdf_document: default
+---
+
+```{r Library Install, include=FALSE}
+# install.packages('waterfalls')
+# install.packages('ggalluvial')
+# install.packages('stargazer')
+# install.packages('ggplot2')
+# install.packages('readxl')
+# install.packages('dplyr')
+# install.packages('tidyr')
+# install.packages('tidyverse')
+# install.packages('RColorBrewer')
+# install.packages('reshape2')
+# install.packages("rmarkdown")
+# install.packages("tseries")
+```
+
+```{r Library Load, include=FALSE}
+library(rmarkdown)
+library(ggplot2)
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(tidyverse)
+library(RColorBrewer)
+library(reshape2)
+library(waterfalls)
+library(ggalluvial)
+library(stargazer)
+library(tseries)
+```
+
+```{r Data Load, include=FALSE}
+rm(list = ls())
+getwd()
+setwd("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation")
+
+Data <- read_excel("C:/Users/SwansonC/OneDrive - EC-EC/Climate Module Parameter Estimation/Master_climmod.xlsx", 
+                      sheet = "Master_trunc")
+Data[["Country"]] <- gsub(" ","",Data[["Country"]])
+
+Data <- na.omit(Data[,-12])
+Countries <- unique(Data[["Country"]])
+Years <- unique(Data[["Year"]])
+```
+
+```{r Test Env, include=FALSE}
+#TESTING ENVIRONMENT
+
+# Data
+
+# Data[1,"Year"]
+
+# Data["Country"]
+# Countries
+# rm(list = ls())
+
+# test <- vector()
+# test <- append(test, "test") 
+# test
+# 
+# for (i in Countries){
+#   TempData <- subset(Data,Country==i)
+# TempYears <- unique(TempData[["Year"]])
+#   TempData <- TempData %>%
+#     mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+#     mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+#     mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+#     mutate(ATminT02 = ATminT0^2) %>%
+#     mutate(UTminT02 = UTminT0^2) %>%
+#     mutate(LTminT02 = LTminT0^2) %>%
+#     mutate(lcapstock = case_when(
+#       (capitalstockstruct - capitalstockstruct[1]) <= 0 ~ 0,
+#       (capitalstockstruct - capitalstockstruct[1]) > 0 ~
+#         log(capitalstockstruct - capitalstockstruct[1]))) %>%
+#     filter_all(all_vars(!is.infinite(.)))
+#   print(TempData[["lcapstock"]])
+# }
+
+```
+
+```{r TFP, include=FALSE}
+#TFP
+ 
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(tfpreltobaseyear = (tfprelto2017[length(Year)-2]/tfprelto2017[1])*(tfprelto2017))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dftfp <- adf.test(TempData[["tfpreltobaseyear"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(tfpreltobaseyear~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftfp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(tfpreltobaseyeardif = c(NA, diff(tfpreltobaseyear,lag=1,differences=1)))
+    Tfpdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=tfpreltobaseyeardif))
+    print(Tfpdif)
+    lmodeldif <- lm(tfpreltobaseyeardif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(tfpreltobaseyear~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dftfp[["p.value"]]>0.05){
+    lmodeldif <- lm(tfpreltobaseyeardif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftfp[["p.value"]]>0.05){
+    lmodeldif <- lm(tfpreltobaseyeardif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(tfpreltobaseyear~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dftfp[["p.value"]]>0.05){
+    lmodeldif <- lm(tfpreltobaseyeardif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  Tfp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=tfpreltobaseyear))
+  print(Tfp)
+  lmodel <- lm(tfpreltobaseyear~ATminT0+ATminT02+humancapitalindex+govconsprice+expprice+impprice+hhconsprice+labourshare+TempYears+0,data=TempData)
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+}
+ 
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r TFPTables1, results='asis', echo=FALSE}
+
+cl_robust <- coeftest(lmodel, vcov = vcovCL, type = "HC1")
+se_robust <- cl_robust[, 2]
+stargazer(lmodel, lmodel, cl_robust, se = list(NULL, se_robust, NULL))
+
+stargazer(modelNames, type = "html", title="TFP", column.labels = Countries)
+```
+<br>
+```{r TFPTables2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="TFP First Differenced", column.labels = Countries)
+```
+<br>
+```{r ExitAfter, include=FALSE}
+# knitr::opts_chunk$set(eval = FALSE)
+```
+
+```{r CapitalStock(Logged), include=FALSE}
+#Capital Stock (logged)
+
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(lcapstock = log(capitalstock) - log(capitalstock[1])) %>%
+    # mutate(lcapstock = case_when(
+    #   (capitalstock - capitalstock[1]) <= 0 ~ 0,
+    #   (capitalstock - capitalstock[1]) > 0 ~ log(capitalstock - 
+    #                                                capitalstock[1]))) %>%
+    filter_all(all_vars(!is.infinite(.)))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dfcap <- adf.test(TempData[["lcapstock"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dfcap[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(lcapstockdif = c(NA, diff(lcapstock,lag=1,differences=1)))
+    Capdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstockdif))
+    print(Capdif)
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(lcapstock~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  cap <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstock))
+  print(cap)
+  
+  lmodel <- lm(lcapstock~ATminT0+ATminT02+rateofreturn+capitaldepreciation+exchangerate+capformprice+capservprice+capstockprice+TempYears+0,data=TempData)
+  
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+}
+
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r CSTables1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Capital Stock", column.labels = Countries)
+```
+<br>
+```{r CSTables2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Capital Stock First Differenced", column.labels = Countries)
+```
+<br>
+```{r CapitalStockStruct(Logged), include=FALSE}
+#Capital Stock Structures (logged)
+
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(lcapstock = log(capitalstockstruct) - log(capitalstockstruct[1])) %>%
+    # mutate(lcapstock = case_when(
+    #   (capitalstockstruct - capitalstockstruct[1]) < 0 ~ 0,
+    #   (capitalstockstruct - capitalstockstruct[1]) == 0 ~ NA,
+    #   (capitalstockstruct - capitalstockstruct[1]) > 0 ~
+    #     log(capitalstockstruct - capitalstockstruct[1]))) %>%
+    filter_all(all_vars(!is.infinite(.)))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dfcap <- adf.test(TempData[["lcapstock"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dfcap[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(lcapstockdif = c(NA, diff(lcapstock,lag=1,differences=1)))
+    Capdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstockdif))
+    print(Capdif)
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(lcapstock~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  cap <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstock))
+  print(cap)
+  
+  # Change to first differenced capital stock
+  lmodel <- lm(lcapstockdif~ATminT0dif+ATminT02dif+lag(lcapstockdif, 1)+lag(lcapstockdif, 2),data=TempData)
+  
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+  
+  print(TempData[["lcapstock"]])
+}
+
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r CSTablesStruct1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Capital Stock Structures", column.labels = Countries)
+```
+<br>
+```{r CSTablesStruct2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Capital Stock Structures First Differenced", column.labels = Countries)
+```
+
+```{r CapitalStockMach(Logged), include=FALSE}
+#Capital Stock Machinery (logged)
+
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(lcapstock = log(capitalstockmach) - log(capitalstockmach[1])) %>%
+    # mutate(lcapstock = case_when(
+    #   (capitalstockmach - capitalstockmach[1]) <= 0 ~ 0,
+    #   (capitalstockmach - capitalstockmach[1]) > 0 ~ 
+    #     log(capitalstockmach - capitalstockmach[1])))
+    filter_all(all_vars(!is.infinite(.)))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dfcap <- adf.test(TempData[["lcapstock"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dfcap[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(lcapstockdif = c(NA, diff(lcapstock,lag=1,differences=1)))
+    Capdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstockdif))
+    print(Capdif)
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(lcapstock~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  cap <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstock))
+  print(cap)
+  
+  # Change to first differenced capital stock
+  lmodel <- lm(lcapstockdif~ATminT0dif+ATminT02dif+lag(lcapstockdif, 1)+lag(lcapstockdif, 2),data=TempData)
+  
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+}
+
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r CSTablesMach1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Capital Stock Machines", column.labels = Countries)
+```
+<br>
+```{r CSTablesMach2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Capital Stock Machines First Differenced", column.labels = Countries)
+```
+
+```{r CapitalStockTrans(Logged), include=FALSE}
+#Capital Stock Transportation (logged)
+
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(lcapstock = log(capitalstocktrans) - log(capitalstocktrans[1])) %>%
+    # mutate(lcapstock = log(capitalstocktrans - capitalstocktrans[1]))%>%
+    filter_all(all_vars(!is.infinite(.)))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dfcap <- adf.test(TempData[["lcapstock"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dfcap[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(lcapstockdif = c(NA, diff(lcapstock,lag=1,differences=1)))
+    Capdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstockdif))
+    print(Capdif)
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(lcapstock~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstock~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dfcap[["p.value"]]>0.05){
+    lmodeldif <- lm(lcapstockdif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  cap <- ggplot(data=TempData)+geom_line(aes(x=Year,y=lcapstock))
+  print(cap)
+  
+  # Change to first differenced capital stock
+  lmodel <- lm(lcapstockdif~ATminT0dif+ATminT02dif+lag(lcapstockdif, 1)+lag(lcapstockdif, 2),data=TempData)
+  
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+}
+
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r CSTablesTrans1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Capital Stock Transportation", column.labels = Countries)
+```
+<br>
+```{r CSTablesTrans2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Capital Stock Transportation First Differenced", column.labels = Countries)
+```
+
+```{r CapitalStockStruct(Logged), include=FALSE}
+
+# Capital Stock Structures (logged)
+
+library(dplyr)
+library(tseries)
+library(car)
+
+modelNames <- vector()
+modelNamesdif <- vector()
+
+# Store long-run temperature coefficients
+LR_linear <- vector()
+LR_quadratic <- vector()
+LR_linear_se <- vector()
+LR_quadratic_se <- vector()
+LR_linear_p <- vector()
+LR_quadratic_p <- vector()
+
+for (i in Countries) {
+
+  # ------------------------------------------------------------
+  # Prepare country data
+  # ------------------------------------------------------------
+
+  TempData <- subset(Data, Country == i) %>%
+    arrange(Year)
+
+  # Base-year temperature
+  T0 <- TempData$averagetemp[1]
+
+  # Temperature relative to base year
+  TempData <- TempData %>%
+    mutate(
+      ATminT0 = averagetemp - averagetemp[1],
+      ATminT02 = ATminT0^2,
+
+      # Cumulative log change in capital stock from base year
+      lcapstock = log(capitalstockstruct) -
+                  log(capitalstockstruct[1])
+    ) %>%
+    filter_all(all_vars(!is.infinite(.)))
+
+  # ------------------------------------------------------------
+  # ADF tests
+  # ------------------------------------------------------------
+
+  dftemp <- adf.test(TempData$ATminT0)
+  dfcap <- adf.test(TempData$lcapstock)
+  dftemp2 <- adf.test(TempData$ATminT02)
+
+  # ------------------------------------------------------------
+  # First differences
+  # ------------------------------------------------------------
+
+  TempData <- TempData %>%
+    mutate(
+      # Annual temperature change
+      ATminT0dif = ATminT0 - lag(ATminT0),
+
+      # First difference of squared temperature anomaly
+      ATminT02dif = ATminT02 - lag(ATminT02),
+
+      # Annual log capital-stock growth
+      lcapstockdif = lcapstock - lag(lcapstock),
+
+      # Lagged capital-stock growth
+      lcapstockdif_lag1 = lag(lcapstockdif, 1),
+      lcapstockdif_lag2 = lag(lcapstockdif, 2)
+    )
+  
+  # ------------------------------------------------------------
+  # First-differenced dynamic model
+  # ------------------------------------------------------------
+
+  lmodeldif <- lm(
+    lcapstockdif ~
+      ATminT0dif +
+      ATminT02dif +
+      lcapstockdif_lag1 +
+      lcapstockdif_lag2,
+    data = TempData
+  )
+
+  # ------------------------------------------------------------
+  # Long-run coefficients
+  # ------------------------------------------------------------
+
+  b <- coef(lmodeldif)
+
+  beta1 <- b["ATminT0dif"]
+  beta2 <- b["ATminT02dif"]
+  rho1 <- b["lcapstockdif_lag1"]
+  rho2 <- b["lcapstockdif_lag2"]
+
+  denominator <- 1 - rho1 - rho2
+
+  # Long-run coefficients applied to anomaly and anomaly^2
+  beta1_LR <- beta1 / denominator
+  beta2_LR <- beta2 / denominator
+
+  # ------------------------------------------------------------
+  # Delta-method standard errors
+  # ------------------------------------------------------------
+
+  V <- vcov(lmodeldif)
+
+  # Gradient for beta1 / (1-rho1-rho2)
+  g1 <- c(
+    1 / denominator,
+    0,
+    beta1 / denominator^2,
+    beta1 / denominator^2
+  )
+
+  # Gradient for beta2 / (1-rho1-rho2)
+  g2 <- c(
+    0,
+    1 / denominator,
+    beta2 / denominator^2,
+    beta2 / denominator^2
+  )
+
+  # Make sure gradient ordering corresponds to V
+  coef_names <- c(
+    "ATminT0dif",
+    "ATminT02dif",
+    "lcapstockdif_lag1",
+    "lcapstockdif_lag2"
+  )
+
+  V <- V[coef_names, coef_names]
+
+  se_beta1_LR <- sqrt(t(g1) %*% V %*% g1)
+  se_beta2_LR <- sqrt(t(g2) %*% V %*% g2)
+
+  # ------------------------------------------------------------
+  # p-values
+  # ------------------------------------------------------------
+
+  p_beta1_LR <- 2 * pnorm(
+    abs(beta1_LR / se_beta1_LR),
+    lower.tail = FALSE
+  )
+
+  p_beta2_LR <- 2 * pnorm(
+    abs(beta2_LR / se_beta2_LR),
+    lower.tail = FALSE
+  )
+
+  # ------------------------------------------------------------
+  # Store results
+  # ------------------------------------------------------------
+
+  LR_linear[i] <- beta1_LR
+  LR_quadratic[i] <- beta2_LR
+
+  LR_linear_se[i] <- se_beta1_LR
+  LR_quadratic_se[i] <- se_beta2_LR
+
+  LR_linear_p[i] <- p_beta1_LR
+  LR_quadratic_p[i] <- p_beta2_LR
+
+  # ------------------------------------------------------------
+  # Store model
+  # ------------------------------------------------------------
+
+  assign(
+    paste("lmodeldif", i, sep = ""),
+    lmodeldif
+  )
+
+  modelNamesdif <- append(
+    modelNamesdif,
+    paste("lmodeldif", i, sep = "")
+  )
+
+  # ------------------------------------------------------------
+  # Optional diagnostic plots
+  # ------------------------------------------------------------
+
+  Temp <- ggplot(data = TempData) +
+    geom_line(aes(x = Year, y = ATminT0))
+
+  print(Temp)
+
+  cap <- ggplot(data = TempData) +
+    geom_line(aes(x = Year, y = lcapstock))
+
+  print(cap)
+
+}
+
+# ------------------------------------------------------------
+# Convert model names into model objects
+# ------------------------------------------------------------
+
+modelNamesdif <- mget(modelNamesdif)
+
+# ------------------------------------------------------------
+# Significance stars for long-run coefficients
+# ------------------------------------------------------------
+
+LR_linear_stars <- ifelse(
+  LR_linear_p < 0.01, "***",
+  ifelse(
+    LR_linear_p < 0.05, "**",
+    ifelse(LR_linear_p < 0.10, "*", "")
+  )
+)
+
+LR_quadratic_stars <- ifelse(
+  LR_quadratic_p < 0.01, "***",
+  ifelse(
+    LR_quadratic_p < 0.05, "**",
+    ifelse(LR_quadratic_p < 0.10, "*", "")
+  )
+)
+
+```
+
+```{r CSTablesOther1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Capital Stock Other", column.labels = Countries)
+```
+<br>
+```{r CSTablesOther2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Capital Stock Other First Differenced", column.labels = Countries)
+```
+
+```{r LabourProductivity, include=FALSE}
+#Labour Productivity
+
+
+modelNames <- vector()
+modelNamesdif <- vector()
+for (i in Countries){
+  TempData <- subset(Data,Country==i)
+  TempYears <- unique(TempData[["Year"]])
+  TempData <- TempData %>%
+    mutate(ATminT0 = averagetemp - averagetemp[1]) %>%
+    mutate(UTminT0 = uppertempci - uppertempci[1]) %>%
+    mutate(LTminT0 = lowertempci - lowertempci[1]) %>%
+    mutate(ATminT02 = ATminT0^2) %>%
+    mutate(UTminT02 = UTminT0^2) %>%
+    mutate(LTminT02 = LTminT0^2) %>%
+    mutate(LabourProductivity = log(LabourProductivity) - log(LabourProductivity[1]))%>%
+    filter_all(all_vars(!is.infinite(.)))
+  dftemp <- adf.test(TempData[["ATminT0"]])
+  dflab <- adf.test(TempData[["LabourProductivity"]])
+  dftemp2 <- adf.test(TempData[["ATminT02"]])
+  namdif <- paste("lmodeldif",i,sep="")
+  if (dftemp[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT0dif = c(NA, diff(ATminT0,lag=1,differences=1)))
+    Tempdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0dif))
+    print(Tempdif)
+    lmodeldif <- lm(LabourProductivity~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dflab[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(LabourProductivitydif = c(NA, diff(LabourProductivity,lag=1,differences=1)))
+    labdif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=LabourProductivitydif))
+    print(labdif)
+    lmodeldif <- lm(LabourProductivitydif~ATminT0+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05){
+    TempData <- TempData %>%
+      mutate(ATminT02dif = c(NA, diff(ATminT02,lag=1,differences=1)))
+    Temp2dif <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT02dif))
+    print(Temp2dif)
+    lmodeldif <- lm(LabourProductivity~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp[["p.value"]]>0.05 && dflab[["p.value"]]>0.05){
+    lmodeldif <- lm(LabourProductivitydif~ATminT0dif+ATminT02+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dflab[["p.value"]]>0.05){
+    lmodeldif <- lm(LabourProductivitydif~ATminT0+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05){
+    lmodeldif <- lm(LabourProductivity~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  if (dftemp2[["p.value"]]>0.05 && dftemp[["p.value"]]>0.05 && dflab[["p.value"]]>0.05){
+    lmodeldif <- lm(LabourProductivitydif~ATminT0dif+ATminT02dif+0,data=TempData)
+  }
+  Temp <- ggplot(data=TempData)+geom_line(aes(x=Year,y=ATminT0))
+  print(Temp)
+  lab <- ggplot(data=TempData)+geom_line(aes(x=Year,y=LabourProductivity))
+  print(lab)
+  
+  lmodel <- lm(LabourProductivitydif~ATminT0dif+ATminT02dif+hhconsprice+humancapitalindex+labourshare+lag(LabourProductivitydif,1)+lag(LabourProductivitydif,2),data=TempData)
+  
+  assign(paste("lmodel", i, sep = ""), lmodel) 
+  modelNames <- append(modelNames, paste("lmodel", i, sep = "")) 
+  
+  assign(paste("lmodeldif", i, sep = ""), lmodeldif) 
+  modelNamesdif <- append(modelNamesdif, paste("lmodeldif", i, sep = ""))
+}
+
+modelNames <- mget(modelNames)
+modelNamesdif <- mget(modelNamesdif)
+```
+
+```{r LPTables1, results='asis', echo=FALSE}
+stargazer(modelNames, type = "latex", title="Log Labour Productivity", column.labels = Countries)
+```
+<br>
+```{r LSTables2, results='asis', echo=FALSE}
+stargazer(modelNamesdif, type = "latex", title="Log Labour Productivity First Differenced", column.labels = Countries)
+```

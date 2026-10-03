@@ -1,0 +1,91 @@
+---
+title: "Precag Parameter Estimation - Ridge-Penalized PA Interactions"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(glmnet)
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+The unrestricted per-crop OLS in `Parameter Estimation.Rmd` estimates six PA-interaction
+coefficients ($\hat\rho_{ik,c}$) alongside six collinear logged input-cost regressors, a
+level PA term, and a full covariate/state-fixed-effect block. With a modest number of
+counties per crop this design is thin relative to its parameters, so the interaction block
+is unstable (e.g. an implausibly large positive seed coefficient alongside implausibly
+negative capital/fuel coefficients for the same crop). Here we refit each crop equation
+with ridge (L2) regularization applied **only** to the six PA-interaction terms
+(`penalty.factor = 0` on the level terms, covariates, and state dummies), which shrinks the
+unstable interaction block toward a common value without altering the main-effect cost
+shares. Significance is assessed via a nonparametric (case) bootstrap of the fixed-lambda
+ridge fit.
+
+```{r Ridge per crop, include=FALSE}
+set.seed(123)
+B <- 999
+
+rho_ridge <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+p_ridge <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+  form <- crop_formula(crop)
+  mf <- model.frame(form, data = precag, na.action = na.exclude)
+  y <- model.response(mf)
+  X <- model.matrix(form, data = mf)[, -1, drop = FALSE] # drop intercept, glmnet adds its own
+
+  penalty <- rep(0, ncol(X))
+  penalty[colnames(X) %in% vafm_pa_vars] <- 1
+
+  cv_fit <- cv.glmnet(X, y, alpha = 0, penalty.factor = penalty, standardize = TRUE)
+  lambda_star <- cv_fit$lambda.min
+
+  fit <- glmnet(X, y, alpha = 0, penalty.factor = penalty, standardize = TRUE, lambda = lambda_star)
+  beta_hat <- as.numeric(coef(fit))[-1]
+  names(beta_hat) <- colnames(X)
+  rho_ridge[, j] <- beta_hat[vafm_pa_vars]
+
+  # Nonparametric case bootstrap at the fixed lambda to assess significance
+  n <- nrow(X)
+  boot_rho <- matrix(NA, nrow = B, ncol = 6)
+  for (b in seq_len(B)) {
+    idx <- sample.int(n, n, replace = TRUE)
+    boot_fit <- glmnet(X[idx, , drop = FALSE], y[idx], alpha = 0, penalty.factor = penalty,
+                        standardize = TRUE, lambda = lambda_star)
+    boot_beta <- as.numeric(coef(boot_fit))[-1]
+    names(boot_beta) <- colnames(X)
+    boot_rho[b, ] <- boot_beta[vafm_pa_vars]
+  }
+  p_ridge[, j] <- apply(boot_rho, 2, boot_p_value)
+}
+```
+
+```{r Save Ridge outputs, include=FALSE}
+write_precag_csvs(rho_ridge, "ridge")
+write.csv(`colnames<-`(`rownames<-`(p_ridge, input_labels), msmragsectors_display), "ridge_p_values.csv")
+
+write_precag_tex_table(
+  rho_ridge, p_ridge,
+  caption = "Ridge-Penalized Precision Agriculture Parameter Estimation (interaction block only)",
+  label = "tab:Precag Coefficients Ridge",
+  filename = "Ridge_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+rho_display <- rho_ridge
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_ridge
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+```

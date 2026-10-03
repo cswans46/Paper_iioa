@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Sign-Constrained ($\hat\rho_{ik,c}\le 0$) Precision Agriculture Parameter Estimation}
+\label{tab:Precag Coefficients SignConstrained}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline\hline
+ & AGR & pdr & cb & vf & osd & ocr & pfb & gro & wht \\
+\hline
+Labour & 0.030** & 0.014 & -0.160** & 0.140* & 0.153** & 0.082 & 0.040 & 0.151*** & 0.164*** \\
+Fuel & -0.096*** & 0.000 & 0.000 & -0.365 & -0.173 & -0.044 & 0.000 & -0.069 & 0.000 \\
+Chemical & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & -0.194** & -0.165** & 0.000 & -0.042 \\
+Seed & 0.000 & -0.034 & 0.000 & -0.025 & -0.052 & 0.000 & 0.000 & -0.117 & -0.020 \\
+Fertiliser & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & -0.019 & -0.024 \\
+Capital & 0.048** & 0.064** & 0.161** & 0.151 & 0.131 & 0.078 & 0.117* & 0.069 & -0.028 \\
+\hline\hline
+\end{tabular}
+}%
+\begin{tablenotes}
+\footnotesize
+\item Coefficients are $\hat{\rho}_{ik,c}$, the PA-input-cost interaction from \autoref{eq:PA_input_cost_reg}.
+\item Significance is assessed as noted in the accompanying .Rmd (bootstrap or model-based p-values).
+\item[*] $p<0.10$, ** $p<0.05$, *** $p<0.01$
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

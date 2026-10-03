@@ -1,0 +1,105 @@
+---
+title: "Precag Parameter Estimation - Hierarchical (Partial-Pooling) Model"
+author: "Carl Swanson"
+date: "2026-09-29"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+options(repos = c(CRAN = "https://cran.r-project.org"))
+library(lme4)
+library(lmerTest)
+library(stargazer)
+source("data_prep.R")
+```
+
+## Rationale
+Each crop's PA-interaction vector is estimated in isolation in `Parameter Estimation.Rmd`,
+so a crop with a thin or noisy sample (e.g. grains) gets no benefit from the fact that
+other crops are estimating a structurally similar effect. Here all nine crops are pooled
+into one long-format panel and the six PA-interaction coefficients are modelled as random
+slopes varying by crop around a common (fixed) mean, with the main input-cost effects and
+covariates estimated as pooled fixed effects. This partially pools (shrinks) each crop's
+interaction estimate toward the cross-crop mean, which should temper implausible
+crop-specific outliers while still allowing genuinely different crops to differ.
+
+```{r Fit hierarchical model, include=FALSE}
+long_data <- build_long_data()
+
+## Random slopes use a diagonal (uncorrelated, "||") covariance rather than an
+## unstructured 6x6 one: the unstructured version has 21 covariance parameters
+## and was too slow to refit repeatedly in the bootstrap step below (it never
+## finished after being left running for the length of the session).
+hier_formula <- as.formula(paste0(
+  "y ~ lnPA + ", paste(vafm_vars, collapse = " + "),
+  " + lnavfarminc + CropAcres + `Average Experience of Producer` + `Average Age of Producer`",
+  " + `Farms with Female Producers` + `Farms with Male Producers` + `White Producers`",
+  " + `Farms with Hispanic Producers` + `Black Producers` + `Owned Land Acres` + factor(State)",
+  " + (0 + ", paste(vafm_pa_vars, collapse = " + "), " || crop)"
+))
+
+hier_fit <- lmer(hier_formula, data = long_data, REML = TRUE,
+                  control = lmerControl(optimizer = "bobyqa"))
+```
+
+```{r Crop-level coefficients, include=FALSE}
+## coef() combines the fixed effect with each crop's BLUP to give the
+## shrunk, crop-specific PA-interaction coefficient.
+crop_coefs <- coef(hier_fit)$crop
+
+rho_hier <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+for (j in seq_along(msmragsectors)) {
+  crop <- msmragsectors[j]
+  rho_hier[, j] <- as.numeric(crop_coefs[crop, vafm_pa_vars])
+}
+```
+
+```{r Bootstrap significance, include=FALSE}
+set.seed(123)
+B <- 50 # parametric bootstrap replicates (~20s/fit); raise if runtime allows
+
+boot_stat <- function(fit) {
+  cc <- coef(fit)$crop
+  as.numeric(t(cc[msmragsectors, vafm_pa_vars]))
+}
+
+boot_out <- bootMer(hier_fit, boot_stat, nsim = B, use.u = FALSE, type = "parametric",
+                     .progress = "txt")
+boot_draws <- boot_out$t # B x (6*9), columns ordered input-within-crop per boot_stat()
+
+p_hier <- matrix(NA, nrow = 6, ncol = length(msmragsectors))
+col <- 1
+for (j in seq_along(msmragsectors)) {
+  for (k in 1:6) {
+    p_hier[k, j] <- boot_p_value(boot_draws[, col])
+    col <- col + 1
+  }
+}
+```
+
+```{r Save hierarchical outputs, include=FALSE}
+write_precag_csvs(rho_hier, "hierarchical")
+write.csv(`colnames<-`(`rownames<-`(p_hier, input_labels), msmragsectors_display), "hierarchical_p_values.csv")
+
+write_precag_tex_table(
+  rho_hier, p_hier,
+  caption = "Hierarchical (Partial-Pooling) Precision Agriculture Parameter Estimation",
+  label = "tab:Precag Coefficients Hierarchical",
+  filename = "Hierarchical_Table.tex"
+)
+```
+
+```{r Report, include=TRUE, results='asis', echo=FALSE}
+rho_display <- rho_hier
+rownames(rho_display) <- input_labels
+colnames(rho_display) <- msmragsectors_display
+stargazer(rho_display, summary = FALSE)
+
+p_display <- p_hier
+rownames(p_display) <- input_labels
+colnames(p_display) <- msmragsectors_display
+stargazer(p_display, summary = FALSE)
+
+summary(hier_fit)
+```
