@@ -716,6 +716,7 @@ and \autoref{eq:clim_dam_applications2}).
 \begin{align}
     & XKS_{t,k,r} = I_{t,r,k,cap}XKS_{t,k,r}\label{eq:clim_dam_applications1} \\
     & EVOM_{lab,t,r} = I_{t,r,lab}EVOM_{lab,t,r}\label{eq:clim_dam_applications2}
+
 \end{align}
 \subsection{PA Input Cost Parameters}
 \subsubsection{Estimation}
@@ -740,6 +741,15 @@ $\rho^c$ is the column vector of coefficients characterising the percent increas
 Standard errors are clustered at the state-level to estimate asymptotic t-statistics. 
 A bootstrap test is then conducted to relax parametric assumptions on the t-statistics for each 
 $\hat{\rho^c}$ using the \ac{HCCME} no.3 in \citet{davidson_textiteconometric_2021} to control for heteroskedasticity in bootstrap samples.
+
+For oilseeds, we estimate a separate \ac{ICLS} model as in ... adding an inequality constraint to \autoref{eq:PA_input_cost_reg} 
+as described in \autoref{eq:PA_input_cost_osd}. We do this to ensure applicability of our estimation results such that they are corroborated
+by the literature for the fertiliser input into precision agriculture. Namely, \citet{shockley_2011} find that \ac{PA} reduces fertiliser
+requirements of grain farming by 2.2\% and \citet{} . 
+\begin{align}\label{eq:PA_input_cost_osd}
+    \beta_{fert,osd} = \arg\max_{\beta} ||y_{fert,osd} - X_{fert,osd}\beta||^2 \\
+    \text{subject to } \beta_{fert,osd} \leq \beta_{fert,gro}
+\end{align}
 \subsubsection{Implementation}
 The regional crop agriculture \ac{IO} submatrices ($VAFM_{ik,agr,r}$) representing the input ($ik$ where $ik \in \{cap,lab,oil,agr,crp\}$) structure of each of \ac{EC-MSMR}'s crop ($agr$) production functions
 are scaled elementwise by the vector of relative input coefficients ($\hat{\rho}_{ik,agr}$) estimated in \autoref{eq:PA_input_cost_reg} and applied in \autoref{eq:GAMS_coef_implementation1}. $VAFM\_t_{ik,agr,r}$ is the 
